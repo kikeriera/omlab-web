@@ -156,3 +156,8 @@ footer a { color: inherit; }
 /* Insignia oficial del App Store: sin modificar ni animar, con su espacio libre alrededor (un cuarto de su altura). */
 .insignia { display: inline-block; margin: 15px; line-height: 0; border-radius: 10px; }
 .insignia img { height: 60px; width: auto; display: block; }
+
+/* Las dos tiendas, a la misma altura visible. La imagen de Google trae su propio margen alrededor. */
+.tiendas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+.insignia.google { margin: 0; }
+.insignia.google img { height: 89px; }

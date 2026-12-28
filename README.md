@@ -23,7 +23,8 @@ Lo que se sube a la rama `main` se publica solo en uno o dos minutos.
 
 ## Pendiente
 
-- Poner el enlace real de la app en el App Store (dos sitios en `index.html`; ahora apunta a la portada).
+- Poner los enlaces reales de la app en el App Store y en Google Play (dos sitios cada uno en `index.html`; ahora apuntan a las portadas).
+- La app de Android no existe todavía: la insignia de Google Play está puesta por adelantado, a petición de Kike. Google solo permite usarla cuando la app está en Google Play.
 - Quitar la línea `noindex` de `index.html` cuando la app esté publicada.
 - Marcos oficiales de iPhone de Apple alrededor de las capturas.
 - Dirección propia (por ejemplo, un subdominio de omlab.es).
