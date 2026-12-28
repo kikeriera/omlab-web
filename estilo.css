@@ -159,5 +159,6 @@ footer a { color: inherit; }
 
 /* Las dos tiendas, a la misma altura visible. La imagen de Google trae su propio margen alrededor. */
 .tiendas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
-.insignia.google { margin: 0; }
-.insignia.google img { height: 89px; }
+/* La imagen mide 250 de alto y la insignia ocupa 190: con 79 px de imagen, la insignia queda en 60 px, igual que la de Apple. */
+.insignia.google { margin: 5.5px 15px; }
+.insignia.google img { height: 79px; }
