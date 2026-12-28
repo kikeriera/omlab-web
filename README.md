@@ -12,6 +12,8 @@ Este repositorio es público: todo lo que hay aquí se puede ver en internet. No
 - `audio/`: muestras de las dos voces.
 - Con «Reducir movimiento» no hay desplazamientos: el cielo y las fotos cambian con un fundido.
 
+- `soporte.html` y `privacidad.html`: las dos páginas que Apple pide al publicar la app. Si la app empieza a tratar algún dato (compras, amigos con iCloud, medición), hay que cambiar antes la de privacidad.
+
 ## Verla en este ordenador
 
     python3 -m http.server 8417
