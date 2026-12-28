@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omlab: aprende a meditar en ocho semanas</title>
+<meta name="description" content="La única app de meditación diseñada para que no la necesites. Ocho semanas, 56 sesiones, diez minutos al día.">
+<meta name="theme-color" content="#2b3354">
+<!-- Provisional: que los buscadores no la listen hasta que la app esté en el App Store. Quitar esta línea al lanzar. -->
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- El cielo: una sola pieza fija. El guion (web.js) mueve el sol y cambia los colores al bajar. -->
+<div id="cielo" aria-hidden="true">
+  <div class="aire"></div>
+  <div class="velo"></div>
+  <div class="estrellas"></div>
+  <div class="resplandor"></div>
+  <div class="sol"></div>
+  <div class="neblina"></div>
+  <div class="suelo"></div>
+</div>
+
+<!-- Fotografías creadas para la web: aparecen y se van al pasar por su escena. -->
+<div id="fotos" aria-hidden="true">
+  <img data-foto="amanecer" src="img/foto-amanecer.jpg" alt="">
+  <img data-foto="dormitorio" src="img/foto-dormitorio.jpg" alt="" loading="lazy">
+  <img data-foto="mar" src="img/foto-mar.jpg" alt="" loading="lazy">
+  <img data-foto="manos" src="img/foto-manos.jpg" alt="" loading="lazy">
+  <div class="sombra"></div>
+</div>
+
+<header class="cabecera">
+  <a class="logo" href="#inicio" aria-label="Omlab, inicio"></a>
+  <nav aria-label="Secciones">
+    <a href="#beneficios">Beneficios</a>
+    <a href="#metodo">El método</a>
+    <a href="#voces">Las voces</a>
+    <a class="boton cristal pequeno" href="#descargar">Descargar</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="inicio" class="escena" data-cielo="0" data-sol="-0.05" data-hor="0.84">
+  <div class="contenido">
+    <h1>La única app de meditación diseñada para que no la necesites.</h1>
+    <p class="entrada">Aprende a meditar en ocho semanas. Diez minutos al día.</p>
+    <a class="insignia" href="https://apps.apple.com/es/"><img src="img/app-store-es.svg" width="180" height="60" alt="Descargar en el App Store"></a>
+    <p class="nota">Para iPhone.</p>
+  </div>
+  <p class="baja" aria-hidden="true">Baja para que salga el sol <span>↓</span></p>
+</section>
+
+<section class="escena" data-cielo="5" data-sol="0.04" data-hor="0.84" data-foto="amanecer">
+  <div class="contenido">
+    <p class="etiqueta">La idea</p>
+    <h2>Ocho semanas.<br>Después, sin nosotros.</h2>
+    <p class="entrada">Empiezas con una voz que te guía. Semana a semana, la voz se retira y crece el silencio. Al terminar, sabes meditar por tu cuenta: sin voz y sin app.</p>
+  </div>
+</section>
+
+<section id="beneficios" class="escena" data-cielo="7" data-sol="0.14" data-hor="0.86" data-foto="dormitorio">
+  <div class="contenido ancho">
+    <p class="etiqueta">Beneficios</p>
+    <h2>Lo que notarás<br>en pocas semanas.</h2>
+    <ul class="beneficios">
+      <li class="tarjeta"><h3>Menos estrés</h3><p>Calma la mente para afrontar el día con más claridad y serenidad.</p></li>
+      <li class="tarjeta"><h3>Sueño reparador</h3><p>Descansa mejor: el cuerpo aprende a soltar antes de dormir.</p></li>
+      <li class="tarjeta"><h3>Mayor concentración</h3><p>Entrena la atención y mantén el foco en lo importante.</p></li>
+      <li class="tarjeta"><h3>Gestión emocional</h3><p>Reconoce lo que sientes sin que te arrastre.</p></li>
+      <li class="tarjeta"><h3>Autoconocimiento</h3><p>Descubre tus patrones y vive con más autenticidad.</p></li>
+      <li class="tarjeta"><h3>Bienestar duradero</h3><p>Prácticas simples que se sostienen en el tiempo.</p></li>
+    </ul>
+    <p class="nota">Y con los meses: más resiliencia, mejores decisiones y relaciones más sanas.</p>
+  </div>
+</section>
+
+<section id="sesion" class="escena larga" data-cielo="0" data-sol="0.24" data-hor="0.86">
+  <div class="fija">
+  <div class="contenido dos">
+    <div class="texto">
+      <p class="etiqueta">La sesión</p>
+      <h2>Cada sesión<br>es un amanecer.</h2>
+      <p class="entrada">Mientras escuchas, el sol sube despacio. Cuando llega arriba, has terminado. Nada más que mirar.</p>
+    </div>
+    <div class="pantalla viva" role="img" aria-label="Pantalla de una sesión en marcha: el sol sube a medida que avanza el audio.">
+      <div class="v-cielo"><div class="v-sol"></div></div>
+      <div class="v-suelo">
+        <p class="v-ante">Sesión 13 de 56</p>
+        <p class="v-titulo">Ligereza en el tórax</p>
+        <p class="v-sub">Silencio entre respiraciones</p>
+        <div class="v-barra"><i></i></div>
+        <div class="v-tiempos"><span class="v-ida">0:00</span><span class="v-vuelta">-10:00</span></div>
+        <div class="v-pausa"><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section id="metodo" class="escena" data-cielo="1" data-sol="0.36" data-hor="0.86">
+  <div class="contenido dos al-reves">
+    <img class="pantalla" src="img/programa.jpg" width="690" height="1500" loading="lazy" alt="Pantalla del programa, con la lista de sesiones hechas.">
+    <div class="texto">
+      <p class="etiqueta">El método</p>
+      <h2>Meditar no es hacer más, ni hacerlo mejor.</h2>
+      <p class="entrada">Un método sencillo y práctico, sin teorías ni conceptos abstractos. Cada día, una sola sesión: la de hoy.</p>
+      <dl class="cifras">
+        <div><dt>8</dt><dd>semanas</dd></div>
+        <div><dt>56</dt><dd>sesiones</dd></div>
+        <div><dt>10</dt><dd>minutos al día</dd></div>
+      </dl>
+      <p class="nota">Un método de Kike Riera: neurociencia y meditación llevadas a la vida real.</p>
+    </div>
+  </div>
+</section>
+
+<section id="voces" class="escena" data-cielo="3" data-sol="0.46" data-hor="0.86" data-foto="mar">
+  <div class="contenido ancho">
+    <p class="etiqueta">Las voces</p>
+    <h2>Dos voces.<br>Elige la tuya.</h2>
+    <div class="voces">
+      <article class="tarjeta voz">
+        <p class="etiqueta">Voz de mujer</p>
+        <h3>Emma</h3>
+        <p>Una voz cálida, de tono bajo. Te guía con calma y deja sitio al silencio.</p>
+        <button class="boton lleno pequeno escuchar" type="button" data-audio="audio/muestra-emma.mp3" data-nombre="Emma" aria-pressed="false">▶ Escuchar a Emma</button>
+      </article>
+      <article class="tarjeta voz">
+        <p class="etiqueta">Voz de hombre</p>
+        <h3>Martín</h3>
+        <p>Una voz serena y muy pausada. Te guía despacio, sin nada que conseguir.</p>
+        <button class="boton lleno pequeno escuchar" type="button" data-audio="audio/muestra-martin.mp3" data-nombre="Martín" aria-pressed="false">▶ Escuchar a Martín</button>
+      </article>
+    </div>
+    <p class="nota">Puedes cambiarla cuando quieras.</p>
+  </div>
+</section>
+
+<section class="escena" data-cielo="2" data-sol="0.56" data-hor="0.86">
+  <div class="contenido ancho">
+    <p class="etiqueta">Cada día</p>
+    <h2>Pensada para volver,<br>no para engancharte.</h2>
+    <ul class="funciones">
+      <li><img class="pantalla" src="img/hoy.jpg" width="690" height="1500" loading="lazy" alt="Pantalla Hoy, con la sesión del día y el botón Un respiro."><h3>Un respiro</h3><p>Tres minutos para un momento de agobio. Siempre a mano.</p></li>
+      <li><img class="pantalla" src="img/diario.jpg" width="690" height="1500" loading="lazy" alt="Pantalla del diario, con dos notas."><h3>Tu diario</h3><p>Apunta lo que has notado al terminar. Solo lo ves tú.</p></li>
+      <li><img class="pantalla" src="img/progreso.jpg" width="690" height="1500" loading="lazy" alt="Pantalla de progreso, con las sesiones hechas y el calendario."><h3>Tu progreso</h3><p>Si un día no meditas, no pierdes nada de lo conseguido.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="escena" data-cielo="6" data-sol="0.64" data-hor="0.86" data-foto="manos">
+  <div class="contenido">
+    <p class="etiqueta">Privacidad</p>
+    <h2>Sin crear cuenta.<br>Lo tuyo se queda en tu iPhone.</h2>
+    <p class="entrada">El diario y tus respuestas no salen de tu teléfono. No hay registro ni contraseñas.</p>
+  </div>
+</section>
+
+<section id="descargar" class="escena final" data-cielo="8" data-sol="0.5" data-hor="0.62">
+  <div class="contenido">
+    <h2>Tu momento es ahora.</h2>
+    <p class="entrada">Empieza por diez minutos.</p>
+    <a class="insignia" href="https://apps.apple.com/es/"><img src="img/app-store-es.svg" width="180" height="60" alt="Descargar en el App Store"></a>
+    <p class="nota">Para iPhone.</p>
+  </div>
+  <footer>
+    <p>© 2026 Omlab · <a href="mailto:info@omlab.es">info@omlab.es</a></p>
+    <p class="legal">iPhone es una marca comercial de Apple Inc. App Store es una marca de servicio de Apple Inc.</p>
+  </footer>
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="web.js"></script>
+</body>
+</html>
