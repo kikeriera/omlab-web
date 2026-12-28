@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invitación · Omlab</title>
+<meta name="description" content="Te invitan a meditar en Omlab.">
+<meta name="theme-color" content="#0a0f1e">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="pagina">
+<header class="cabecera">
+  <a class="logo" href="./" aria-label="Omlab, ir al inicio"></a>
+  <nav><a href="soporte.html">Soporte</a><a href="privacidad.html">Privacidad</a></nav>
+</header>
+<main class="texto">
+<h1>Te invitan a meditar</h1>
+<p class="entrada">Alguien quiere meditar contigo en Omlab. Si aceptas, veréis el uno del otro el nombre, la semana del programa, los amaneceres y los días seguidos. Nada más.</p>
+<p id="abrir" hidden><a class="boton lleno" id="enlace" href="#">Abrir la invitación en Omlab</a></p>
+<p id="roto" hidden>Este enlace está incompleto. Pide a quien te lo envió que te lo mande otra vez.</p>
+<h2>Si no se abre</h2>
+<p>La invitación se abre con la app Omlab en un iPhone. Si aún no la tienes, instálala primero y vuelve a tocar el enlace que te enviaron.</p>
+</main>
+<script>
+// El código va detrás de la almohadilla: no llega al servidor.
+var c = location.hash.slice(1).toLowerCase();
+if (/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(c)) {
+  document.getElementById('enlace').href = 'omlab://invitacion/' + c;
+  document.getElementById('abrir').hidden = false;
+} else {
+  document.getElementById('roto').hidden = false;
+}
+</script>
+</body>
+</html>
