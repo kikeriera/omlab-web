@@ -151,7 +151,7 @@
       var disparo = i === 0 ? undefined : { trigger: esc, start: "top 68%", once: true };
       var palabras = esc.querySelectorAll(".palabra");
       if (palabras.length) gsap.from(palabras, { opacity: 0, y: "0.5em", filter: "blur(8px)", duration: 1.1, ease: "power3.out", stagger: 0.09, delay: i === 0 ? 0.2 : 0, scrollTrigger: disparo });
-      var piezas = esc.querySelectorAll(".etiqueta, .entrada, .contenido > .boton, .contenido > .nota, .texto > .nota, .tarjeta, .cifras > div, .funciones li, .pantalla");
+      var piezas = esc.querySelectorAll(".etiqueta, .entrada, .contenido > .boton, .contenido > .nota, .texto > .nota, .tarjeta, .cifras > div, .funciones h3, .funciones p"); // los marcos de iPhone no se animan (normas de Apple)
       gsap.from(piezas, { opacity: 0, y: 36, duration: 0.9, ease: "power3.out", stagger: 0.07, delay: i === 0 ? 0.9 : 0.35, scrollTrigger: disparo });
     });
 
@@ -162,10 +162,6 @@
       if (n % 3 === 0) gsap.to(e, { opacity: 0.15, duration: 1.5 + (n % 7) * 0.4, ease: "sine.inOut", repeat: -1, yoyo: true, delay: (n % 5) * 0.6 });
     });
     gsap.to(".neblina", { xPercent: 6, duration: 24, ease: "sine.inOut", repeat: -1, yoyo: true });
-    // Las pantallas de la app flotan un poco al pasar.
-    gsap.utils.toArray(".funciones .pantalla").forEach(function (el, n) {
-      gsap.fromTo(el, { yPercent: 4 + n * 3 }, { yPercent: -4 - n * 3, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
-    });
   }
 
   // Muestras de voz: suena una cada vez, y el mismo botón la para.
