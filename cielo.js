@@ -386,9 +386,16 @@ window.OmlabCielo = function (lienzo) {
       ctx.fillStyle = g; ctx.fillRect(IX(-1.86), iy, IX(0.98) - IX(-1.86), L * 0.04);
       // El campo: la parte llana de la isla, con su borde de roca, el islote de la punta, el faro y la torre de San José.
       poli([-1.98, 0, -1.965, 0.006, -1.93, 0.007, -1.915, 0], [104, 92, 78]);
-      poli([-1.88, 0, -1.86, 0.008, -1.78, 0.013, -1.5, 0.016, -1.1, 0.017, -0.7, 0.018, -0.42, 0.015, -0.3, 0.009, -0.16, 0.008, -0.04, 0.012, 0.10, 0.017, 0.10, 0], [186, 168, 128]);
-      poli([-1.86, 0.008, -1.78, 0.013, -1.5, 0.016, -1.1, 0.017, -0.7, 0.018, -0.42, 0.015, -0.42, 0.0105, -0.7, 0.0125, -1.1, 0.0115, -1.5, 0.0105, -1.78, 0.008], [150, 158, 112]);
-      poli([-1.88, 0, -1.86, 0.004, -0.42, 0.004, -0.3, 0.003, 0.10, 0.004, 0.10, 0], [118, 104, 86]);
+      // Roca ocre, baja y pelada, con el borde irregular y un pie más oscuro donde rompe el agua; arriba, matorral ralo.
+      var perfil = function (de, a, paso2, base, rizo, semilla) {
+        var pts = [de, 0];
+        for (var u = de, n = 0; u <= a + 0.0001; u += paso2, n++) pts.push(u, base(u) + (az2(n, semilla) - 0.5) * rizo);
+        pts.push(a, 0); return pts;
+      };
+      var lomo = function (u) { return u < -1.8 ? 0.006 + (u + 1.88) * 0.09 : u < -0.5 ? 0.0145 : 0.0125; };
+      poli(perfil(-1.88, -0.36, 0.045, lomo, 0.004, 21), [188, 158, 112]);
+      poli(perfil(-1.88, -0.36, 0.03, function (u) { return lomo(u) * 0.45; }, 0.004, 22), [138, 108, 76]);
+      poli(perfil(-1.86, -0.38, 0.06, function (u) { return lomo(u) + 0.0012; }, 0.0016, 23).concat([-0.38, 0.0075, -1.86, 0.0075]), [124, 146, 92]);
       // El faro: casa blanca y torre con linterna.
       caja(-1.60, 0.015, 0.05, 0.016, [247, 244, 236]); caja(-1.602, 0.031, 0.054, 0.0025, [198, 126, 96]);
       caja(-1.582, 0.031, 0.013, 0.03, [240, 236, 226]); caja(-1.585, 0.061, 0.019, 0.003, [120, 112, 104]); caja(-1.580, 0.064, 0.009, 0.008, [70, 84, 100]);
@@ -404,14 +411,21 @@ window.OmlabCielo = function (lienzo) {
       ctx.fillStyle = col([176, 160, 132]); ctx.beginPath(); ctx.moveTo(IX(-0.80) - 0.004 * L, iy - 0.015 * L); ctx.lineTo(IX(-0.80), iy - 0.04 * L); ctx.lineTo(IX(-0.80) + 0.034 * L, iy - 0.04 * L); ctx.lineTo(IX(-0.80) + 0.038 * L, iy - 0.015 * L); ctx.closePath(); ctx.fill();
       ctx.fillStyle = col([190, 174, 146]); ctx.fillRect(IX(-0.80) - 0.002 * L, iy - 0.052 * L, 0.038 * L, 0.003 * L + 0.6);
       if (L > 620) { ctx.fillStyle = col([96, 88, 80]); ctx.fillRect(IX(-0.80) + 0.012 * L, iy - 0.04 * L, 0.004 * L, 0.006 * L); ctx.fillRect(IX(-0.80) + 0.021 * L, iy - 0.04 * L, 0.004 * L, 0.006 * L); }
-      // Las casas bajas del istmo.
-      [[-0.115, 0.022, 0.009, 0], [-0.088, 0.03, 0.011, 4], [-0.052, 0.02, 0.008, 2], [-0.028, 0.026, 0.012, 6], [0.004, 0.02, 0.009, 0], [0.03, 0.03, 0.011, 4], [0.066, 0.028, 0.01, 2]].forEach(function (C) {
-        caja(C[0], 0.009 + (C[0] > -0.04 ? 0.004 : 0), C[1], C[2], [[247, 244, 236], [238, 229, 208], [226, 192, 128], [216, 156, 118]][C[3] / 2]);
+      // El istmo visto desde el norte, con la nave que señaló Kike como referencia. De izquierda a derecha:
+      // la nave de tejado a dos aguas, las palmeras sueltas sobre roca oscura y baja, y la roca ocre que sube hasta la muralla.
+      poli([-0.50, 0, -0.50, 0.0045, -0.42, 0.0055, -0.36, 0.0055, -0.36, 0], [226, 208, 170]);
+      caja(-0.425, 0.0055, 0.062, 0.011, [206, 186, 142]);
+      poli([-0.429, 0.0165, -0.394, 0.0245, -0.359, 0.0165], [192, 126, 96]);
+      poli([-0.394, 0.0245, -0.359, 0.0165, -0.372, 0.0165], [206, 168, 96]);
+      caja(-0.418, 0.0055, 0.014, 0.006, [96, 84, 72]);
+      poli(perfil(-0.37, -0.10, 0.012, function () { return 0.0075; }, 0.0035, 31), [66, 56, 50]);
+      [-0.345, -0.31, -0.262, -0.225, -0.19, -0.168, -0.128].forEach(function (u, n) { palmera(u, 0.007, 0.012 + az2(n, 13) * 0.008); });
+      poli(perfil(-0.14, 0.10, 0.011, function (u) { return 0.011 + (u + 0.14) * 0.045 - Math.abs(u + 0.02) * 0.02; }, 0.005, 32), [186, 152, 104]);
+      poli(perfil(-0.14, 0.10, 0.013, function (u) { return 0.005 + (u + 0.14) * 0.012; }, 0.003, 33), [128, 100, 72]);
+      poli(perfil(-0.13, 0.03, 0.012, function (u) { return 0.013 + (u + 0.14) * 0.045 - Math.abs(u + 0.02) * 0.02; }, 0.0015, 34).concat([0.03, 0.012, -0.13, 0.012]), [112, 116, 82]);
+      [[0.02, 0.03, 0.009, 0], [0.058, 0.034, 0.008, 1]].forEach(function (C) {
+        caja(C[0], 0.019, C[1], C[2], C[3] ? [238, 229, 208] : [247, 244, 236]); caja(C[0] - 0.001, 0.019 + C[2], C[1] + 0.002, 0.0018, [198, 126, 96]);
       });
-      [-0.44, -0.41, -0.125, -0.07, -0.012, 0.022, 0.056, 0.09].forEach(function (u, n) { palmera(u, u < -0.3 ? 0.014 : 0.012, 0.011 + az2(n, 13) * 0.007); });
-      // Rocas oscuras a pie de agua, delante del istmo, y las de la punta del pueblo.
-      poli([-0.46, 0, -0.44, 0.007, -0.40, 0.009, -0.37, 0.006, -0.36, 0], [92, 82, 70]);
-      poli([-0.13, 0, -0.118, 0.008, -0.08, 0.011, -0.03, 0.009, 0.02, 0.012, 0.07, 0.010, 0.10, 0.006, 0.10, 0], [92, 82, 70]);
       poli([0.905, 0, 0.905, 0.012, 0.93, 0.008, 0.965, 0.005, 1, 0.002, 1, 0], [104, 92, 78]);
       // Casas: una fila de fondo, más pálida, y otra delante. Blancas, crema, ocre y teja.
       var CASAS = [[247, 244, 236], [247, 244, 236], [238, 229, 208], [247, 244, 236], [226, 192, 128], [240, 234, 222], [216, 156, 118], [247, 244, 236], [232, 214, 170]];
@@ -444,15 +458,15 @@ window.OmlabCielo = function (lienzo) {
       MURO.forEach(function (M) { caja(M[0], 0, M[1] - M[0], M[2], M[3] ? [146, 132, 112] : [182, 166, 140]); caja(M[0], M[2] - 0.0025, M[1] - M[0], 0.0025, M[3] ? [160, 146, 124] : [198, 182, 156]); });
       caja(0.10, 0, 0.805, 0.0045, [104, 96, 86]);
       ctx.fillStyle = tinta(BLANCO, 0.35 * e); ctx.fillRect(IX(-1.88), iy - 0.5, IX(1) - IX(-1.88), Math.max(1, L * 0.0012));
-      // El puerto, donde está de verdad (Kike): pegado al pueblo, junto a la iglesia, en la cara que mira a la costa.
-      // Un espigón de piedra que sale hacia la cámara y, a su abrigo, el barco de pasaje y unas lanchas.
-      caja(0.165, 0.004, 0.05, 0.0075, [250, 250, 248]); caja(0.172, 0.0115, 0.03, 0.005, [250, 250, 248]); caja(0.165, 0.004, 0.05, 0.002, [56, 96, 140]);
-      if (L > 620) [0.176, 0.184, 0.192].forEach(function (u) { caja(u, 0.0125, 0.004, 0.002, [70, 96, 122]); });
+      // El puerto (Kike): el espigón sale del istmo, junto a la nave, hacia la izquierda, por delante del campo; a su abrigo, el barco de pasaje y unas lanchas.
+      var PU = function (x) { return -0.41 - (x - 0.085) * 2.2; };
+      caja(PU(0.165), 0.004, 0.05, 0.0075, [250, 250, 248]); caja(PU(0.172), 0.0115, 0.03, 0.005, [250, 250, 248]); caja(PU(0.165), 0.004, 0.05, 0.002, [56, 96, 140]);
+      if (L > 620) [0.176, 0.184, 0.192].forEach(function (u) { caja(PU(u), 0.0125, 0.004, 0.002, [70, 96, 122]); });
       [[0.105, 0.016], [0.128, 0.02], [0.228, 0.018], [0.252, 0.014]].forEach(function (B, n) {
-        caja(B[0], 0.004, B[1], 0.004, [250, 250, 248]); caja(B[0] + B[1] * 0.3, 0.008, B[1] * 0.4, 0.0025, n % 2 ? [70, 110, 150] : [250, 250, 248]);
+        caja(PU(B[0]), 0.004, B[1], 0.004, [250, 250, 248]); caja(PU(B[0]) + B[1] * 0.3, 0.008, B[1] * 0.4, 0.0025, n % 2 ? [70, 110, 150] : [250, 250, 248]);
       });
-      poli([0.085, 0, 0.09, 0.0065, 0.29, 0.0065, 0.30, 0.004, 0.305, -0.004, 0.298, -0.007, 0.08, -0.007], [150, 140, 126]);
-      poli([0.08, -0.007, 0.298, -0.007, 0.305, -0.004, 0.30, -0.0025, 0.083, -0.0025], [116, 108, 98]);
+      poli([PU(0.085), 0, PU(0.09), 0.0065, PU(0.29), 0.0065, PU(0.30), 0.004, PU(0.305), -0.004, PU(0.298), -0.007, PU(0.08), -0.007], [150, 140, 126]);
+      poli([PU(0.08), -0.007, PU(0.298), -0.007, PU(0.305), -0.004, PU(0.30), -0.0025, PU(0.083), -0.0025], [116, 108, 98]);
       // Fondeados delante de la muralla (Kike): veleros con la vela recogida y algún yate pequeño, a distintas distancias.
       [[0.385, 0.010, 0.026, 1], [0.432, 0.016, 0.034, 0], [0.478, 0.008, 0.022, 1], [0.528, 0.013, 0.03, 2], [0.572, 0.009, 0.024, 1], [0.622, 0.017, 0.036, 0], [0.672, 0.011, 0.026, 1], [0.705, 0.007, 0.02, 2]].forEach(function (B, n) {
         var u = B[0], v = -B[1], w = B[2], alt = w * 0.16, mece = quieto ? 0 : Math.sin(s * 0.8 + n * 1.7) * 0.0006;
