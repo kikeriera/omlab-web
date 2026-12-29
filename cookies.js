@@ -160,7 +160,10 @@
     if (pie) {
       var enlace = document.createElement("a"); enlace.href = "#cookies"; enlace.textContent = t.nombre;
       enlace.addEventListener("click", function (ev) { ev.preventDefault(); abre(true); });
-      pie.appendChild(document.createTextNode(" · ")); pie.appendChild(enlace);
+      // «Cookies» va delante de «Contactar», que cierra la línea (Kike).
+      var contacto = pie.querySelector('a[href^="mailto:"], a[href*="contacto"]');
+      if (contacto) { pie.insertBefore(enlace, contacto); pie.insertBefore(document.createTextNode(" · "), contacto); }
+      else { pie.appendChild(document.createTextNode(" · ")); pie.appendChild(enlace); }
     }
     var e = lee();
     if (e) carga(e); else abre(false);
