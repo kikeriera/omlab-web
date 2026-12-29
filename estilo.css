@@ -1,3 +1,6 @@
+/* Mientras llega Inter, una letra del sistema con sus mismas medidas: así el texto no salta al cambiar. */
+@font-face { font-family: "Inter reserva"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600 700; size-adjust: 106%; ascent-override: 91.4%; descent-override: 22.8%; line-gap-override: 0%; }
+@font-face { font-family: "Inter reserva"; src: local("Arial"), local("ArialMT"); font-weight: 400 500; size-adjust: 107%; ascent-override: 90.5%; descent-override: 22.5%; line-gap-override: 0%; }
 /* Omlab, web de la app. Letra Inter; el azul petróleo no hace falta aquí: sobre el cielo, la acción principal va en blanco. */
 :root {
   --margen: clamp(24px, 6vw, 120px);
@@ -6,7 +9,7 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-family: Inter, "Inter reserva", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   color: #fff; background: #0a0f1e; line-height: 1.45;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
