@@ -68,3 +68,9 @@ Lo que hace cada herramienta está en `privacidad.html#web`. Si se añaden herra
 ## Letra
 
 Inter va en `letra/inter.woff2` (un archivo variable, grosores 400 a 700, letras latinas; licencia SIL Open Font) y cada página la pide con `preload`. La web ya no carga nada de Google Fonts.
+
+## Formulario de contacto
+
+`contacto.html` (en los seis idiomas) envía el mensaje a `/api/contacto`, un servicio de Cloudflare que está en `formulario/`. Comprueba los datos y los manda a info@omlab.es; no guarda nada. No publicar la página antes de que el servicio esté activado: el formulario daría error.
+
+Para activarlo, en Cloudflare: dar de alta `omlab.es` en Email Sending, verificar info@omlab.es como dirección de destino y publicar el servicio desde `formulario/` con `npx wrangler deploy`. El correo de siempre sigue en Hostinger: no activar Email Routing para `omlab.es` ni cambiar sus MX.

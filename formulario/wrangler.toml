@@ -1,0 +1,23 @@
+# Formulario de contacto de omlab.es, en Cloudflare (plan gratuito). Recibe lo que se escribe en contacto.html y lo manda a info@omlab.es.
+name = "omlab-contacto"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "www.omlab.es/api/contacto", zone_name = "omlab.es" }]
+
+[observability]
+enabled = false          # no se guardan registros de los mensajes
+
+# Solo puede escribir a esta dirección y desde este remitente.
+[[send_email]]
+name = "CORREO"
+destination_address = "info@omlab.es"
+allowed_sender_addresses = ["formulario@omlab.es"]
+
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1002"
+  [ratelimits.simple]
+  limit = 5
+  period = 60

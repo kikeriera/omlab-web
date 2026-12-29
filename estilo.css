@@ -203,6 +203,21 @@ footer a { color: inherit; }
   .pagina .texto .entrada { font-size: 1.0625rem; margin-top: .75rem; }
   .pagina .texto .fecha { font-size: .8125rem; }
 }
+/* ---------- Formulario de contacto ---------- */
+.formulario { margin-top: 2rem; display: grid; gap: 20px; }
+.formulario[hidden] { display: none; }
+.pagina .texto .campo p { margin: 0 0 6px; font-weight: 500; color: #fff; }
+.campo input, .campo textarea { display: block; width: 100%; box-sizing: border-box; min-height: 52px; padding: 13px 16px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .5);
+  background: rgba(255, 255, 255, .08); color: #fff; font: inherit; font-size: 1.0625rem; line-height: 1.5; }
+.campo textarea { min-height: 160px; resize: vertical; }
+.campo input:focus-visible, .campo textarea:focus-visible { border-radius: 14px; outline-offset: 1px; }
+.formulario .boton { justify-self: start; }
+.formulario .boton:disabled { opacity: .55; cursor: default; }
+.pagina .texto .nota { margin: 0; font-size: .875rem; }
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.aviso { display: none; margin-top: 1.5rem; padding: 4px 20px 16px; border-radius: 20px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .3); }
+.aviso.visible, .aviso:target { display: block; }
+
 .pie { max-width: 44rem; margin: 0 auto; padding: 24px var(--margen) max(32px, env(safe-area-inset-bottom)); font-size: .8125rem; color: rgba(255,255,255,.75); }
 
 /* ---------- Entrada de la portada ---------- */
