@@ -54,3 +54,9 @@ Lo que se sube a la rama `main` se publica solo en uno o dos minutos.
 - Letra Inter. La insignia del App Store no se modifica ni se anima.
 - Marcos de iPhone: solo los oficiales de Apple (Bezel-iPhone-18, de developer.apple.com/design/resources) y tal cual: sin sombras, reflejos, recortes, giros ni animación, y nada encima. El archivo del marco suelto no se guarda en este repositorio, porque su licencia no permite redistribuirlo: aquí solo van las capturas ya montadas. Para cambiar una captura hay que volver a montarla con el marco descargado (hueco de pantalla: 1206 × 2622 en x 72, y 69 de una imagen de 1350 × 2760).
 - Las normas de diseño y de marca están en el proyecto de la app (`docs/guias-apple.md`).
+
+## Cookies y medición
+
+`cookies.js` enseña el aviso de cookies en los seis idiomas y carga las herramientas solo con permiso: el contenedor de Tag Manager si se aceptan medición y publicidad; solo Google Analytics o solo Google Ads si se acepta una de las dos. Sin permiso no se carga nada. La elección se guarda doce meses en el navegador y se cambia en «Cookies», al pie. Las páginas de invitación no lo llevan.
+
+Lo que hace cada herramienta está en `privacidad.html#web`. Si cambian las etiquetas del contenedor, hay que cambiar esa página y sus traducciones en el mismo paso.

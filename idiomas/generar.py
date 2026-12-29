@@ -84,7 +84,7 @@ def genera(idioma, pagina, trad):
     for a in ('rel="canonical" href="', 'property="og:url" content="'):
         h = h.replace(a + "https://www.omlab.es/" + nombre, a + f"https://www.omlab.es/{idioma}/" + nombre)
     # Los archivos comunes están una carpeta más arriba.
-    h = re.sub(r'((?:src|href|data-audio)=")(img/|audio/|estilo\.css|cielo\.js|web\.js|idioma\.js|favicon\.ico)', r"\1../\2", h)
+    h = re.sub(r'((?:src|href|data-audio)=")(img/|audio/|estilo\.css|cielo\.js|web\.js|idioma\.js|cookies\.js|favicon\.ico)', r"\1../\2", h)
     h = re.sub(r"(srcset=\")([^\"]+)", lambda m: m[1] + m[2].replace("img/", "../img/"), h)
     h = h.replace("app-store-es.svg", f"app-store-{idioma}.svg").replace("google-play-es.png", f"google-play-{idioma}.png")
     h = h.replace("https://apps.apple.com/es/", "https://apps.apple.com/")
