@@ -91,9 +91,10 @@
     return 0;
   }
 
-  // La sesión que avanza sola: mientras la escena está fija, el sol del teléfono sube y corre el tiempo.
+  // La sesión que avanza sola: mientras la escena está fija, amanece en el teléfono y corre el tiempo.
   var larga = document.querySelector(".larga"), viva = document.querySelector(".viva");
   var ida = document.querySelector(".v-ida"), vuelta = document.querySelector(".v-vuelta");
+  var tomas = document.querySelectorAll(".v-fotos img");
   function reloj(s) { return Math.floor(s / 60) + ":" + ("0" + Math.floor(s % 60)).slice(-2); }
   function sesion() {
     if (!larga || !viva) return;
@@ -103,6 +104,9 @@
       v = entre(-r.top / Math.max(1, r.height - window.innerHeight));
     }
     viva.style.setProperty("--v", v.toFixed(4));
+    // Cada captura se funde sobre la anterior: la primera siempre está y las demás van apareciendo.
+    var paso = v * (tomas.length - 1);
+    for (var i = 1; i < tomas.length; i++) tomas[i].style.opacity = entre((paso - (i - 1) - 0.2) / 0.6).toFixed(3);
     ida.textContent = reloj(v * 600);
     vuelta.textContent = "-" + reloj(600 - v * 600);
   }
