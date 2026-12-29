@@ -12,7 +12,7 @@ No editar a mano las páginas de en/, fr/, de/, it/ y pt/: se pierde al volver a
 import json, pathlib, re, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-PAGINAS = ["index.html", "soporte.html", "privacidad.html"]
+PAGINAS = ["index.html", "soporte.html", "privacidad.html", "condiciones.html"]
 IDIOMAS = {"en": "en_US", "fr": "fr_FR", "de": "de_DE", "it": "it_IT", "pt": "pt_BR"}
 BLOQUE = r"<(?:p|h[1-3]|li|ul|div|img|article|button|a class=\"insignia|span class=\"v-)"
 TEXTO = re.compile(r"(<(title|h1|h2|h3|p|li|dd|button)\b[^>]*>)((?:(?!" + BLOQUE + r").)*?)(</\2>)", re.S)
