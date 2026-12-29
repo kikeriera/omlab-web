@@ -12,7 +12,7 @@ Este repositorio es público: todo lo que hay aquí se puede ver en internet. No
 - `img/`: capturas reales de la app dentro del marco oficial de Apple (en dos tamaños: las que acaban en `-m` son para pantallas pequeñas), logotipo, iconos, insignia oficial del App Store y `compartir.jpg`, la imagen que sale al compartir el enlace.
 - `robots.txt` y `sitemap.xml`: para los buscadores.
 - Al cambiar `estilo.css`, `cielo.js` o `web.js`, subir el número `?v=` en todas las páginas y volver a generar los idiomas: Cloudflare guarda la versión anterior cuatro horas.
-- `audio/`: muestras de las dos voces.
+- `audio/`: muestras de las dos voces. Las de otro idioma acaban en su código (`muestra-emma-en.mp3`) y las hay para todos los idiomas de la web. Si a un idioma le faltan, usa las españolas; basta con añadir los archivos y volver a generar las páginas.
 - Con «Reducir movimiento» no hay desplazamientos: el cielo cambia con un fundido.
 
 - `soporte.html` y `privacidad.html`: las dos páginas que Apple pide al publicar la app. Si la app empieza a tratar algún dato (compras, medición…), hay que cambiar antes la de privacidad.
@@ -22,10 +22,10 @@ Este repositorio es público: todo lo que hay aquí se puede ver en internet. No
 
 ## Idiomas
 
-Español (la raíz), inglés, francés, alemán e italiano (`en/`, `fr/`, `de/`, `it/`): portada, soporte y privacidad. Las invitaciones siguen solo en español.
+Español (la raíz), inglés, francés, alemán, italiano y portugués de Brasil (`en/`, `fr/`, `de/`, `it/`, `pt/`): portada, soporte y privacidad. Las invitaciones siguen solo en español.
 
 - Las páginas de esas carpetas **no se editan a mano**: salen de las españolas con `python3 idiomas/generar.py`. Las traducciones están en `idiomas/<idioma>.json`.
-- Al cambiar un texto o una pieza en español: poner la traducción nueva en los cuatro `.json` y volver a generar. Si falta alguna, avisa y no escribe nada.
+- Al cambiar un texto o una pieza en español: poner la traducción nueva en los cinco `.json` y volver a generar. Si falta alguna, avisa y no escribe nada.
 - La app será multiidioma (Kike, 29-12-2026): las páginas traducidas no dicen que esté en español y nombran sus pantallas en cada idioma («Settings», «Réglages»…). Comprobar que coinciden con los nombres de la app cuando esté traducida.
 - Las insignias de cada idioma son las oficiales de Apple y de Google. Las dos cajas miden lo mismo (Kike, 29-12-2026): la de Apple va tal cual y la de Google se encoge sin deformarse dentro de una caja negra del mismo tamaño.
 

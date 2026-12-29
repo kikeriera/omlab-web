@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Hace las páginas en inglés, francés, alemán e italiano a partir de las españolas.
+"""Hace las páginas en inglés, francés, alemán, italiano y portugués a partir de las españolas.
 
 Uso, desde la carpeta del proyecto:
-  python3 idiomas/generar.py          escribe en/, fr/, de/ e it/
+  python3 idiomas/generar.py          escribe en/, fr/, de/, it/ y pt/
   python3 idiomas/generar.py textos   enseña los textos numerados de cada página
 
 Las traducciones están en idiomas/<idioma>.json: cada texto en español y su traducción.
 Si cambia un texto en español y falta su traducción, avisa y no escribe nada.
-No editar a mano las páginas de en/, fr/, de/ e it/: se pierde al volver a generarlas.
+No editar a mano las páginas de en/, fr/, de/, it/ y pt/: se pierde al volver a generarlas.
 """
 import json, pathlib, re, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 PAGINAS = ["index.html", "soporte.html", "privacidad.html"]
-IDIOMAS = {"en": "en_US", "fr": "fr_FR", "de": "de_DE", "it": "it_IT"}
+IDIOMAS = {"en": "en_US", "fr": "fr_FR", "de": "de_DE", "it": "it_IT", "pt": "pt_BR"}
 BLOQUE = r"<(?:p|h[1-3]|li|ul|div|img|article|button|a class=\"insignia|span class=\"v-)"
 TEXTO = re.compile(r"(<(title|h1|h2|h3|p|li|dd|button)\b[^>]*>)((?:(?!" + BLOQUE + r").)*?)(</\2>)", re.S)
 ENLACE = re.compile(r"(<nav\b.*?</nav>)", re.S)
@@ -48,7 +48,7 @@ def textos():
 
 def genera(idioma, pagina, trad):
     h = recorre(lee(pagina), lambda t: trad[t])
-    h = h.replace('<html lang="es">', f'<html lang="{idioma}">').replace('content="es_ES"', f'content="{IDIOMAS[idioma]}"')
+    h = h.replace('<html lang="es">', f'<html lang="{"pt-BR" if idioma == "pt" else idioma}">').replace('content="es_ES"', f'content="{IDIOMAS[idioma]}"')
     nombre = "" if pagina == "index.html" else pagina
     for a in ('rel="canonical" href="', 'property="og:url" content="'):
         h = h.replace(a + "https://www.omlab.es/" + nombre, a + f"https://www.omlab.es/{idioma}/" + nombre)
@@ -57,6 +57,10 @@ def genera(idioma, pagina, trad):
     h = re.sub(r"(srcset=\")([^\"]+)", lambda m: m[1] + m[2].replace("img/", "../img/"), h)
     h = h.replace("app-store-es.svg", f"app-store-{idioma}.svg").replace("google-play-es.png", f"google-play-{idioma}.png")
     h = h.replace("https://apps.apple.com/es/", "https://apps.apple.com/")
+    # Muestras de voz: las del idioma si están grabadas; si no, las españolas.
+    for voz in ("emma", "martin"):
+        if (RAIZ / "audio" / f"muestra-{voz}-{idioma}.mp3").exists():
+            h = h.replace(f"audio/muestra-{voz}.mp3", f"audio/muestra-{voz}-{idioma}.mp3")
     if idioma == "fr":
         h = h.replace('width="180" height="60"', 'width="190" height="60"')
 
