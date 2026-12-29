@@ -26,8 +26,8 @@ body {
 
 /* ---------- Cabecera ---------- */
 .cabecera { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between;
-  /* El menú llega de lado a lado de la página, con un margen corto (Kike, 29-12-2026). */
-  padding: max(24px, env(safe-area-inset-top)) max(clamp(20px, 2.2vw, 32px), env(safe-area-inset-right)) 0 max(clamp(20px, 2.2vw, 32px), env(safe-area-inset-left)); }
+  /* El menú tiene el ancho del contenido de la página (1160 px en la portada) y va centrado (Kike, 29-12-2026). */
+  padding: max(24px, env(safe-area-inset-top)) max(var(--margen), calc(50% - 580px)) 0; }
 .logo { display: block; width: 104px; height: 32px; background: #fff; -webkit-mask: url(img/omlab.svg) center / contain no-repeat; mask: url(img/omlab.svg) center / contain no-repeat; }
 nav { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 36px); }
 nav a { color: #fff; text-decoration: none; font-weight: 500; font-size: 15px; padding: 12px 0; }
@@ -171,7 +171,7 @@ footer a { color: inherit; }
 .idioma a[aria-current]::after { content: "✓"; }
 
 /* ---------- Páginas de texto: soporte y privacidad ---------- */
-.pagina .cabecera { position: static; padding-bottom: 8px; }
+.pagina .cabecera { position: static; padding-bottom: 8px; padding-inline: calc(var(--margen) + max(0px, 50% - 22rem)); }
 .pagina nav a:not(.boton) { display: inline; }
 .pagina .texto { max-width: 44rem; margin: 0 auto; padding: clamp(32px, 7vh, 72px) var(--margen) 48px; font-size: 1.0625rem; line-height: 1.6; }
 .pagina .texto h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); line-height: 1.1; font-weight: 700; letter-spacing: -.02em; }
