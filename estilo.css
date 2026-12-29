@@ -26,7 +26,8 @@ body {
 
 /* ---------- Cabecera ---------- */
 .cabecera { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between;
-  padding: max(24px, env(safe-area-inset-top)) var(--margen) 0; }
+  /* El menú llega de lado a lado de la página, con un margen corto (Kike, 29-12-2026). */
+  padding: max(24px, env(safe-area-inset-top)) max(clamp(20px, 2.2vw, 32px), env(safe-area-inset-right)) 0 max(clamp(20px, 2.2vw, 32px), env(safe-area-inset-left)); }
 .logo { display: block; width: 104px; height: 32px; background: #fff; -webkit-mask: url(img/omlab.svg) center / contain no-repeat; mask: url(img/omlab.svg) center / contain no-repeat; }
 nav { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 36px); }
 nav a { color: #fff; text-decoration: none; font-weight: 500; font-size: 15px; padding: 12px 0; }
