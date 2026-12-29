@@ -122,7 +122,7 @@
   // Muestras de voz: suena una cada vez, y el mismo botón la para.
   var audio = new Audio(), activo = null;
   function rotula(b, sonando) {
-    b.textContent = (sonando ? "❚❚ Parar a " : "▶ Escuchar a ") + b.dataset.nombre;
+    b.textContent = sonando ? b.dataset.parar : b.dataset.escuchar;
     b.setAttribute("aria-pressed", sonando ? "true" : "false");
   }
   function para() { audio.pause(); if (activo) rotula(activo, false); activo = null; }

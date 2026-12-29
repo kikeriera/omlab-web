@@ -9,6 +9,14 @@
 <!-- Provisional, como en la portada: quitar al lanzar. -->
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://www.omlab.es/soporte.html">
+<!-- idiomas -->
+<link rel="alternate" hreflang="es" href="https://www.omlab.es/soporte.html">
+<link rel="alternate" hreflang="en" href="https://www.omlab.es/en/soporte.html">
+<link rel="alternate" hreflang="fr" href="https://www.omlab.es/fr/soporte.html">
+<link rel="alternate" hreflang="de" href="https://www.omlab.es/de/soporte.html">
+<link rel="alternate" hreflang="it" href="https://www.omlab.es/it/soporte.html">
+<link rel="alternate" hreflang="x-default" href="https://www.omlab.es/soporte.html">
+<!-- /idiomas -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Omlab">
 <meta property="og:locale" content="es_ES">
@@ -23,7 +31,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="stylesheet" href="estilo.css?v=10">
+<link rel="stylesheet" href="estilo.css?v=11">
 <!-- La letra Inter se carga sin frenar la página: primero se ve el texto con la letra del sistema. -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -33,11 +41,12 @@
 <header class="cabecera">
   <a class="logo" href="./" aria-label="Omlab, volver al inicio"></a>
   <nav aria-label="Ayuda"><a href="soporte.html">Soporte</a><a href="privacidad.html">Privacidad</a></nav>
+  <!-- menu --><details class="idioma"><summary aria-label="Idioma: español"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></summary><ul><li><a href="soporte.html" lang="es" hreflang="es" aria-current="true">Español</a></li><li><a href="en/soporte.html" lang="en" hreflang="en">English</a></li><li><a href="fr/soporte.html" lang="fr" hreflang="fr">Français</a></li><li><a href="de/soporte.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="it/soporte.html" lang="it" hreflang="it">Italiano</a></li></ul></details><!-- /menu -->
 </header>
 <main class="texto">
 <h1>Soporte</h1>
 <p class="entrada">Si algo no funciona o tienes una duda, escríbenos a <a href="mailto:info@omlab.es">info@omlab.es</a>. Contestamos en pocos días.</p>
-<p>Esta ayuda vale para la app de iPhone y para la de Android, que está en preparación. Donde hay diferencias, lo decimos.</p>
+<p>Esta ayuda vale para iPhone y para Android. Donde hay diferencias, lo decimos.</p>
 
 <h2>No oigo la sesión</h2>
 <p>Sube el volumen con los botones del móvil. Las sesiones suenan aunque el móvil esté en silencio. Si usas auriculares o un altavoz, toca el botón de salida de audio, abajo a la derecha del reproductor, y elige por dónde quieres escuchar. En Android, ese botón aparece a partir de Android 14; en versiones anteriores, la salida se elige en los controles de audio del propio móvil.</p>
@@ -64,7 +73,7 @@
 <p>El progreso se guarda solo en tu móvil. Si borras la app, se borra con ella. Si restauras una copia de seguridad del móvil, puede volver con la copia. No se puede pasar de un iPhone a un Android, ni al revés.</p>
 
 <h2>¿Qué necesito para usarla?</h2>
-<p>Un iPhone con iOS 26 o posterior. La app para Android está en preparación. Las sesiones van dentro de la app, así que no hace falta conexión para meditar.</p>
+<p>Un iPhone con iOS 26 o posterior, o un móvil con Android 10 o posterior. Las sesiones van dentro de la app, así que no hace falta conexión para meditar.</p>
 
 <h2>Privacidad</h2>
 <p>Omlab no recoge tus datos. Lo explicamos en la página de <a href="privacidad.html">privacidad</a>.</p>
@@ -72,5 +81,6 @@
 <footer class="pie">
   <p>© 2026 Omlab · <a href="./">Inicio</a> · <a href="soporte.html">Soporte</a> · <a href="privacidad.html">Privacidad</a> · <a href="mailto:info@omlab.es">info@omlab.es</a></p>
 </footer>
+<script defer src="idioma.js?v=1"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ Este repositorio es público: todo lo que hay aquí se puede ver en internet. No
 - Desde la última parte, con el cielo ya de día, los textos pasan poco a poco de blanco a casi negro y el mar se aclara a la vez (`tono()` en `web.js`, `verano` en `cielo.js`: van en el mismo tramo).
 - `img/`: capturas reales de la app dentro del marco oficial de Apple (en dos tamaños: las que acaban en `-m` son para pantallas pequeñas), logotipo, iconos, insignia oficial del App Store y `compartir.jpg`, la imagen que sale al compartir el enlace.
 - `robots.txt` y `sitemap.xml`: para los buscadores.
-- Al cambiar `estilo.css`, `cielo.js` o `web.js`, subir el número `?v=` en las cuatro páginas: Cloudflare guarda la versión anterior cuatro horas.
+- Al cambiar `estilo.css`, `cielo.js` o `web.js`, subir el número `?v=` en todas las páginas y volver a generar los idiomas: Cloudflare guarda la versión anterior cuatro horas.
 - `audio/`: muestras de las dos voces.
 - Con «Reducir movimiento» no hay desplazamientos: el cielo cambia con un fundido.
 
@@ -19,6 +19,15 @@ Este repositorio es público: todo lo que hay aquí se puede ver en internet. No
 - `privacidad.html` vale para iPhone y para Android (29-12-2026) y explica dónde se guarda Amigos en cada uno. No cambiar lo que dice sin comprobarlo en las apps.
 - `invitacion.html` (iPhone) e `invitacion-android.html` (Android): las páginas que abren las invitaciones de Amigos. Las apps enlazan a ellas: no cambiarles el nombre ni quitar lo que lee el código del enlace.
 - `amigos.omlab.es` no es una página: es el servicio de Amigos de la app de Android. No está en este repositorio.
+
+## Idiomas
+
+Español (la raíz), inglés, francés, alemán e italiano (`en/`, `fr/`, `de/`, `it/`): portada, soporte y privacidad. Las invitaciones siguen solo en español.
+
+- Las páginas de esas carpetas **no se editan a mano**: salen de las españolas con `python3 idiomas/generar.py`. Las traducciones están en `idiomas/<idioma>.json`.
+- Al cambiar un texto o una pieza en español: poner la traducción nueva en los cuatro `.json` y volver a generar. Si falta alguna, avisa y no escribe nada.
+- Las páginas traducidas dicen que la app y las sesiones están en español. Cambiarlo cuando la app tenga más idiomas.
+- Las insignias de cada idioma son las oficiales de Apple y de Google. Las dos cajas miden lo mismo (Kike, 29-12-2026): la de Apple va tal cual y la de Google se encoge sin deformarse dentro de una caja negra del mismo tamaño.
 
 ## Verla en este ordenador
 
@@ -33,9 +42,9 @@ Lo que se sube a la rama `main` se publica solo en uno o dos minutos.
 ## Pendiente
 
 - Poner el enlace real de la app en el App Store (dos sitios en `index.html`; ahora apunta a la portada).
-- Quitar la línea `noindex` de las páginas cuando la app esté publicada.
+- Quitar la línea `noindex` de las páginas (y volver a generar los idiomas) cuando la app esté publicada.
 - Condiciones de uso: hay un borrador (`condiciones.html`) solo en el ordenador de casa. No subirlo hasta que se apruebe. Al publicarlo, enlazarlo en el pie de todas las páginas y en `sitemap.xml`.
-- La portada lleva ya el botón de Google Play, que apunta a la portada de la tienda, y dice «muy pronto, para Android». Cuando salga: poner el enlace real (dos sitios) y quitar «muy pronto» y «en preparación» de las páginas.
+- La portada lleva ya el botón de Google Play, que apunta a la portada de la tienda, y la web presenta las dos apps como ya publicadas (Kike, 29-12-2026). Cuando salga la de Android: poner el enlace real (dos sitios en `index.html`).
 
 ## Normas
 

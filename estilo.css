@@ -140,15 +140,27 @@ footer a { color: inherit; }
 .insignia { display: inline-block; margin: 15px; line-height: 0; border-radius: 10px; }
 .insignia img { height: 60px; width: auto; display: block; }
 
-/* Las dos tiendas, iguales: misma altura cuando van una al lado de la otra y mismo ancho cuando van una encima de la otra.
-   La imagen de Google (646 x 250) trae 29 px transparentes arriba y abajo; aquí se ocultan. La insignia no se deforma. */
-.tiendas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
-.insignia.google { width: 201.9px; aspect-ratio: 646 / 192; overflow: hidden; }
-.insignia.google img { width: 100%; height: auto; margin-top: -4.489%; }
-@media (max-width: 520px) {
-  .tiendas { flex-direction: column; }
-  .insignia.google { width: 179.5px; }
-}
+/* Las dos tiendas, en cajas idénticas. La insignia de Apple va tal cual y marca la medida (--caja).
+   La de Google es algo más apaisada: su dibujo se encoge entero, sin deformarse, y la caja negra completa el alto. */
+.tiendas { --caja: 179.5px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+:lang(fr) .tiendas { --caja: 189.76px; }
+.insignia.google { width: var(--caja); height: 60px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  background: #000; border: 1.2px solid #a6a6a6; border-radius: 10px; }
+.insignia.google img { width: var(--caja); height: auto; flex: none; clip-path: inset(14% 1.2% round 5px); }
+
+/* ---------- Idioma ---------- */
+.idioma { position: relative; margin-left: clamp(8px, 1.6vw, 20px); }
+.cabecera nav { margin-left: auto; }
+.idioma summary { list-style: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; opacity: .9; }
+.idioma summary::-webkit-details-marker { display: none; }
+.idioma summary:hover, .idioma[open] summary { opacity: 1; background: rgba(255, 255, 255, .16); }
+.idioma summary:focus-visible { border-radius: 50%; }
+.idioma ul { position: absolute; right: 0; top: 52px; z-index: 5; min-width: 176px; padding: 6px; border-radius: 20px; background: rgba(24, 28, 44, .92); border: 1px solid rgba(255, 255, 255, .2);
+  -webkit-backdrop-filter: blur(28px); backdrop-filter: blur(28px); }
+.idioma a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 14px; border-radius: 14px; color: #fff; text-decoration: none; font-size: 1rem; }
+.idioma a:hover { background: rgba(255, 255, 255, .14); }
+.idioma a[aria-current] { font-weight: 600; }
+.idioma a[aria-current]::after { content: "✓"; }
 
 /* ---------- Páginas de texto: soporte y privacidad ---------- */
 .pagina .cabecera { position: static; padding-bottom: 8px; }
