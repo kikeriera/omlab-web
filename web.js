@@ -1,19 +1,20 @@
 // Omlab, web de la app.
-// Un solo cielo fijo. Al bajar por la página el sol sube y los colores pasan de una escena a la siguiente.
+// Un solo cielo fijo: el amanecer de la app. Al bajar por la página se hace de día, de la noche al cielo azul.
 // Con «Reducir movimiento» no hay desplazamientos: el cielo y las fotos cambian de escena con un fundido.
 
 (function () {
-  // Los mismos cielos de la app (app/Omlab/Recursos/contenido.json): semanas 1 a 8 y el del final del programa.
+  // Un solo amanecer, el de la app: de la noche al cielo azul, una etapa por escena.
+  // Colores tomados de capturas reales del reproductor; el mar del final es el de la tarjeta de Hoy.
   var CIELOS = [
-    { a: "#2b3354", m: "#96667f", o: "#f3b48a", s: "#fde0c0", e: "#262a40", d: "#0a0f1e" },
-    { a: "#23405f", m: "#5f8fb5", o: "#cfe3ee", s: "#fbfdff", e: "#1f3347", d: "#0a1622" },
-    { a: "#4b4466", m: "#c9965f", o: "#fbd98e", s: "#fff6d8", e: "#3a3327", d: "#14110a" },
-    { a: "#3a2f5e", m: "#8e77b8", o: "#e9c3dc", s: "#fdeaf3", e: "#2a2545", d: "#0f0c20" },
-    { a: "#3f7d8c", m: "#8fc4c0", o: "#f6ecd0", s: "#fffdf5", e: "#274449", d: "#0f2226" },
-    { a: "#4a2f4a", m: "#d0706a", o: "#fbb99a", s: "#ffe9d6", e: "#3a2433", d: "#160c16" },
-    { a: "#1f2550", m: "#5a5ea8", o: "#f0b7a8", s: "#ffe6d8", e: "#1c2140", d: "#090b1c" },
-    { a: "#3d3a5c", m: "#c97b6b", o: "#f8c58f", s: "#fff0d0", e: "#2e2a3c", d: "#120f1c" },
-    { a: "#2b4f64", m: "#79bac3", o: "#f4e7cd", s: "#fffceb", e: "#24343d", d: "#091115" }
+    { a: "#121020", m: "#2a2230", o: "#4a2222", s: "#bb342c", e: "#1e1620", d: "#0b0810" },
+    { a: "#1c1522", m: "#413037", o: "#7a3626", s: "#e06a36", e: "#3a2426", d: "#160d12" },
+    { a: "#28202a", m: "#603b30", o: "#a05c3a", s: "#f0a050", e: "#6a4030", d: "#2a1812" },
+    { a: "#423534", m: "#7c5639", o: "#b8783f", s: "#f6c070", e: "#7f5a3a", d: "#3a2616" },
+    { a: "#6a4f42", m: "#a97543", o: "#c79350", s: "#fadda1", e: "#8e6f48", d: "#45321e" },
+    { a: "#47689a", m: "#8f9fb4", o: "#d8c8a0", s: "#fff4ce", e: "#5e7f9c", d: "#26405c" },
+    { a: "#3d78bd", m: "#86b4de", o: "#e6e2c4", s: "#fff8e0", e: "#3f73ad", d: "#173768" },
+    { a: "#3f80c6", m: "#93bfe6", o: "#f1ecc8", s: "#fffceb", e: "#356bab", d: "#123063" },
+    { a: "#3f82c8", m: "#9cc6ea", o: "#f6eec6", s: "#fffdf0", e: "#2f66a8", d: "#0f2a5e" }
   ];
   var CLAVES = ["a", "m", "o", "s", "e", "d"];
 
@@ -59,7 +60,10 @@
     var hor = x.hor + (y.hor - x.hor) * t, sol = x.sol + (y.sol - x.sol) * t;
     cielo.style.setProperty("--hor", (hor * 100).toFixed(2) + "vh");
     cielo.style.setProperty("--sol-y", ((hor - sol) * 100).toFixed(2) + "vh");
-    cielo.style.setProperty("--noche", entre(1 - p * 0.9).toFixed(3));
+    cielo.style.setProperty("--noche", entre(1 - p / 4).toFixed(3));
+    cielo.style.setProperty("--brasa", entre(1.7 - p * 0.8).toFixed(3));   // la franja roja antes de que asome el sol
+    cielo.style.setProperty("--reflejo", entre(sol * 9).toFixed(3));        // destellos en el mar cuando el sol ya está fuera
+    cielo.style.setProperty("--dia", entre((p - 4.4) / 1.4).toFixed(3));    // gaviotas y velero, con el cielo azul
 
     // Cada foto se ve entera en su escena y se va fundiendo al acercarse a las vecinas.
     var total = 0;
@@ -166,6 +170,9 @@
       if (n % 3 === 0) gsap.to(e, { opacity: 0.15, duration: 1.5 + (n % 7) * 0.4, ease: "sine.inOut", repeat: -1, yoyo: true, delay: (n % 5) * 0.6 });
     });
     gsap.to(".neblina", { xPercent: 6, duration: 24, ease: "sine.inOut", repeat: -1, yoyo: true });
+    // Las gaviotas planean y el velero cabecea, muy despacio. Son decorativos.
+    gsap.to(".gaviotas", { xPercent: 14, y: -10, duration: 19, ease: "sine.inOut", repeat: -1, yoyo: true });
+    gsap.to(".velero", { rotation: 1.6, y: 1.5, duration: 4.5, ease: "sine.inOut", repeat: -1, yoyo: true, transformOrigin: "50% 100%" });
   }
 
   // Muestras de voz: suena una cada vez, y el mismo botón la para.

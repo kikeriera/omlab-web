@@ -1,8 +1,8 @@
 /* Omlab, web de la app. Letra Inter; el azul petróleo no hace falta aquí: sobre el cielo, la acción principal va en blanco. */
 :root {
   --s6: rgba(253,224,192,.55); --s3: rgba(253,224,192,.22); --s1: rgba(253,224,192,.07); --s0: rgba(253,224,192,0); --a: #2b3354; --m: #96667f; --o: #f3b48a; --s: #fde0c0; --e: #262a40; --d: #0a0f1e;
-  --hor: 84vh; --sol-y: 88vh;
-  --diam: min(38vw, 64vh, 620px);
+  --hor: 74vh; --sol-y: 78vh;
+  --diam: min(17vw, 28vh, 250px);
   --margen: clamp(24px, 6vw, 120px);
 }
 * { box-sizing: border-box; margin: 0; }
@@ -20,10 +20,20 @@ body {
 .aire { top: 0; height: var(--hor); background: linear-gradient(var(--a), var(--m) 60%, var(--o)); }
 .sol, .resplandor { left: 50% !important; right: auto !important; border-radius: 50%; transform: translate(-50%, -50%); top: var(--sol-y); }
 .sol { width: var(--diam); height: var(--diam); background: var(--s); }
-.resplandor { width: calc(var(--diam) * 2.4); height: calc(var(--diam) * 2.4);
+.resplandor { width: calc(var(--diam) * 3.4); height: calc(var(--diam) * 3.4);
   background: radial-gradient(circle closest-side, var(--s6) 24%, var(--s3) 42%, var(--s1) 66%, var(--s0) 100%); }
 .suelo { top: calc(var(--hor) - 1px); bottom: 0; background: linear-gradient(var(--e), var(--d) 80%); }
 .velo { top: 0; height: var(--hor); background: rgba(8, 10, 24, .16); }
+/* El amanecer de la app: franja roja antes del sol, destellos en el mar y, ya de día, gaviotas y un velero. */
+.brasa { top: calc(var(--hor) - 9vh); height: 9vh; opacity: var(--brasa, 0);
+  background: linear-gradient(rgba(187, 52, 44, 0), rgba(214, 58, 40, .55) 62%, rgba(255, 92, 54, .8)); filter: blur(6px); }
+.reflejo { left: 50% !important; right: auto !important; top: var(--hor); width: calc(var(--diam) * 1.5); height: 26vh; transform: translateX(-50%); opacity: var(--reflejo, 0);
+  background: linear-gradient(var(--s6), var(--s0));
+  -webkit-mask-image: repeating-linear-gradient(#000 0 2px, transparent 2px 10px), radial-gradient(60% 100% at 50% 0, #000, transparent);
+  -webkit-mask-composite: source-in; mask-image: repeating-linear-gradient(#000 0 2px, transparent 2px 10px), radial-gradient(60% 100% at 50% 0, #000, transparent); mask-composite: intersect; }
+#cielo > svg { position: absolute; opacity: var(--dia, 0); }
+.gaviotas { left: 14%; top: 16vh; width: clamp(120px, 15vw, 220px); color: rgba(60, 72, 92, .8); }
+.velero { left: 80%; top: calc(var(--hor) - clamp(30px, 4.2vw, 50px) + 5px); width: clamp(28px, 4vw, 47px); }
 
 /* ---------- Cabecera ---------- */
 .cabecera { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between;
