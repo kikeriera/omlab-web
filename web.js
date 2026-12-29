@@ -67,6 +67,7 @@
 
   // El final: al bajar por el mirador, la cámara se acerca a la isla de Tabarca hasta dejarla en primer plano.
   var mirador = document.querySelector(".mirador"), lienzo = cielo.querySelector("canvas");
+  var vineta = document.createElement("div"); vineta.className = "vineta"; cielo.appendChild(vineta);
   function cerca() {
     if (!mirador) return 0;
     var r = mirador.getBoundingClientRect();
@@ -76,7 +77,9 @@
   function acerca(z) {
     amanecer.isla(z);
     var e = z * z * (3 - 2 * z);
-    lienzo.style.transform = e > 0.001 && !quieto.matches ? "scale(" + (1 + 0.07 * e).toFixed(4) + ")" : "";
+    // Todo el cielo se acerca un poco con la isla y los bordes se oscurecen, como en un plano de cine.
+    lienzo.style.transform = e > 0.001 && !quieto.matches ? "scale(" + (1 + 0.12 * e).toFixed(4) + ")" : "";
+    vineta.style.opacity = quieto.matches ? "0" : (0.9 * e).toFixed(3);
   }
 
   var estado = { p: 0, z: 0 }, ultima = -1;
@@ -92,7 +95,9 @@
       cielo.style.opacity = "0";
       setTimeout(function () { pinta(n); cielo.style.opacity = "1"; }, 350);
     } else {
-      gsap.to(estado, { p: p, z: z, duration: 0.7, ease: "power2.out", overwrite: true, onUpdate: function () { pinta(estado.p); acerca(estado.z); } });
+      gsap.to(estado, { p: p, duration: 0.7, ease: "power2.out", overwrite: "auto", onUpdate: function () { pinta(estado.p); } });
+      // La cámara sigue al dedo con más calma que el amanecer: arranca y frena despacio.
+      gsap.to(estado, { z: z, duration: 1.4, ease: "power3.out", overwrite: "auto", onUpdate: function () { acerca(estado.z); } });
     }
   }
   pinta(0);

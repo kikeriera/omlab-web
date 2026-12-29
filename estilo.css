@@ -111,10 +111,11 @@ ul { list-style: none; padding: 0; }
 .final { display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(min-content, 1fr); justify-items: center; padding-top: 0; padding-bottom: 0; }
 .final .contenido { grid-row: 2; padding: 40px 0; }
 /* El mirador: un tramo largo y vacío al final. Mientras se baja, el cielo se acerca a la isla (web.js); el pie queda abajo. */
-.mirador { position: relative; min-height: 170vh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+.mirador { position: relative; min-height: 240vh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
   padding: 0 var(--margen); text-align: center; color: rgb(24, 28, 38); }
 @media (prefers-reduced-motion: reduce) { .mirador { min-height: 100vh; min-height: 100svh; } }
 #cielo canvas { transform-origin: 50% 66%; }
+#cielo .vineta { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse 75% 70% at 50% 62%, rgba(4, 16, 36, 0) 55%, rgba(4, 16, 36, .42) 100%); }
 footer { width: 100%; padding: 24px 0 max(28px, env(safe-area-inset-bottom)); font-size: .8125rem; opacity: .9; display: flex; flex-direction: column; gap: 4px; }
 footer a { color: inherit; }
 .tarjeta .etiqueta { font-size: .8125rem; }
