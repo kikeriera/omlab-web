@@ -300,6 +300,9 @@ window.OmlabCielo = function (lienzo) {
     var lejos = mix(mix(mix(o, m, 0.45), AZUL_NOCHE, nocheMar * 0.7), NEGRO, 0.18), hondo = mix(hondoBase, NEGRO, 0.8);
     // De día, el azul océano de la tarjeta de Hoy, en vez de irse a negro.
     lejos = mix(lejos, [46, 124, 172], pleno); hondo = mix(hondo, [7, 52, 82], pleno);
+    // Y a la vez que el texto se oscurece (web.js), el agua se aclara: mar de verano, para leer encima.
+    var verano = lim((paso - 0.775) / 0.075); verano = verano * verano * (3 - 2 * verano);
+    lejos = mix(lejos, [128, 190, 220], verano); hondo = mix(hondo, [104, 172, 206], verano);
     var brillo = lim(Math.max(0.1 + sol * 1.6, (sol + 0.35) * 1.5)), tenue = 0.3 + 0.3 * Math.max(pleno, lim((amplio - 1) / 1.7) * 0.6);
     g = ctx.createLinearGradient(0, my, 0, my + mh);
     g.addColorStop(0, tinta(lejos)); g.addColorStop(0.3, tinta(mix(lejos, hondo, 0.6))); g.addColorStop(0.8, tinta(hondo)); g.addColorStop(1, tinta(hondo));

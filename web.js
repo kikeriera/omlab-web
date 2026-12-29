@@ -16,39 +16,17 @@
   var pintado = 0;
   function pinta(p) { pintado = p; amanecer.pon(p / Math.max(1, escenas.length - 1)); tono(); }
 
-  // De día el cielo es claro: el texto se oscurece y pierde la sombra y el velo de detrás.
-  // Sobre el mar, que sigue oscuro, se mantiene blanco; el que cruza el horizonte cambia justo en esa línea.
-  var DIA_DESDE = 6, DIA_HASTA = 6.3, TINTA = [11, 22, 48], letras = null, conTono = false;
-  function busca() {
-    var lista = [];
-    escenas.slice(5).forEach(function (esc) {
-      esc.querySelectorAll("h2, h3, p").forEach(function (el) {
-        if (el.closest(".tarjeta, .pantalla, footer")) return;
-        var partes = el.querySelectorAll(".palabra");
-        lista = lista.concat(partes.length ? Array.prototype.slice.call(partes) : [el]);
-      });
-    });
-    return lista;
-  }
+  // Al hacerse de día, el texto pasa poco a poco de blanco a gris casi negro, todo a la vez y al ritmo de la página,
+  // y pierde la sombra y el velo de detrás. El mar se aclara en el mismo tramo (cielo.js) para que se lea también encima.
+  var DIA_DESDE = 6.2, DIA_HASTA = 6.8, TINTA = [24, 28, 38], conTono = false;
   function tono() {
     var dia = entre((pintado - DIA_DESDE) / (DIA_HASTA - DIA_DESDE));
     if (dia === 0 && !conTono) return;
     conTono = dia > 0;
+    dia = dia * dia * (3 - 2 * dia);
     document.documentElement.style.setProperty("--sombra", (1 - dia).toFixed(3));
-    if (!letras) letras = busca();
-    var alto = window.innerHeight, horizonte = cielo.clientHeight * 0.66;
-    var oscuro = "rgb(" + TINTA.map(function (v) { return Math.round(255 + (v - 255) * dia); }).join(",") + ")";
-    var cajas = letras.map(function (el) { return el.getBoundingClientRect(); });
-    letras.forEach(function (el, i) {
-      var r = cajas[i], st = el.style;
-      if (r.bottom < -200 || r.top > alto + 200) return;
-      var corta = dia > 0 && r.top < horizonte && r.bottom > horizonte;
-      st.color = dia === 0 || r.top >= horizonte ? "" : corta ? "transparent" : oscuro;
-      st.textShadow = corta ? "none" : "";
-      var y = (horizonte - r.top).toFixed(1) + "px";
-      st.backgroundImage = corta ? "linear-gradient(to bottom, " + oscuro + " " + y + ", #fff " + y + ")" : "";
-      st.webkitBackgroundClip = st.backgroundClip = corta ? "text" : "";
-    });
+    var color = dia ? "rgb(" + TINTA.map(function (v) { return Math.round(255 + (v - 255) * dia); }).join(",") + ")" : "";
+    escenas.slice(6).forEach(function (esc) { esc.style.color = color; });
   }
 
   function centro(el) { var r = el.getBoundingClientRect(); return r.top + window.scrollY + r.height / 2; }
@@ -90,7 +68,6 @@
   var estado = { p: 0 }, ultima = -1;
   function alBajar() {
     sesion();
-    tono();
     var p = punto();
     if (quieto.matches || !window.gsap) {
       var n = Math.round(p);
@@ -137,9 +114,6 @@
       var piezas = esc.querySelectorAll(".etiqueta, .entrada, .contenido > .boton, .contenido > .nota, .texto > .nota, .tarjeta, .cifras > div, .funciones h3, .funciones p"); // los marcos de iPhone no se animan (normas de Apple)
       gsap.from(piezas, { opacity: 0, y: 36, duration: 0.9, ease: "power3.out", stagger: 0.07, delay: 0.35, scrollTrigger: disparo });
     });
-
-    // Mientras los textos entran se mueven: la línea del mar se recalcula hasta que se paran.
-    gsap.ticker.add(function () { if (conTono && gsap.ticker.frame % 3 === 0) tono(); });
 
     gsap.to(".baja span", { y: 6, duration: 1.1, ease: "sine.inOut", repeat: -1, yoyo: true });
     gsap.to(".baja", { opacity: 0, scrollTrigger: { trigger: "#inicio", start: "top top", end: "30% top", scrub: true } });

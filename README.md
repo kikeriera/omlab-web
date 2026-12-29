@@ -8,7 +8,7 @@ Este repositorio es público: todo lo que hay aquí se puede ver en internet. No
 
 - `index.html`, `estilo.css`, `web.js`: una sola página. El cielo es una pieza fija que amanece al bajar.
 - `cielo.js`: el amanecer de la app, dibujado en la web. Al abrir se ve una imagen fija del mismo cielo (`img/cielo-ancho.webp` y `img/cielo-alto.webp`) y la animación empieza al cargar la página o al bajar. Si cambia el cielo de noche, hay que rehacer esas dos imágenes.
-- Desde la última parte, con el cielo ya de día, los textos pasan a oscuro; sobre el mar siguen en blanco (`tono()` en `web.js`).
+- Desde la última parte, con el cielo ya de día, los textos pasan poco a poco de blanco a casi negro y el mar se aclara a la vez (`tono()` en `web.js`, `verano` en `cielo.js`: van en el mismo tramo).
 - `img/`: capturas reales de la app dentro del marco oficial de Apple (en dos tamaños: las que acaban en `-m` son para pantallas pequeñas), logotipo, iconos, insignia oficial del App Store y `compartir.jpg`, la imagen que sale al compartir el enlace.
 - `robots.txt` y `sitemap.xml`: para los buscadores.
 - Al cambiar `estilo.css`, `cielo.js` o `web.js`, subir el número `?v=` en las cuatro páginas: Cloudflare guarda la versión anterior cuatro horas.
