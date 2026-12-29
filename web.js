@@ -65,11 +65,26 @@
     vuelta.textContent = "-" + reloj(600 - v * 600);
   }
 
-  var estado = { p: 0 }, ultima = -1;
+  // El final: al bajar por el mirador, la cámara se acerca a la isla de Tabarca hasta dejarla en primer plano.
+  var mirador = document.querySelector(".mirador"), lienzo = cielo.querySelector("canvas");
+  function cerca() {
+    if (!mirador) return 0;
+    var r = mirador.getBoundingClientRect();
+    if (quieto.matches) return r.top < window.innerHeight * 0.5 ? 1 : 0;
+    return entre((window.innerHeight - r.top) / Math.max(1, r.height));
+  }
+  function acerca(z) {
+    amanecer.isla(z);
+    var e = z * z * (3 - 2 * z);
+    lienzo.style.transform = e > 0.001 && !quieto.matches ? "scale(" + (1 + 0.07 * e).toFixed(4) + ")" : "";
+  }
+
+  var estado = { p: 0, z: 0 }, ultima = -1;
   function alBajar() {
     sesion();
-    var p = punto();
+    var p = punto(), z = cerca();
     if (quieto.matches || !window.gsap) {
+      acerca(z);
       var n = Math.round(p);
       if (n === ultima) return;
       var primera = ultima < 0; ultima = n;
@@ -77,7 +92,7 @@
       cielo.style.opacity = "0";
       setTimeout(function () { pinta(n); cielo.style.opacity = "1"; }, 350);
     } else {
-      gsap.to(estado, { p: p, duration: 0.7, ease: "power2.out", overwrite: true, onUpdate: function () { pinta(estado.p); } });
+      gsap.to(estado, { p: p, z: z, duration: 0.7, ease: "power2.out", overwrite: true, onUpdate: function () { pinta(estado.p); acerca(estado.z); } });
     }
   }
   pinta(0);

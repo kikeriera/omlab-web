@@ -21,6 +21,7 @@ window.OmlabCielo = function (lienzo) {
   var ctx = lienzo.getContext("2d", { alpha: false }), aparte = document.createElement("canvas"), otro = aparte.getContext("2d", { willReadFrequently: true });
   var W = 0, H = 0, dpr = 1, paso = 0, quieto = false, inicio = performance.now() / 1000;
   var lanzadas = 0, salida = null, solAntes = -1;
+  var isla = 0;   // de 0 (no se ve) a 1 (la isla de Tabarca, cerca)
 
   function lim(v) { return Math.max(0, Math.min(1, v)); }
   function mix(x, y, t) { return [x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t]; }
@@ -362,6 +363,92 @@ window.OmlabCielo = function (lienzo) {
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by - vela * 1.16, 7, 0, 6.2832); ctx.fill();
     }
 
+    // La isla de Tabarca, al final de la página: primero es un punto en el horizonte y, al bajar, la cámara se acerca
+    // hasta dejarla de lado a lado, con mar por detrás y por delante. Formas planas y sin contorno, como el resto del cielo.
+    if (isla > 0.001) {
+      var e = isla * isla * (3 - 2 * isla), retrato = W / Math.max(1, H) < 0.8;
+      // u va de 0 a 1 a lo largo del pueblo amurallado; el resto de la isla, baja y llana, sigue hacia la izquierda hasta u = -1.9.
+      var L = W * (0.085 + ((retrato ? 2.2 : 0.92) - 0.085) * Math.pow(e, 1.7)), ancla = -0.45 + ((retrato ? 0.41 : 0.5) + 0.45) * Math.pow(e, 1.3);
+      var ix = W * 0.5 - ancla * L, iy = h + e * mh * (retrato ? 0.34 : 0.3), bruma = (1 - e) * 0.5;
+      var IX = function (u) { return ix + u * L; };
+      var col = function (c, al) { return tinta(mix(c, lejos, bruma), al); };
+      var caja = function (u, v, w, al, c) { ctx.fillStyle = col(c); ctx.fillRect(IX(u), iy - (v + al) * L, w * L + 0.6, al * L + 0.6); };
+      var poli = function (pts, c) {
+        ctx.fillStyle = col(c); ctx.beginPath(); ctx.moveTo(IX(pts[0]), iy - pts[1] * L);
+        for (var n = 2; n < pts.length; n += 2) ctx.lineTo(IX(pts[n]), iy - pts[n + 1] * L);
+        ctx.closePath(); ctx.fill();
+      };
+      var az2 = function (n, mm) { return frac(Math.sin(n * 17.371 + mm * 61.247) * 35713.917); };
+      var MURO = [[0.10, 0.225, 0.022, 0], [0.225, 0.34, 0.027, 1], [0.34, 0.545, 0.030, 0], [0.545, 0.575, 0.025, 1], [0.575, 0.70, 0.022, 0], [0.70, 0.79, 0.026, 1], [0.79, 0.875, 0.021, 0], [0.875, 0.905, 0.029, 1]];
+      var alto = function (u) { for (var n = 0; n < MURO.length; n++) if (u >= MURO[n][0] && u < MURO[n][1]) return MURO[n][2]; return 0.012; };
+      var palmera = function (u, v, t2) {
+        ctx.fillStyle = col([86, 74, 60]); ctx.fillRect(IX(u) - L * 0.0006, iy - (v + t2) * L, Math.max(0.8, L * 0.0012), t2 * L);
+        ctx.fillStyle = col([58, 92, 70]); ctx.beginPath(); elipse(ctx, IX(u) - L * 0.006, iy - (v + t2) * L - L * 0.004, L * 0.012, L * 0.007); ctx.fill();
+      };
+      ctx.save(); ctx.globalAlpha = lim(isla * 5);
+      // Reflejo en el agua, bajo la muralla.
+      g = ctx.createLinearGradient(0, iy, 0, iy + L * 0.04);
+      g.addColorStop(0, tinta(mix(hondo, [70, 78, 84], 0.5), 0.5)); g.addColorStop(1, tinta(hondo, 0));
+      ctx.fillStyle = g; ctx.fillRect(IX(-1.86), iy, L * 2.84, L * 0.04);
+      // El campo: la parte llana de la isla, con su borde de roca, el islote de la punta, el faro y la torre de San José.
+      poli([-1.98, 0, -1.965, 0.006, -1.93, 0.007, -1.915, 0], [104, 92, 78]);
+      poli([-1.88, 0, -1.86, 0.008, -1.78, 0.013, -1.5, 0.016, -1.1, 0.017, -0.7, 0.018, -0.42, 0.015, -0.3, 0.009, -0.16, 0.008, -0.04, 0.012, 0.10, 0.017, 0.10, 0], [186, 168, 128]);
+      poli([-1.86, 0.008, -1.78, 0.013, -1.5, 0.016, -1.1, 0.017, -0.7, 0.018, -0.42, 0.015, -0.42, 0.0105, -0.7, 0.0125, -1.1, 0.0115, -1.5, 0.0105, -1.78, 0.008], [150, 158, 112]);
+      poli([-1.88, 0, -1.86, 0.004, -0.42, 0.004, -0.3, 0.003, 0.10, 0.004, 0.10, 0], [118, 104, 86]);
+      // El faro: casa blanca y torre con linterna.
+      caja(-1.60, 0.015, 0.05, 0.016, [247, 244, 236]); caja(-1.602, 0.031, 0.054, 0.0025, [198, 126, 96]);
+      caja(-1.582, 0.031, 0.013, 0.03, [240, 236, 226]); caja(-1.585, 0.061, 0.019, 0.003, [120, 112, 104]); caja(-1.580, 0.064, 0.009, 0.008, [70, 84, 100]);
+      poli([-1.582, 0.072, -1.569, 0.072, -1.5755, 0.079], [120, 112, 104]);
+      // La torre de San José: de piedra, ancha abajo y recta arriba.
+      poli([-0.80, 0.017, -0.752, 0.017, -0.757, 0.05, -0.795, 0.05], [176, 160, 132]); poli([-0.80, 0.017, -0.786, 0.017, -0.787, 0.05, -0.795, 0.05], [150, 136, 112]);
+      caja(-0.797, 0.05, 0.042, 0.003, [190, 174, 146]);
+      if (L > 620) { caja(-0.777, 0.034, 0.004, 0.006, [96, 88, 80]); caja(-0.766, 0.034, 0.004, 0.006, [96, 88, 80]); }
+      // El puerto: espigón, barcas y las casas bajas del istmo.
+      poli([-0.36, 0, -0.36, 0.0055, -0.13, 0.0055, -0.125, 0], [132, 124, 114]);
+      [-0.33, -0.29, -0.262, -0.225, -0.19, -0.16].forEach(function (u, n) {
+        caja(u, 0.0055, 0.018 + (n % 2) * 0.006, 0.0035, [250, 250, 248]); caja(u + 0.004, 0.009, 0.007, 0.003, n % 3 ? [250, 250, 248] : [70, 110, 150]);
+        ctx.fillStyle = col([90, 90, 96], 0.8); ctx.fillRect(IX(u + 0.012), iy - 0.026 * L, Math.max(0.6, L * 0.0007), 0.014 * L);
+      });
+      [[-0.115, 0.022, 0.009, 0], [-0.088, 0.03, 0.011, 4], [-0.052, 0.02, 0.008, 2], [-0.028, 0.026, 0.012, 6], [0.004, 0.02, 0.009, 0], [0.03, 0.03, 0.011, 4], [0.066, 0.028, 0.01, 2]].forEach(function (C) {
+        caja(C[0], 0.009 + (C[0] > -0.04 ? 0.004 : 0), C[1], C[2], [[247, 244, 236], [238, 229, 208], [226, 192, 128], [216, 156, 118]][C[3] / 2]);
+      });
+      [-0.44, -0.41, -0.125, -0.07, -0.012, 0.022, 0.056, 0.09].forEach(function (u, n) { palmera(u, u < -0.3 ? 0.014 : 0.012, 0.011 + az2(n, 13) * 0.007); });
+      // Las rocas de la punta del pueblo.
+      poli([0.905, 0, 0.905, 0.012, 0.93, 0.008, 0.965, 0.005, 1, 0.002, 1, 0], [104, 92, 78]);
+      // Casas: una fila de fondo, más pálida, y otra delante. Blancas, crema, ocre y teja.
+      var CASAS = [[247, 244, 236], [247, 244, 236], [238, 229, 208], [247, 244, 236], [226, 192, 128], [240, 234, 222], [216, 156, 118], [247, 244, 236], [232, 214, 170]];
+      [0, 1].forEach(function (fila) {
+        for (var n = 0; n < 74; n++) {
+          var u = 0.108 + n * 0.0105 + (az2(n, fila) - 0.5) * 0.004, w = 0.0105 + az2(n, fila + 2) * 0.011;
+          if (u + w > 0.347 && u < 0.442) continue;
+          if (u + w > 0.9) continue;
+          var v = alto(u + w / 2), al = fila ? 0.010 + az2(n, 5) * 0.011 : 0.018 + az2(n, 7) * 0.014;
+          var c = CASAS[Math.floor(az2(n, fila + 9) * CASAS.length)];
+          if (!fila) c = mix(c, [226, 224, 222], 0.35);
+          caja(u, v - 0.001, w, al, c);
+          if (az2(n, fila + 11) > 0.62) caja(u - 0.0008, v + al - 0.001, w + 0.0016, 0.0022, [198, 126, 96]);
+          if (fila && L > 620) { ctx.fillStyle = col([92, 104, 122], 0.75); ctx.fillRect(IX(u + w * 0.3), iy - (v + al * 0.62) * L, Math.max(1, L * 0.0016), Math.max(1, L * 0.0026)); }
+        }
+      });
+      caja(0.775, 0.021, 0.092, 0.019, [247, 244, 236]); caja(0.79, 0.04, 0.06, 0.0025, [226, 222, 212]);
+      // Palmeras junto a la iglesia.
+      [0.452, 0.462, 0.474, 0.488, 0.50, 0.515, 0.33, 0.318].forEach(function (u, n) { palmera(u, 0.03, 0.012 + az2(n, 3) * 0.008); });
+      // La iglesia: nave de piedra, tejado y dos torres.
+      caja(0.352, 0.029, 0.086, 0.05, [164, 152, 132]); caja(0.352, 0.029, 0.024, 0.05, [140, 128, 110]);
+      poli([0.350, 0.079, 0.440, 0.079, 0.432, 0.089, 0.358, 0.089], [180, 166, 144]);
+      [0.356, 0.3705].forEach(function (u) {
+        caja(u, 0.079, 0.009, 0.024, [150, 138, 120]);
+        poli([u - 0.0008, 0.103, u + 0.0098, 0.103, u + 0.0045, 0.110], [128, 116, 100]);
+        if (L > 620) caja(u + 0.003, 0.090, 0.003, 0.007, [84, 78, 72]);
+      });
+      if (L > 620) { caja(0.392, 0.029, 0.007, 0.014, [96, 88, 80]); caja(0.41, 0.052, 0.004, 0.008, [104, 96, 88]); caja(0.424, 0.052, 0.004, 0.008, [104, 96, 88]); }
+      // La muralla, a tramos al sol y a la sombra, y la línea del agua.
+      MURO.forEach(function (M) { caja(M[0], 0, M[1] - M[0], M[2], M[3] ? [146, 132, 112] : [182, 166, 140]); caja(M[0], M[2] - 0.0025, M[1] - M[0], 0.0025, M[3] ? [160, 146, 124] : [198, 182, 156]); });
+      caja(0.10, 0, 0.805, 0.0045, [104, 96, 86]);
+      ctx.fillStyle = tinta(BLANCO, 0.35 * e); ctx.fillRect(IX(-1.88), iy - 0.5, L * 2.88, Math.max(1, L * 0.0012));
+      ctx.restore();
+    }
+
     // Brillo de lente cuando el sol ya está alto: halo, raya de luz, rayos anchos y círculos en diagonal.
     if (sol > 0.45) {
       var fl = Math.min(1, (sol - 0.45) / 0.3), D = d * 2, halo = D * 1.5;
@@ -425,6 +512,8 @@ window.OmlabCielo = function (lienzo) {
   return {
     // p: de 0 (noche) a 1 (pleno día).
     pon: function (p) { paso = lim(p); if (paso > 0) arranca(); if (quieto && enMarcha) dibuja(0); },
+    // z: de 0 (sin isla) a 1 (la cámara ya está cerca de la isla).
+    isla: function (z) { z = lim(z); if (z === isla) return; isla = z; if (quieto && enMarcha) dibuja(0); },
     quieto: function (q) { quieto = !!q; if (quieto) { if (enMarcha) dibuja(0); else arranca(); } }
   };
 };
