@@ -19,7 +19,10 @@ TEXTO = re.compile(r"(<(title|h1|h2|h3|p|li|dd|button)\b[^>]*>)((?:(?!" + BLOQUE
 ENLACE = re.compile(r"(<nav\b.*?</nav>)", re.S)
 ATRIBUTO = re.compile(r'((?:\balt|aria-label|data-escuchar|data-parar)=")([^"]+)(")')
 META = re.compile(r'(<meta (?:name|property)="(?:description|og:title|og:description|og:image:alt)" content=")([^"]+)(")')
-DATOS = re.compile(r'("(?:description)":")([^"]+)(")')
+DATOS = re.compile(r'("(?:description|alternateName)":")([^"]+)(")')
+LD = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
+FAQ = re.compile(r"<!-- datos -->.*?<!-- /datos -->", re.S)
+ETIQUETA = {"es": "es", "en": "en", "fr": "fr", "de": "de", "it": "it", "pt": "pt-BR"}
 MENU = re.compile(r"<!-- menu -->.*?<!-- /menu -->", re.S)
 
 
@@ -46,6 +49,34 @@ def textos():
     return vistos
 
 
+def limpio(t):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", t)).strip()
+
+
+def preguntas(h, idioma):
+    """Datos marcados de la página de soporte: cada título con su respuesta, tal como se leen en la página."""
+    cuerpo = re.search(r"<main\b.*?</main>", h, re.S)[0]
+    pares = re.findall(r"<h2>(.*?)</h2>(.*?)(?=<h2>|</main>)", cuerpo, re.S)
+    d = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": ETIQUETA[idioma],
+         "mainEntity": [{"@type": "Question", "name": limpio(q), "acceptedAnswer": {"@type": "Answer", "text": limpio(r)}} for q, r in pares]}
+    bloque = '<!-- datos --><script type="application/ld+json">' + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "</script><!-- /datos -->"
+    return FAQ.sub(lambda m: bloque, h)
+
+
+def mapa():
+    """sitemap.xml, con las versiones de cada página en los demás idiomas."""
+    def url(i, p):
+        return "https://www.omlab.es/" + ("" if i == "es" else i + "/") + ("" if p == "index.html" else p)
+    filas = []
+    for i in ETIQUETA:
+        for p in PAGINAS:
+            otras = "".join(f'<xhtml:link rel="alternate" hreflang="{j}" href="{url(j, p)}"/>' for j in ETIQUETA)
+            otras += f'<xhtml:link rel="alternate" hreflang="x-default" href="{url("es", p)}"/>'
+            filas.append(f"  <url><loc>{url(i, p)}</loc>{otras}</url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + "\n".join(filas) + "\n</urlset>\n")
+
+
 def genera(idioma, pagina, trad):
     h = recorre(lee(pagina), lambda t: trad[t])
     h = h.replace('<html lang="es">', f'<html lang="{"pt-BR" if idioma == "pt" else idioma}">').replace('content="es_ES"', f'content="{IDIOMAS[idioma]}"')
@@ -61,6 +92,18 @@ def genera(idioma, pagina, trad):
     for voz in ("emma", "martin"):
         if (RAIZ / "audio" / f"muestra-{voz}-{idioma}.mp3").exists():
             h = h.replace(f"audio/muestra-{voz}.mp3", f"audio/muestra-{voz}-{idioma}.mp3")
+    # Imagen de compartir con el texto en su idioma, y los demás idiomas como alternativos.
+    h = h.replace("https://www.omlab.es/img/compartir.jpg", f"https://www.omlab.es/img/compartir-{idioma}.jpg")
+    h = h.replace(f'<meta property="og:locale:alternate" content="{IDIOMAS[idioma]}">', '<meta property="og:locale:alternate" content="es_ES">')
+    # Datos marcados: la página, en su idioma y con su dirección.
+    def datos(m):
+        d = json.loads(m[2])
+        for nodo in d.get("@graph", []):
+            if nodo.get("@type") == "WebPage":
+                nodo.update({"@id": f"https://www.omlab.es/{idioma}/#pagina", "url": f"https://www.omlab.es/{idioma}/", "inLanguage": ETIQUETA[idioma],
+                             "name": re.search(r"<title>(.*?)</title>", h)[1]})
+        return m[1] + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + m[3]
+    h = LD.sub(datos, h, count=1) if "<!-- datos -->" not in h else preguntas(h, idioma)
     if idioma == "fr":
         h = h.replace('width="180" height="60"', 'width="190" height="60"')
 
@@ -88,7 +131,9 @@ if __name__ == "__main__":
                 paginas[RAIZ / idioma / p] = genera(idioma, p, trad)
     if faltan:
         sys.exit("Faltan traducciones, no se ha escrito nada:\n" + "\n".join(faltan))
+    paginas[RAIZ / "soporte.html"] = preguntas(lee("soporte.html"), "es")
+    paginas[RAIZ / "sitemap.xml"] = mapa()
     for ruta, h in paginas.items():
         ruta.parent.mkdir(exist_ok=True)
         ruta.write_text(h, encoding="utf-8")
-    print(len(paginas), "páginas escritas")
+    print(len(paginas) - 2, "páginas escritas, más los datos de soporte.html y sitemap.xml")

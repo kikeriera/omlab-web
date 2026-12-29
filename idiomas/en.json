@@ -9,12 +9,12 @@
  "❚❚ Parar a Emma": "❚❚ Stop Emma",
  "▶ Escuchar a Martín": "▶ Listen to Martín",
  "❚❚ Parar a Martín": "❚❚ Stop Martín",
- "Pantalla Hoy, con la sesión del día y el botón Un respiro.": "The Today screen, with the session of the day and the Un respiro button.",
+ "Pantalla Hoy, con la sesión del día y el botón Un respiro.": "The Today screen, with the session of the day and the “A breather” button.",
  "Pantalla del diario, con dos notas.": "The journal screen, with two notes.",
  "Pantalla de progreso, con las etapas del camino conseguidas.": "The progress screen, with the stages of the path achieved so far.",
  "Omlab es la app de meditación diseñada para que no la necesites: un programa guiado de ocho semanas, 56 sesiones y diez minutos al día. Para iPhone y Android.": "Omlab is the meditation app designed so you won’t need it: a guided eight-week program, 56 sessions, ten minutes a day. For iPhone and Android.",
  "Omlab: app para aprender a meditar en ocho semanas": "Omlab: learn to meditate in eight weeks",
- "Amanecer sobre el mar con el logotipo de Omlab y el texto: la app de meditación diseñada para que no la necesites.": "Sunrise over the sea with the Omlab logo and a line in Spanish: the meditation app designed so you won’t need it.",
+ "Amanecer sobre el mar con el logotipo de Omlab y el texto: la app de meditación diseñada para que no la necesites.": "Sunrise over the sea with the Omlab logo and the line: the meditation app designed so you won’t need it.",
  "Programa guiado de ocho semanas para aprender a meditar desde cero: 56 sesiones de unos diez minutos, una nueva cada día.": "A guided eight-week program for learning to meditate from scratch: 56 sessions of about ten minutes, with a new one each day.",
  "Beneficios": "Benefits",
  "El método": "The method",
@@ -86,7 +86,7 @@
  "¿Por qué la siguiente sesión está cerrada?": "Why is the next session locked?",
  "El programa abre una sesión nueva cada día, después de hacer la anterior. La de hoy y las que ya has hecho puedes repetirlas cuando quieras.": "The program unlocks a new session each day, once you’ve done the previous one. You can repeat today’s session and the ones you’ve completed whenever you like.",
  "¿Dónde está la bienvenida?": "Where is the introduction?",
- "En la pestaña Programa, la primera de la lista. Explica en cuatro minutos cómo practicar, y puedes volver a verla siempre que quieras.": "In the Program tab, first in the list. It explains how to practice in four minutes, and you can watch it again whenever you like.",
+ "En la pestaña Programa, la primera de la lista. Explica en cuatro minutos cómo practicar, y puedes volver a verla siempre que quieras.": "In the Program tab, first in the list. It explains how to practice in about six minutes, and you can watch it again whenever you like.",
  "Quiero cambiar la voz": "I want to change the voice",
  "En la pestaña Ajustes, toca Voz y elige entre Emma y Martín. El cambio vale para todas las sesiones.": "In the Settings tab, tap Voice and choose Emma or Martín. The change applies to every session.",
  "No me llega el recordatorio": "I’m not getting the reminder",
@@ -144,5 +144,6 @@
  "Puedes pedirnos que te digamos qué datos tuyos tenemos, que los corrijamos o que los borremos. En la práctica solo tendremos los correos que nos hayas enviado y, si compartes con amigos, tus resúmenes. Como no llevan tu correo ni tu cuenta, no podemos saber cuáles son los tuyos: la forma de borrarlos es dejar de compartir en Ajustes. Escríbenos a <a href=\"mailto:info@omlab.es\">info@omlab.es</a>. Si crees que no hemos respondido bien, puedes acudir a la Agencia Española de Protección de Datos.": "You can ask us what data we hold about you, and ask us to correct or delete it. In practice, we’ll only have the emails you’ve sent us and, if you share with friends, your summaries. Since they don’t carry your email or account, we can’t tell which ones are yours: the way to delete them is to stop sharing in Settings. Write to us at <a href=\"mailto:info@omlab.es\">info@omlab.es</a>. If you think we haven’t responded properly, you can contact the Spanish Data Protection Agency (AEPD).",
  "Cambios": "Changes",
  "Si la app cambia y empieza a tratar algún dato, lo explicaremos aquí antes de publicar esa versión y cambiaremos la fecha de arriba.": "If the app changes and starts handling any data, we’ll explain it here before releasing that version and update the date above.",
- "Idioma: español": "Language: English"
+ "Idioma: español": "Language: English",
+ "Omlab: aprende a meditar": "Omlab: learn to meditate"
 }

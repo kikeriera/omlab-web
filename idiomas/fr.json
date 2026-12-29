@@ -9,12 +9,12 @@
  "❚❚ Parar a Emma": "❚❚ Arrêter Emma",
  "▶ Escuchar a Martín": "▶ Écouter Martín",
  "❚❚ Parar a Martín": "❚❚ Arrêter Martín",
- "Pantalla Hoy, con la sesión del día y el botón Un respiro.": "L’écran Aujourd’hui, avec la séance du jour et le bouton Un respiro.",
+ "Pantalla Hoy, con la sesión del día y el botón Un respiro.": "L’écran Aujourd’hui, avec la séance du jour et le bouton Une respiration.",
  "Pantalla del diario, con dos notas.": "L’écran du journal, avec deux notes.",
  "Pantalla de progreso, con las etapas del camino conseguidas.": "L’écran de progression, avec les étapes du chemin franchies.",
  "Omlab es la app de meditación diseñada para que no la necesites: un programa guiado de ocho semanas, 56 sesiones y diez minutos al día. Para iPhone y Android.": "Omlab est l’app de méditation conçue pour que vous n’en ayez plus besoin : un programme guidé de huit semaines, 56 séances, dix minutes par jour. Pour iPhone et Android.",
  "Omlab: app para aprender a meditar en ocho semanas": "Omlab : apprendre à méditer en huit semaines",
- "Amanecer sobre el mar con el logotipo de Omlab y el texto: la app de meditación diseñada para que no la necesites.": "Lever de soleil sur la mer avec le logo Omlab et une phrase en espagnol : l’app de méditation conçue pour que vous n’en ayez plus besoin.",
+ "Amanecer sobre el mar con el logotipo de Omlab y el texto: la app de meditación diseñada para que no la necesites.": "Lever de soleil sur la mer avec le logo Omlab et la phrase : l’app de méditation conçue pour que vous n’en ayez plus besoin.",
  "Programa guiado de ocho semanas para aprender a meditar desde cero: 56 sesiones de unos diez minutos, una nueva cada día.": "Un programme guidé de huit semaines pour apprendre à méditer en partant de zéro : 56 séances d’une dizaine de minutes, une nouvelle chaque jour.",
  "Beneficios": "Bienfaits",
  "El método": "La méthode",
@@ -144,5 +144,6 @@
  "Puedes pedirnos que te digamos qué datos tuyos tenemos, que los corrijamos o que los borremos. En la práctica solo tendremos los correos que nos hayas enviado y, si compartes con amigos, tus resúmenes. Como no llevan tu correo ni tu cuenta, no podemos saber cuáles son los tuyos: la forma de borrarlos es dejar de compartir en Ajustes. Escríbenos a <a href=\"mailto:info@omlab.es\">info@omlab.es</a>. Si crees que no hemos respondido bien, puedes acudir a la Agencia Española de Protección de Datos.": "Vous pouvez nous demander quelles données nous avons sur vous, de les corriger ou de les supprimer. En pratique, nous n’aurons que les e-mails que vous nous avez envoyés et, si vous partagez avec des amis, vos résumés. Comme ils ne portent ni votre e-mail ni votre compte, nous ne pouvons pas savoir lesquels sont les vôtres : pour les supprimer, il faut cesser de partager dans Réglages. Écrivez-nous à <a href=\"mailto:info@omlab.es\">info@omlab.es</a>. Si vous estimez que nous n’avons pas bien répondu, vous pouvez vous adresser à l’Agence espagnole de protection des données (AEPD).",
  "Cambios": "Modifications",
  "Si la app cambia y empieza a tratar algún dato, lo explicaremos aquí antes de publicar esa versión y cambiaremos la fecha de arriba.": "Si l’app change et commence à traiter des données, nous l’expliquerons ici avant de publier cette version et mettrons à jour la date ci-dessus.",
- "Idioma: español": "Langue : français"
+ "Idioma: español": "Langue : français",
+ "Omlab: aprende a meditar": "Omlab : apprenez à méditer"
 }

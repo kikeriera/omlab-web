@@ -28,18 +28,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
 </head>
-<body class="pagina">
+<body class="pagina" data-aparato="android">
 <header class="cabecera">
-  <a class="logo" href="./" aria-label="Omlab, ir al inicio"></a>
-  <nav aria-label="Ayuda"><a href="soporte.html">Soporte</a><a href="privacidad.html">Privacidad</a></nav>
+  <a class="logo" href="./" data-pagina="" data-t-aria="logo" aria-label="Omlab, ir al inicio"></a>
+  <nav data-t-aria="nav" aria-label="Ayuda"><a href="soporte.html" data-pagina="soporte.html" data-t="soporte">Soporte</a><a href="privacidad.html" data-pagina="privacidad.html" data-t="privacidad">Privacidad</a></nav>
 </header>
 <main class="texto">
-<h1>Te invitan a meditar</h1>
-<p class="entrada">Alguien quiere meditar contigo en Omlab. Si aceptas, veréis el uno del otro el nombre, la semana del programa, las etapas del camino y los días seguidos. Nada más.</p>
-<p id="abrir" hidden><a class="boton lleno" id="enlace" href="#">Abrir la invitación en Omlab</a></p>
-<p id="roto" hidden>Este enlace está incompleto. Pide a quien te lo envió que te lo mande otra vez.</p>
-<h2>Si no se abre</h2>
-<p>La invitación se abre con la app Omlab en un móvil Android. Si aún no la tienes, instálala primero y vuelve a tocar el enlace que te enviaron.</p>
+<h1 data-t="h1">Te invitan a meditar</h1>
+<p class="entrada" data-t="entrada">Alguien quiere meditar contigo en Omlab. Si aceptas, veréis el uno del otro el nombre, la semana del programa, las etapas del camino y los días seguidos. Nada más.</p>
+<p id="abrir" hidden><a class="boton lleno" id="enlace" href="#" data-t="abrir">Abrir la invitación en Omlab</a></p>
+<p id="roto" hidden data-t="roto">Este enlace está incompleto. Pide a quien te lo envió que te lo mande otra vez.</p>
+<h2 data-t="ayuda">Si no se abre</h2>
+<p data-t="abre">La invitación se abre con la app Omlab en un móvil Android. Si aún no la tienes, instálala primero y vuelve a tocar el enlace que te enviaron.</p>
 </main>
 <script>
 // El código va detrás de la almohadilla: no llega al servidor.
@@ -51,5 +51,6 @@ if (/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(c)) {
   document.getElementById('roto').hidden = false;
 }
 </script>
+<script src="invitacion.js?v=1"></script>
 </body>
 </html>

@@ -22,11 +22,14 @@ Este repositorio es público: todo lo que hay aquí se puede ver en internet. No
 
 ## Idiomas
 
-Español (la raíz), inglés, francés, alemán, italiano y portugués de Brasil (`en/`, `fr/`, `de/`, `it/`, `pt/`): portada, soporte y privacidad. Las invitaciones siguen solo en español.
+Español (la raíz), inglés, francés, alemán, italiano y portugués de Brasil (`en/`, `fr/`, `de/`, `it/`, `pt/`): portada, soporte y privacidad. Las invitaciones son una sola página cada una: `invitacion.js` les cambia el texto al idioma del móvil de quien las abre (si no es uno de los seis, español, como la app). Sus textos están en ese archivo y usan los nombres de la app.
 
 - Las páginas de esas carpetas **no se editan a mano**: salen de las españolas con `python3 idiomas/generar.py`. Las traducciones están en `idiomas/<idioma>.json`.
 - Al cambiar un texto o una pieza en español: poner la traducción nueva en los cinco `.json` y volver a generar. Si falta alguna, avisa y no escribe nada.
 - La app será multiidioma (Kike, 29-12-2026): las páginas traducidas no dicen que esté en español y nombran sus pantallas en cada idioma («Settings», «Réglages»…). Comprobar que coinciden con los nombres de la app cuando esté traducida.
+- Los nombres de pantallas y botones de las páginas traducidas coinciden con los de la app (comprobado el 29-12-2026 con `Localizable.xcstrings`). La bienvenida dura unos cuatro minutos en español y unos seis en inglés; soporte lo dice así. Revisarlo cuando se grabe en los demás idiomas.
+- Datos para buscadores y para compartir, por idioma: los escribe `generar.py` (título, descripción, idioma de la página, datos marcados de la portada, preguntas de soporte como `FAQPage` en los seis idiomas, incluido `soporte.html`, y `sitemap.xml` con las versiones de cada página). `sitemap.xml` y el bloque `<!-- datos -->` de `soporte.html` no se editan a mano.
+- Imagen de compartir: `img/compartir.jpg` (español) y `img/compartir-<idioma>.jpg`, de 1200 × 630. Salen de `idiomas/compartir.html#<idioma>`, con una captura de Chrome a ese tamaño (`--headless --screenshot --window-size=1200,630`) pasada a JPG. Rehacerlas si cambia la frase de la portada o el cielo.
 - Las insignias de cada idioma son las oficiales de Apple y de Google. Las dos cajas miden lo mismo (Kike, 29-12-2026): la de Apple va tal cual y la de Google se encoge sin deformarse dentro de una caja negra del mismo tamaño.
 
 ## Verla en este ordenador
