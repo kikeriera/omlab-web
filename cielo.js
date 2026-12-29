@@ -470,9 +470,8 @@ window.OmlabCielo = function (lienzo) {
       });
       ctx.restore();
     }
-    // Cambio de foco, como en el cine: de lejos la isla está un poco desenfocada y se va enfocando al acercarse la cámara.
-    var foco = 4.6 * gordo * Math.pow(1 - e, 2);
-    if (foco > 1.2) capa(foco, false, 1, pintaIsla); else pintaIsla(ctx);
+    // La isla va siempre nítida: desenfocada, de noche no se veía y la silueta gustaba más así (Kike).
+    pintaIsla(ctx);
 
     // El velero de la tarjeta de Hoy cruza el horizonte de punta a punta a lo largo de todo el amanecer.
     // Mientras está oscuro va casi en silueta; con el día coge el color de sus velas (Kike).
