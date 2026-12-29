@@ -38,11 +38,9 @@
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
-<link rel="stylesheet" href="../estilo.css?v=12">
-<!-- La letra Inter se carga sin frenar la página: primero se ve el texto con la letra del sistema. -->
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="../estilo.css?v=13">
+<!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
+<link rel="preload" as="font" type="font/woff2" href="../letra/inter.woff2" crossorigin>
 </head>
 <body class="pagina">
 <header class="cabecera">
@@ -105,7 +103,7 @@
 <p>Wenn du uns an <a href="mailto:info@omlab.es">info@omlab.es</a> schreibst, verwenden wir deine Adresse und deine Nachricht nur, um dir zu antworten. Wir geben nichts weiter und schicken dir keine Werbung.</p>
 
 <h2 id="web">Diese Website</h2>
-<p>Diese Website liegt bei GitHub Pages und läuft über Cloudflare, das sie ausliefert und schützt. Sie lädt die Schrift von Google Fonts und einen Animationsbaustein von jsDelivr. Wie beim Öffnen jeder Seite erhalten diese Dienste die IP-Adresse deiner Verbindung, um dir die Dateien senden zu können.</p>
+<p>Diese Website liegt bei GitHub Pages und läuft über Cloudflare, das sie ausliefert und schützt. Sie lädt einen Animationsbaustein von jsDelivr. Wie beim Öffnen jeder Seite erhalten diese Dienste die IP-Adresse deiner Verbindung, um dir die Dateien senden zu können.</p>
 <p>Cookies sowie Mess- und Werbewerkzeuge werden nur geladen, wenn du sie im Hinweis beim Aufrufen der Seite akzeptierst; du kannst die einen annehmen und die anderen nicht. Wenn du ablehnst, wird keines geladen und die Website funktioniert genauso. Deine Auswahl wird zwölf Monate in deinem Browser gespeichert, und du kannst sie jederzeit unter „Cookies“ am Ende jeder Seite ändern.</p>
 <ul>
   <li><strong>Messung:</strong> Google Analytics und Ahrefs, um zu wissen, wie viele Menschen die Website besuchen und welche Seiten sie ansehen.</li>

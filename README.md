@@ -64,3 +64,7 @@ Lo que hace cada herramienta está en `privacidad.html#web`. Si se añaden herra
 ## Condiciones
 
 `condiciones.html` es la página de condiciones de uso y aviso legal, en los seis idiomas. El domicilio y el NIF del titular los escribe Kike con `poner-mis-datos.command` (doble clic); van en un bloque que el generador no traduce.
+
+## Letra
+
+Inter va en `letra/inter.woff2` (un archivo variable, grosores 400 a 700, letras latinas; licencia SIL Open Font) y cada página la pide con `preload`. La web ya no carga nada de Google Fonts.

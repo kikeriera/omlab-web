@@ -37,11 +37,9 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="stylesheet" href="estilo.css?v=12">
-<!-- La letra Inter se carga sin frenar la página: primero se ve el texto con la letra del sistema. -->
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="estilo.css?v=13">
+<!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
+<link rel="preload" as="font" type="font/woff2" href="letra/inter.woff2" crossorigin>
 </head>
 <body class="pagina">
 <header class="cabecera">
@@ -104,7 +102,7 @@
 <p>Cuando nos escribes a <a href="mailto:info@omlab.es">info@omlab.es</a>, usamos tu dirección y lo que nos cuentas solo para contestarte. No lo compartimos con nadie ni te enviamos publicidad.</p>
 
 <h2 id="web">Esta web</h2>
-<p>Esta web está alojada en GitHub Pages y pasa por Cloudflare, que la entrega y la protege. Carga la letra desde Google Fonts y una pieza de animación desde jsDelivr. Como ocurre al abrir cualquier página, esos servicios reciben la dirección IP de tu conexión para poder enviarte los archivos.</p>
+<p>Esta web está alojada en GitHub Pages y pasa por Cloudflare, que la entrega y la protege. Carga una pieza de animación desde jsDelivr. Como ocurre al abrir cualquier página, esos servicios reciben la dirección IP de tu conexión para poder enviarte los archivos.</p>
 <p>Las cookies y las herramientas de medición y de publicidad solo se cargan si las aceptas en el aviso que sale al entrar; puedes aceptar unas y no otras. Si las rechazas, no se carga ninguna y la web funciona igual. Tu elección se guarda en tu navegador durante doce meses y puedes cambiarla cuando quieras en «Cookies», al pie de cada página.</p>
 <ul>
   <li><strong>Medición:</strong> Google Analytics y Ahrefs, para saber cuántas personas visitan la web y qué páginas ven.</li>

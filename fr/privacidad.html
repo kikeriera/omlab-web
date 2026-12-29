@@ -38,11 +38,9 @@
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
-<link rel="stylesheet" href="../estilo.css?v=12">
-<!-- La letra Inter se carga sin frenar la página: primero se ve el texto con la letra del sistema. -->
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="../estilo.css?v=13">
+<!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
+<link rel="preload" as="font" type="font/woff2" href="../letra/inter.woff2" crossorigin>
 </head>
 <body class="pagina">
 <header class="cabecera">
@@ -105,7 +103,7 @@
 <p>Quand vous nous écrivez à <a href="mailto:info@omlab.es">info@omlab.es</a>, nous utilisons votre adresse et ce que vous nous dites uniquement pour vous répondre. Nous ne les partageons avec personne et ne vous envoyons pas de publicité.</p>
 
 <h2 id="web">Ce site</h2>
-<p>Ce site est hébergé sur GitHub Pages et passe par Cloudflare, qui le diffuse et le protège. Il charge sa police depuis Google Fonts et un élément d’animation depuis jsDelivr. Comme à l’ouverture de n’importe quelle page, ces services reçoivent l’adresse IP de votre connexion pour pouvoir vous envoyer les fichiers.</p>
+<p>Ce site est hébergé sur GitHub Pages et passe par Cloudflare, qui le diffuse et le protège. Il charge un élément d’animation depuis jsDelivr. Comme à l’ouverture de n’importe quelle page, ces services reçoivent l’adresse IP de votre connexion pour pouvoir vous envoyer les fichiers.</p>
 <p>Les cookies et les outils de mesure et de publicité ne sont chargés que si vous les acceptez dans le message affiché à votre arrivée ; vous pouvez accepter les uns et pas les autres. Si vous les refusez, aucun n’est chargé et le site fonctionne de la même façon. Votre choix est conservé dans votre navigateur pendant douze mois et vous pouvez le modifier à tout moment dans « Cookies », en bas de chaque page.</p>
 <ul>
   <li><strong>Mesure :</strong> Google Analytics et Ahrefs, pour savoir combien de personnes visitent le site et quelles pages elles consultent.</li>

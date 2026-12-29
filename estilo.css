@@ -1,4 +1,7 @@
 /* Mientras llega Inter, una letra del sistema con sus mismas medidas: así el texto no salta al cambiar. */
+/* Inter (SIL Open Font License), alojada aquí: un archivo variable con los grosores 400 a 700 y las letras latinas. */
+@font-face { font-family: Inter; font-style: normal; font-weight: 400 700; font-display: swap; src: url(letra/inter.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Inter reserva"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600 700; size-adjust: 106%; ascent-override: 91.4%; descent-override: 22.8%; line-gap-override: 0%; }
 @font-face { font-family: "Inter reserva"; src: local("Arial"), local("ArialMT"); font-weight: 400 500; size-adjust: 107%; ascent-override: 90.5%; descent-override: 22.5%; line-gap-override: 0%; }
 /* Omlab, web de la app. Letra Inter; el azul petróleo no hace falta aquí: sobre el cielo, la acción principal va en blanco. */

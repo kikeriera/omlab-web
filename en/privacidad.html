@@ -38,11 +38,9 @@
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
-<link rel="stylesheet" href="../estilo.css?v=12">
-<!-- La letra Inter se carga sin frenar la página: primero se ve el texto con la letra del sistema. -->
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="../estilo.css?v=13">
+<!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
+<link rel="preload" as="font" type="font/woff2" href="../letra/inter.woff2" crossorigin>
 </head>
 <body class="pagina">
 <header class="cabecera">
@@ -105,7 +103,7 @@
 <p>When you write to <a href="mailto:info@omlab.es">info@omlab.es</a>, we use your address and what you tell us only to reply. We don’t share it with anyone or send you advertising.</p>
 
 <h2 id="web">This website</h2>
-<p>This website is hosted on GitHub Pages and served through Cloudflare, which delivers and protects it. It loads its typeface from Google Fonts and an animation library from jsDelivr. As happens when you open any page, those services receive your connection’s IP address so they can send you the files.</p>
+<p>This website is hosted on GitHub Pages and served through Cloudflare, which delivers and protects it. It loads an animation library from jsDelivr. As happens when you open any page, those services receive your connection’s IP address so they can send you the files.</p>
 <p>Cookies and measurement and advertising tools load only if you accept them in the notice shown when you arrive; you can accept some and not others. If you decline, none of them load and the site works just the same. Your choice is stored in your browser for twelve months, and you can change it at any time under “Cookies”, at the bottom of every page.</p>
 <ul>
   <li><strong>Measurement:</strong> Google Analytics and Ahrefs, to know how many people visit the site and which pages they view.</li>
