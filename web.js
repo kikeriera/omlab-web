@@ -1,6 +1,6 @@
 // Omlab, web de la app.
 // Un solo cielo fijo: el amanecer de la app. Al bajar por la página se hace de día, de la noche al cielo azul.
-// Con «Reducir movimiento» no hay desplazamientos: el cielo y las fotos cambian de escena con un fundido.
+// Con «Reducir movimiento» no hay desplazamientos: el cielo cambia de escena con un fundido.
 
 (function () {
   // Un solo amanecer, el de la app: de la noche al cielo azul, una etapa por escena.
@@ -20,8 +20,6 @@
 
   var cielo = document.getElementById("cielo");
   var escenas = Array.prototype.slice.call(document.querySelectorAll(".escena"));
-  var fotos = Array.prototype.slice.call(document.querySelectorAll("#fotos img"));
-  var sombra = document.querySelector("#fotos .sombra");
   var quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
   var conGsap = !!(window.gsap && window.ScrollTrigger);
 
@@ -46,7 +44,7 @@
     }
   })();
 
-  // Pinta el cielo y las fotos en el punto p: 0 es la primera escena, 1,5 a medio camino entre la segunda y la tercera.
+  // Pinta el cielo en el punto p: 0 es la primera escena, 1,5 a medio camino entre la segunda y la tercera.
   function pinta(p) {
     p = Math.max(0, Math.min(escenas.length - 1, p));
     var i = Math.floor(p), t = p - i;
@@ -60,23 +58,10 @@
     var hor = x.hor + (y.hor - x.hor) * t, sol = x.sol + (y.sol - x.sol) * t;
     cielo.style.setProperty("--hor", (hor * 100).toFixed(2) + "vh");
     cielo.style.setProperty("--sol-y", ((hor - sol) * 100).toFixed(2) + "vh");
-    cielo.style.setProperty("--noche", entre(1 - p / 4).toFixed(3));
-    cielo.style.setProperty("--brasa", entre(1.7 - p * 0.8).toFixed(3));   // la franja roja antes de que asome el sol
+    cielo.style.setProperty("--noche", entre(1 - p / 2).toFixed(3));
+    cielo.style.setProperty("--brasa", entre(1.7 - p * 1.6).toFixed(3));   // la franja roja antes de que asome el sol
     cielo.style.setProperty("--reflejo", entre(sol * 9).toFixed(3));        // destellos en el mar cuando el sol ya está fuera
-    cielo.style.setProperty("--dia", entre((p - 4.4) / 1.4).toFixed(3));    // gaviotas y velero, con el cielo azul
-
-    // Cada foto se ve entera en su escena y se va fundiendo al acercarse a las vecinas.
-    var total = 0;
-    fotos.forEach(function (f) {
-      var o = 0;
-      escenas.forEach(function (esc, n) {
-        if (esc.dataset.foto === f.dataset.foto) o = Math.max(o, entre(1.75 - Math.abs(p - n) * 2.5));
-      });
-      f.style.opacity = o.toFixed(3);
-      if (!quieto.matches) f.style.transform = "scale(" + (1.1 - o * 0.1).toFixed(4) + ")";
-      total = Math.max(total, o);
-    });
-    sombra.style.opacity = total.toFixed(3);
+    cielo.style.setProperty("--dia", entre((p - 2.6) / 1.0).toFixed(3));    // gaviotas y velero, con el cielo azul
   }
 
   function centro(el) { var r = el.getBoundingClientRect(); return r.top + window.scrollY + r.height / 2; }

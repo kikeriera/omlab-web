@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=4">
 </head>
 <body>
 
@@ -28,15 +28,6 @@
   <div class="reflejo"></div>
   <svg class="gaviotas" viewBox="0 0 200 90" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 34q11-13 20-2q9-11 20 2"/><path d="M92 14q8-9 15-1q7-8 15 1"/><path d="M150 58q7-8 13-1q6-7 13 1"/></svg>
   <svg class="velero" viewBox="0 0 60 64"><path d="M29 4v44L6 48z" fill="#f3ead6"/><path d="M33 12v36h21z" fill="#c9cdd3"/><path d="M4 51h52l-7 9H11z" fill="#3b4656"/><path d="M30.5 2v50" stroke="#3b4656" stroke-width="1.6"/></svg>
-</div>
-
-<!-- Fotografías creadas para la web: aparecen y se van al pasar por su escena. -->
-<div id="fotos" aria-hidden="true">
-  <img data-foto="amanecer" src="img/foto-amanecer.jpg" alt="">
-  <img data-foto="dormitorio" src="img/foto-dormitorio.jpg" alt="" loading="lazy">
-  <img data-foto="mar" src="img/foto-mar.jpg" alt="" loading="lazy">
-  <img data-foto="manos" src="img/foto-manos.jpg" alt="" loading="lazy">
-  <div class="sombra"></div>
 </div>
 
 <header class="cabecera">
@@ -64,7 +55,7 @@
   <p class="baja" aria-hidden="true">Baja para que salga el sol <span>↓</span></p>
 </section>
 
-<section class="escena" data-cielo="1" data-sol="0.0" data-hor="0.74" data-foto="amanecer">
+<section class="escena" data-cielo="2" data-sol="0.035" data-hor="0.74">
   <div class="contenido">
     <p class="etiqueta">La idea</p>
     <h2>Ocho semanas.<br>Después, sin nosotros.</h2>
@@ -72,7 +63,7 @@
   </div>
 </section>
 
-<section id="beneficios" class="escena" data-cielo="2" data-sol="0.035" data-hor="0.74" data-foto="dormitorio">
+<section id="beneficios" class="escena" data-cielo="4" data-sol="0.14" data-hor="0.74">
   <div class="contenido ancho">
     <p class="etiqueta">Beneficios</p>
     <h2>Lo que notarás<br>en pocas semanas.</h2>
@@ -88,7 +79,7 @@
   </div>
 </section>
 
-<section id="sesion" class="escena larga" data-cielo="3" data-sol="0.08" data-hor="0.74">
+<section id="sesion" class="escena larga" data-cielo="6" data-sol="0.28" data-hor="0.74">
   <div class="fija">
   <div class="contenido dos">
     <div class="texto">
@@ -126,7 +117,7 @@
   </div>
 </section>
 
-<section id="metodo" class="escena" data-cielo="4" data-sol="0.14" data-hor="0.74">
+<section id="metodo" class="escena" data-cielo="8" data-sol="0.38" data-hor="0.74">
   <div class="contenido dos al-reves">
     <img class="pantalla" src="img/programa.webp" width="772" height="1579" loading="lazy" alt="Pantalla del programa, con la lista de sesiones hechas.">
     <div class="texto">
@@ -143,7 +134,7 @@
   </div>
 </section>
 
-<section id="voces" class="escena" data-cielo="5" data-sol="0.22" data-hor="0.74" data-foto="mar">
+<section id="voces" class="escena" data-cielo="8" data-sol="0.46" data-hor="0.74">
   <div class="contenido ancho">
     <p class="etiqueta">Las voces</p>
     <h2>Dos voces.<br>Elige la tuya.</h2>
@@ -165,7 +156,7 @@
   </div>
 </section>
 
-<section class="escena" data-cielo="6" data-sol="0.3" data-hor="0.74">
+<section class="escena" data-cielo="8" data-sol="0.5" data-hor="0.74">
   <div class="contenido ancho">
     <p class="etiqueta">Cada día</p>
     <h2>Pensada para volver,<br>no para engancharte.</h2>
@@ -177,7 +168,7 @@
   </div>
 </section>
 
-<section class="escena" data-cielo="7" data-sol="0.36" data-hor="0.74" data-foto="manos">
+<section class="escena" data-cielo="8" data-sol="0.5" data-hor="0.74">
   <div class="contenido">
     <p class="etiqueta">Privacidad</p>
     <h2>Sin crear cuenta.<br>Lo tuyo se queda en tu iPhone.</h2>
@@ -205,6 +196,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
-<script src="web.js?v=3"></script>
+<script src="web.js?v=4"></script>
 </body>
 </html>

@@ -130,10 +130,6 @@ footer a { color: inherit; }
   background: radial-gradient(60% 50% at 30% 60%, var(--s6), transparent 70%), radial-gradient(50% 45% at 72% 55%, var(--s6), transparent 70%); }
 
 /* ---------- Fotografías ---------- */
-#fotos { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-#fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; will-change: opacity, transform; }
-#fotos .sombra { position: absolute; inset: 0; opacity: 0; background: linear-gradient(rgba(8, 10, 24, .5), rgba(8, 10, 24, .35) 45%, rgba(8, 10, 24, .6)); }
-@media (prefers-reduced-motion: reduce) { #fotos img, #fotos .sombra { transition: opacity .35s ease; } }
 
 /* ---------- Titulares palabra a palabra ---------- */
 .palabra { display: inline-block; }
@@ -157,8 +153,6 @@ footer a { color: inherit; }
   .larga .fija { padding: 84px 0 24px; }
   .larga .dos { gap: 20px; }
   .larga .viva { width: min(330px, 74vw, calc((100svh - 390px) / 2.045)); }
-  #fotos img[data-foto="amanecer"] { object-position: 66% 50%; }
-  #fotos img[data-foto="dormitorio"] { object-position: 78% 50%; }
 }
 
 /* Insignia oficial del App Store: sin modificar ni animar, con su espacio libre alrededor (un cuarto de su altura). */
