@@ -182,6 +182,14 @@ footer a { color: inherit; }
 .pagina .texto ul { padding-left: 1.25rem; list-style: disc; }
 .pagina .texto li + li { margin-top: .35rem; }
 .pagina .texto a:not(.boton), .pie a { color: #fff; text-underline-offset: 3px; }
+/* En móvil, tamaños de lectura: texto de 16 px, entradilla de 17 y titular de 30, como en las páginas de texto de Apple y de Google (Kike, 29-12-2026). */
+@media (max-width: 560px) {
+  .pagina .texto { font-size: 1rem; line-height: 1.55; padding-top: 24px; }
+  .pagina .texto h1 { font-size: 1.875rem; line-height: 1.15; }
+  .pagina .texto h2 { font-size: 1.1875rem; margin-top: 2rem; }
+  .pagina .texto .entrada { font-size: 1.0625rem; margin-top: .75rem; }
+  .pagina .texto .fecha { font-size: .8125rem; }
+}
 .pie { max-width: 44rem; margin: 0 auto; padding: 24px var(--margen) max(32px, env(safe-area-inset-bottom)); font-size: .8125rem; color: rgba(255,255,255,.75); }
 
 /* ---------- Entrada de la portada ---------- */
