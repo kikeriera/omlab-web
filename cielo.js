@@ -404,8 +404,7 @@ window.OmlabCielo = function (lienzo) {
       ctx.fillStyle = col([176, 160, 132]); ctx.beginPath(); ctx.moveTo(IX(-0.80) - 0.004 * L, iy - 0.015 * L); ctx.lineTo(IX(-0.80), iy - 0.04 * L); ctx.lineTo(IX(-0.80) + 0.034 * L, iy - 0.04 * L); ctx.lineTo(IX(-0.80) + 0.038 * L, iy - 0.015 * L); ctx.closePath(); ctx.fill();
       ctx.fillStyle = col([190, 174, 146]); ctx.fillRect(IX(-0.80) - 0.002 * L, iy - 0.052 * L, 0.038 * L, 0.003 * L + 0.6);
       if (L > 620) { ctx.fillStyle = col([96, 88, 80]); ctx.fillRect(IX(-0.80) + 0.012 * L, iy - 0.04 * L, 0.004 * L, 0.006 * L); ctx.fillRect(IX(-0.80) + 0.021 * L, iy - 0.04 * L, 0.004 * L, 0.006 * L); }
-      // El espigón del istmo, sin barcos (los veleros no atracan ahí, Kike), y las casas bajas.
-      poli([-0.36, 0, -0.36, 0.0055, -0.13, 0.0055, -0.125, 0], [132, 124, 114]);
+      // Las casas bajas del istmo.
       [[-0.115, 0.022, 0.009, 0], [-0.088, 0.03, 0.011, 4], [-0.052, 0.02, 0.008, 2], [-0.028, 0.026, 0.012, 6], [0.004, 0.02, 0.009, 0], [0.03, 0.03, 0.011, 4], [0.066, 0.028, 0.01, 2]].forEach(function (C) {
         caja(C[0], 0.009 + (C[0] > -0.04 ? 0.004 : 0), C[1], C[2], [[247, 244, 236], [238, 229, 208], [226, 192, 128], [216, 156, 118]][C[3] / 2]);
       });
@@ -445,6 +444,15 @@ window.OmlabCielo = function (lienzo) {
       MURO.forEach(function (M) { caja(M[0], 0, M[1] - M[0], M[2], M[3] ? [146, 132, 112] : [182, 166, 140]); caja(M[0], M[2] - 0.0025, M[1] - M[0], 0.0025, M[3] ? [160, 146, 124] : [198, 182, 156]); });
       caja(0.10, 0, 0.805, 0.0045, [104, 96, 86]);
       ctx.fillStyle = tinta(BLANCO, 0.35 * e); ctx.fillRect(IX(-1.88), iy - 0.5, IX(1) - IX(-1.88), Math.max(1, L * 0.0012));
+      // El puerto, donde está de verdad (Kike): pegado al pueblo, junto a la iglesia, en la cara que mira a la costa.
+      // Un espigón de piedra que sale hacia la cámara y, a su abrigo, el barco de pasaje y unas lanchas.
+      caja(0.165, 0.004, 0.05, 0.0075, [250, 250, 248]); caja(0.172, 0.0115, 0.03, 0.005, [250, 250, 248]); caja(0.165, 0.004, 0.05, 0.002, [56, 96, 140]);
+      if (L > 620) [0.176, 0.184, 0.192].forEach(function (u) { caja(u, 0.0125, 0.004, 0.002, [70, 96, 122]); });
+      [[0.105, 0.016], [0.128, 0.02], [0.228, 0.018], [0.252, 0.014]].forEach(function (B, n) {
+        caja(B[0], 0.004, B[1], 0.004, [250, 250, 248]); caja(B[0] + B[1] * 0.3, 0.008, B[1] * 0.4, 0.0025, n % 2 ? [70, 110, 150] : [250, 250, 248]);
+      });
+      poli([0.085, 0, 0.09, 0.0065, 0.29, 0.0065, 0.30, 0.004, 0.305, -0.004, 0.298, -0.007, 0.08, -0.007], [150, 140, 126]);
+      poli([0.08, -0.007, 0.298, -0.007, 0.305, -0.004, 0.30, -0.0025, 0.083, -0.0025], [116, 108, 98]);
       ctx.restore();
     }
     // Cambio de foco, como en el cine: de lejos la isla está un poco desenfocada y se va enfocando al acercarse la cámara.
