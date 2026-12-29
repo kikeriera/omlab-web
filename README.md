@@ -71,6 +71,6 @@ Inter va en `letra/inter.woff2` (un archivo variable, grosores 400 a 700, letras
 
 ## Formulario de contacto
 
-`contacto.html` (en los seis idiomas) envía el mensaje a `/api/contacto`, un servicio de Cloudflare que está en `formulario/`. Comprueba los datos y los manda a info@omlab.es; no guarda nada. No publicar la página antes de que el servicio esté activado: el formulario daría error.
+`contacto.html` (en los seis idiomas) envía el mensaje a `/api/contacto`, un servicio de Cloudflare que está en `formulario/`. Comprueba los datos y los manda a info@omlab.es; no guarda nada.
 
-Para activarlo, en Cloudflare: dar de alta `omlab.es` en Email Sending, verificar info@omlab.es como dirección de destino y publicar el servicio desde `formulario/` con `npx wrangler deploy`. El correo de siempre sigue en Hostinger: no activar Email Routing para `omlab.es` ni cambiar sus MX.
+Activado el 29-12-2026: `omlab.es` está dado de alta en Email Sending e info@omlab.es, verificado como destino. Si se cambia el servicio, publicarlo desde `formulario/` con `npx wrangler deploy` (no se publica solo con la web). El correo de siempre sigue en Hostinger: no activar Email Routing para `omlab.es` ni cambiar sus MX.

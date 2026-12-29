@@ -39,7 +39,7 @@ export default {
         subject: `Mensaje de ${nombre || correo} desde omlab.es`,
         text: `${mensaje}\n\n--\nNombre: ${nombre || "(no lo ha puesto)"}\nCorreo: ${correo}\nIdioma de la página: ${idioma}\n\nPara contestar, responde a este correo.`,
       });
-    } catch { return responde(502, "error"); }
+    } catch (e) { console.error("No se ha enviado:", e.code, e.message); return responde(502, "error"); } // solo el motivo, sin datos de quien escribe
     return responde(200, "enviado");
   },
 };
