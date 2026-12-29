@@ -348,20 +348,7 @@ window.OmlabCielo = function (lienzo) {
       ctx.restore();
     }
 
-    // El velero de la tarjeta de Hoy cruza el horizonte de punta a punta a lo largo de todo el amanecer.
-    // Mientras está oscuro va casi en silueta; con el día coge el color de sus velas (Kike).
-    var vela = Math.max(18, Math.min(32, h * 0.06)), bx = W * (0.94 - 0.88 * paso) + Math.sin(s * 0.12) * W * 0.008, by = h + Math.sin(s * 0.9) * 0.6;
     var claro = lim((paso - 0.3) / 0.4), farol = lim(1 - paso / 0.35);
-    function tri(p) { ctx.beginPath(); ctx.moveTo(bx + vela * p[0], by + vela * p[1]); for (var n = 2; n < p.length; n += 2) ctx.lineTo(bx + vela * p[n], by + vela * p[n + 1]); ctx.closePath(); }
-    ctx.lineWidth = 0.7; ctx.strokeStyle = tinta(mix([150, 128, 124], [64, 69, 82], claro), 0.7);
-    tri([0.02, -1.12, 0.02, -0.18, 0.5, -0.18]); ctx.fillStyle = tinta(mix([112, 92, 88], [230, 209, 168], claro)); ctx.fill(); ctx.stroke();
-    tri([-0.04, -0.95, -0.04, -0.18, -0.42, -0.18]); ctx.fillStyle = tinta(mix([84, 72, 74], [168, 166, 158], claro)); ctx.fill(); ctx.stroke();
-    tri([-0.5, -0.12, 0.55, -0.12, 0.38, 0.06, -0.36, 0.06]); ctx.fillStyle = tinta(mix([16, 14, 20], [31, 51, 82], claro)); ctx.fill();
-    if (farol > 0.01) {   // de noche, un farol pequeño en el mástil
-      g = ctx.createRadialGradient(bx, by - vela * 1.16, 0, bx, by - vela * 1.16, 7);
-      g.addColorStop(0, "rgba(255,214,150," + (0.95 * farol).toFixed(3) + ")"); g.addColorStop(0.25, "rgba(255,196,120," + (0.4 * farol).toFixed(3) + ")"); g.addColorStop(1, "rgba(255,190,110,0)");
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by - vela * 1.16, 7, 0, 6.2832); ctx.fill();
-    }
 
     // La isla de Tabarca, al final de la página: primero es un punto en el horizonte y, al bajar, la cámara se acerca
     // hasta dejarla de lado a lado, con mar por detrás y por delante. Formas planas y sin contorno, como el resto del cielo.
@@ -463,6 +450,23 @@ window.OmlabCielo = function (lienzo) {
       caja(0.10, 0, 0.805, 0.0045, [104, 96, 86]);
       ctx.fillStyle = tinta(BLANCO, 0.35 * e); ctx.fillRect(IX(-1.88), iy - 0.5, IX(1) - IX(-1.88), Math.max(1, L * 0.0012));
       ctx.restore();
+    }
+
+    // El velero de la tarjeta de Hoy cruza el horizonte de punta a punta a lo largo de todo el amanecer.
+    // Mientras está oscuro va casi en silueta; con el día coge el color de sus velas (Kike).
+    // Pasa por delante de la isla y un poco por debajo del horizonte: está más cerca que ella (Kike).
+    // Paralaje: al estar más cerca que la isla, con el acercamiento crece y se desliza más deprisa que ella, hasta salir
+    // del plano por la izquierda antes de que la cámara se detenga.
+    var cercaV = 1 + 2.6 * e, vela = Math.max(18, Math.min(32, h * 0.06)) * cercaV, bx = W * (0.94 - 0.88 * paso) - W * 0.24 * Math.pow(e, 1.15) + Math.sin(s * 0.12) * W * 0.008, by = h + 4 * cercaV * cercaV + Math.sin(s * 0.9) * 0.6;
+    function tri(p) { ctx.beginPath(); ctx.moveTo(bx + vela * p[0], by + vela * p[1]); for (var n = 2; n < p.length; n += 2) ctx.lineTo(bx + vela * p[n], by + vela * p[n + 1]); ctx.closePath(); }
+    ctx.lineWidth = 0.7; ctx.strokeStyle = tinta(mix([150, 128, 124], [64, 69, 82], claro), 0.7);
+    tri([0.02, -1.12, 0.02, -0.18, 0.5, -0.18]); ctx.fillStyle = tinta(mix([112, 92, 88], [230, 209, 168], claro)); ctx.fill(); ctx.stroke();
+    tri([-0.04, -0.95, -0.04, -0.18, -0.42, -0.18]); ctx.fillStyle = tinta(mix([84, 72, 74], [168, 166, 158], claro)); ctx.fill(); ctx.stroke();
+    tri([-0.5, -0.12, 0.55, -0.12, 0.38, 0.06, -0.36, 0.06]); ctx.fillStyle = tinta(mix([16, 14, 20], [31, 51, 82], claro)); ctx.fill();
+    if (farol > 0.01) {   // de noche, un farol pequeño en el mástil
+      g = ctx.createRadialGradient(bx, by - vela * 1.16, 0, bx, by - vela * 1.16, 7);
+      g.addColorStop(0, "rgba(255,214,150," + (0.95 * farol).toFixed(3) + ")"); g.addColorStop(0.25, "rgba(255,196,120," + (0.4 * farol).toFixed(3) + ")"); g.addColorStop(1, "rgba(255,190,110,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by - vela * 1.16, 7, 0, 6.2832); ctx.fill();
     }
 
     // Brillo de lente cuando el sol ya está alto: halo, raya de luz, rayos anchos y círculos en diagonal.
