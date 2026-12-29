@@ -39,7 +39,7 @@
 <link rel="icon" href="../img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
 <link rel="preload" as="image" href="../img/cielo-alto.webp" media="(max-aspect-ratio: 1/1)">
-<link rel="stylesheet" href="../estilo.css?v=24">
+<link rel="stylesheet" href="../estilo.css?v=25">
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="../letra/inter.woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -139,9 +139,14 @@
 
 <section id="metodo" class="escena">
   <div class="contenido dos al-reves">
-    <div class="riel" data-riel="programa"><div class="pantalla sube">
-      <img src="../img/programa-de.webp?v=2" srcset="../img/programa-de-m.webp?v=2 420w, ../img/programa-de.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Die Programmansicht mit der Liste der abgeschlossenen Sitzungen.">
-      
+    <div class="riel con-tira" data-riel="programa"><div class="pantalla sube">
+      <img src="../img/programa-de.webp?v=3" srcset="../img/programa-de-m.webp?v=3 420w, ../img/programa-de.webp?v=3 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Die Programmansicht mit der Liste der abgeschlossenen Sitzungen.">
+      <!-- tira --><div class="v-pant" aria-hidden="true">
+        <img class="tira" src="../img/tira-programa-de.webp" srcset="../img/tira-programa-de-m.webp 420w, ../img/tira-programa-de.webp 690w" width="690" height="3045" sizes="(max-width: 720px) 60vw, 280px" loading="lazy" decoding="async" alt="">
+        <div class="s-arriba"><img src="../img/titulo-programa-de.webp" width="690" height="197" loading="lazy" decoding="async" alt=""></div>
+        <div class="s-menu"></div>
+        <img class="s-barras" src="../img/barras-programa-de.webp?v=2" width="690" height="1501" loading="lazy" decoding="async" alt="">
+      </div><!-- /tira -->
     </div></div>
     <div class="texto">
       <p class="etiqueta">Die Methode</p>
@@ -186,9 +191,14 @@
     <div class="riel-fila"><ul class="funciones">
       <li><img class="pantalla" src="../img/hoy-de.webp?v=2" srcset="../img/hoy-de-m.webp?v=2 420w, ../img/hoy-de.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Die Ansicht „Heute“ mit der Sitzung des Tages und der Taste „Kurz durchatmen“."><h3>Kurz durchatmen</h3><p>Drei Minuten für Momente, in denen alles zu viel wird. Immer griffbereit.</p></li>
       <li><img class="pantalla" src="../img/diario-de.webp?v=2" srcset="../img/diario-de-m.webp?v=2 420w, ../img/diario-de.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Das Tagebuch mit zwei Notizen."><h3>Dein Tagebuch</h3><p>Schreib danach auf, was du bemerkt hast. Nur du kannst es sehen.</p></li>
-      <li><div class="riel" data-riel="progreso"><div class="pantalla sube">
-      <img src="../img/progreso-de.webp?v=2" srcset="../img/progreso-de-m.webp?v=2 420w, ../img/progreso-de.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Die Fortschrittsansicht mit den erreichten Etappen des Weges.">
-      
+      <li><div class="riel con-tira" data-riel="progreso"><div class="pantalla sube">
+      <img src="../img/progreso-de.webp?v=3" srcset="../img/progreso-de-m.webp?v=3 420w, ../img/progreso-de.webp?v=3 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Die Fortschrittsansicht mit den erreichten Etappen des Weges.">
+      <!-- tira --><div class="v-pant" aria-hidden="true">
+        <img class="tira" src="../img/tira-progreso-de.webp" srcset="../img/tira-progreso-de-m.webp 420w, ../img/tira-progreso-de.webp 690w" width="690" height="3789" sizes="(max-width: 720px) 60vw, 280px" loading="lazy" decoding="async" alt="">
+        <div class="s-arriba"><img src="../img/titulo-progreso-de.webp" width="690" height="197" loading="lazy" decoding="async" alt=""></div>
+        <div class="s-menu"></div>
+        <img class="s-barras" src="../img/barras-progreso-de.webp?v=2" width="690" height="1501" loading="lazy" decoding="async" alt="">
+      </div><!-- /tira -->
     </div></div><h3>Dein Fortschritt</h3><p>Wenn du einen Tag auslässt, verlierst du nichts von dem, was du erreicht hast.</p></li>
     </ul></div>
   </div>

@@ -39,7 +39,7 @@
 <link rel="icon" href="../img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
 <link rel="preload" as="image" href="../img/cielo-alto.webp" media="(max-aspect-ratio: 1/1)">
-<link rel="stylesheet" href="../estilo.css?v=24">
+<link rel="stylesheet" href="../estilo.css?v=25">
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="../letra/inter.woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -139,9 +139,14 @@
 
 <section id="metodo" class="escena">
   <div class="contenido dos al-reves">
-    <div class="riel" data-riel="programa"><div class="pantalla sube">
-      <img src="../img/programa-pt.webp?v=2" srcset="../img/programa-pt-m.webp?v=2 420w, ../img/programa-pt.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="A tela do programa, com a lista de sessões concluídas.">
-      
+    <div class="riel con-tira" data-riel="programa"><div class="pantalla sube">
+      <img src="../img/programa-pt.webp?v=3" srcset="../img/programa-pt-m.webp?v=3 420w, ../img/programa-pt.webp?v=3 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="A tela do programa, com a lista de sessões concluídas.">
+      <!-- tira --><div class="v-pant" aria-hidden="true">
+        <img class="tira" src="../img/tira-programa-pt.webp" srcset="../img/tira-programa-pt-m.webp 420w, ../img/tira-programa-pt.webp 690w" width="690" height="3045" sizes="(max-width: 720px) 60vw, 280px" loading="lazy" decoding="async" alt="">
+        <div class="s-arriba"><img src="../img/titulo-programa-pt.webp" width="690" height="197" loading="lazy" decoding="async" alt=""></div>
+        <div class="s-menu"></div>
+        <img class="s-barras" src="../img/barras-programa-pt.webp?v=2" width="690" height="1501" loading="lazy" decoding="async" alt="">
+      </div><!-- /tira -->
     </div></div>
     <div class="texto">
       <p class="etiqueta">O método</p>
@@ -186,9 +191,14 @@
     <div class="riel-fila"><ul class="funciones">
       <li><img class="pantalla" src="../img/hoy-pt.webp?v=2" srcset="../img/hoy-pt-m.webp?v=2 420w, ../img/hoy-pt.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="A tela Hoje, com a sessão do dia e o botão Um respiro."><h3>Um respiro</h3><p>Três minutos para quando tudo pesa. Sempre à mão.</p></li>
       <li><img class="pantalla" src="../img/diario-pt.webp?v=2" srcset="../img/diario-pt-m.webp?v=2 420w, ../img/diario-pt.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="A tela do diário, com duas notas."><h3>Seu diário</h3><p>Anote o que percebeu ao terminar. Só você vê.</p></li>
-      <li><div class="riel" data-riel="progreso"><div class="pantalla sube">
-      <img src="../img/progreso-pt.webp?v=2" srcset="../img/progreso-pt-m.webp?v=2 420w, ../img/progreso-pt.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="A tela de progresso, com as etapas do caminho conquistadas.">
-      
+      <li><div class="riel con-tira" data-riel="progreso"><div class="pantalla sube">
+      <img src="../img/progreso-pt.webp?v=3" srcset="../img/progreso-pt-m.webp?v=3 420w, ../img/progreso-pt.webp?v=3 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="A tela de progresso, com as etapas do caminho conquistadas.">
+      <!-- tira --><div class="v-pant" aria-hidden="true">
+        <img class="tira" src="../img/tira-progreso-pt.webp" srcset="../img/tira-progreso-pt-m.webp 420w, ../img/tira-progreso-pt.webp 690w" width="690" height="3789" sizes="(max-width: 720px) 60vw, 280px" loading="lazy" decoding="async" alt="">
+        <div class="s-arriba"><img src="../img/titulo-progreso-pt.webp" width="690" height="197" loading="lazy" decoding="async" alt=""></div>
+        <div class="s-menu"></div>
+        <img class="s-barras" src="../img/barras-progreso-pt.webp?v=2" width="690" height="1501" loading="lazy" decoding="async" alt="">
+      </div><!-- /tira -->
     </div></div><h3>Seu progresso</h3><p>Se um dia você não meditar, não perde nada do que conquistou.</p></li>
     </ul></div>
   </div>

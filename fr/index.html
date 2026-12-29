@@ -39,7 +39,7 @@
 <link rel="icon" href="../img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
 <link rel="preload" as="image" href="../img/cielo-alto.webp" media="(max-aspect-ratio: 1/1)">
-<link rel="stylesheet" href="../estilo.css?v=24">
+<link rel="stylesheet" href="../estilo.css?v=25">
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="../letra/inter.woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -139,9 +139,14 @@
 
 <section id="metodo" class="escena">
   <div class="contenido dos al-reves">
-    <div class="riel" data-riel="programa"><div class="pantalla sube">
-      <img src="../img/programa-fr.webp?v=2" srcset="../img/programa-fr-m.webp?v=2 420w, ../img/programa-fr.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="L’écran du programme, avec la liste des séances terminées.">
-      
+    <div class="riel con-tira" data-riel="programa"><div class="pantalla sube">
+      <img src="../img/programa-fr.webp?v=3" srcset="../img/programa-fr-m.webp?v=3 420w, ../img/programa-fr.webp?v=3 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="L’écran du programme, avec la liste des séances terminées.">
+      <!-- tira --><div class="v-pant" aria-hidden="true">
+        <img class="tira" src="../img/tira-programa-fr.webp" srcset="../img/tira-programa-fr-m.webp 420w, ../img/tira-programa-fr.webp 690w" width="690" height="3045" sizes="(max-width: 720px) 60vw, 280px" loading="lazy" decoding="async" alt="">
+        <div class="s-arriba"><img src="../img/titulo-programa-fr.webp" width="690" height="197" loading="lazy" decoding="async" alt=""></div>
+        <div class="s-menu"></div>
+        <img class="s-barras" src="../img/barras-programa-fr.webp?v=2" width="690" height="1501" loading="lazy" decoding="async" alt="">
+      </div><!-- /tira -->
     </div></div>
     <div class="texto">
       <p class="etiqueta">La méthode</p>
@@ -186,9 +191,14 @@
     <div class="riel-fila"><ul class="funciones">
       <li><img class="pantalla" src="../img/hoy-fr.webp?v=2" srcset="../img/hoy-fr-m.webp?v=2 420w, ../img/hoy-fr.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="L’écran Aujourd’hui, avec la séance du jour et le bouton Une respiration."><h3>Une respiration</h3><p>Trois minutes quand tout devient trop lourd. Toujours à portée de main.</p></li>
       <li><img class="pantalla" src="../img/diario-fr.webp?v=2" srcset="../img/diario-fr-m.webp?v=2 420w, ../img/diario-fr.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="L’écran du journal, avec deux notes."><h3>Votre journal</h3><p>Notez ce que vous avez ressenti à la fin. Vous seul pouvez le voir.</p></li>
-      <li><div class="riel" data-riel="progreso"><div class="pantalla sube">
-      <img src="../img/progreso-fr.webp?v=2" srcset="../img/progreso-fr-m.webp?v=2 420w, ../img/progreso-fr.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="L’écran de progression, avec les étapes du chemin franchies.">
-      
+      <li><div class="riel con-tira" data-riel="progreso"><div class="pantalla sube">
+      <img src="../img/progreso-fr.webp?v=3" srcset="../img/progreso-fr-m.webp?v=3 420w, ../img/progreso-fr.webp?v=3 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="L’écran de progression, avec les étapes du chemin franchies.">
+      <!-- tira --><div class="v-pant" aria-hidden="true">
+        <img class="tira" src="../img/tira-progreso-fr.webp" srcset="../img/tira-progreso-fr-m.webp 420w, ../img/tira-progreso-fr.webp 690w" width="690" height="3789" sizes="(max-width: 720px) 60vw, 280px" loading="lazy" decoding="async" alt="">
+        <div class="s-arriba"><img src="../img/titulo-progreso-fr.webp" width="690" height="197" loading="lazy" decoding="async" alt=""></div>
+        <div class="s-menu"></div>
+        <img class="s-barras" src="../img/barras-progreso-fr.webp?v=2" width="690" height="1501" loading="lazy" decoding="async" alt="">
+      </div><!-- /tira -->
     </div></div><h3>Votre progression</h3><p>Si vous manquez un jour, vous ne perdez rien de ce que vous avez accompli.</p></li>
     </ul></div>
   </div>
