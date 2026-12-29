@@ -111,6 +111,13 @@ ul { list-style: none; padding: 0; }
 .final { display: grid; grid-template-rows: minmax(0, .25fr) auto minmax(min-content, 1fr); justify-items: center; padding-top: 0; padding-bottom: 0; }
 .final .contenido { grid-row: 2; padding: 40px 0; }
 .final footer { grid-row: 3; align-self: end; }
+/* En móvil las dos tiendas van en una fila, algo más pequeñas (sin deformar), y el bloque sube: así no tapa la ermita. */
+@media (max-width: 560px) {
+  .final { grid-template-rows: minmax(0, .12fr) auto minmax(min-content, 1fr); }
+  .final .contenido { padding: 24px 0 0; }
+  .final .tiendas { zoom: .8; flex-wrap: nowrap; }
+  .final .insignia { margin: 12px 8px; }
+}
 /* El mirador: un tramo largo y vacío antes del cierre. Mientras se baja, el cielo se acerca a la isla (web.js). */
 .mirador { min-height: 200vh; }
 @media (prefers-reduced-motion: reduce) { .mirador { min-height: 0; } }
