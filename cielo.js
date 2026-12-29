@@ -453,6 +453,21 @@ window.OmlabCielo = function (lienzo) {
       });
       poli([0.085, 0, 0.09, 0.0065, 0.29, 0.0065, 0.30, 0.004, 0.305, -0.004, 0.298, -0.007, 0.08, -0.007], [150, 140, 126]);
       poli([0.08, -0.007, 0.298, -0.007, 0.305, -0.004, 0.30, -0.0025, 0.083, -0.0025], [116, 108, 98]);
+      // Fondeados delante de la muralla (Kike): veleros con la vela recogida y algún yate pequeño, a distintas distancias.
+      [[0.385, 0.010, 0.026, 1], [0.432, 0.016, 0.034, 0], [0.478, 0.008, 0.022, 1], [0.528, 0.013, 0.03, 2], [0.572, 0.009, 0.024, 1], [0.622, 0.017, 0.036, 0], [0.672, 0.011, 0.026, 1], [0.705, 0.007, 0.02, 2]].forEach(function (B, n) {
+        var u = B[0], v = -B[1], w = B[2], alt = w * 0.16, mece = quieto ? 0 : Math.sin(s * 0.8 + n * 1.7) * 0.0006;
+        v += mece;
+        ctx.fillStyle = col([250, 250, 248], 0.22); ctx.fillRect(IX(u) + w * L * 0.08, iy - v * L, w * L * 0.84, alt * L * 1.6);   // reflejo
+        poli([u, v + alt, u + w, v + alt, u + w * 0.9, v, u + w * 0.08, v], B[3] === 2 ? [40, 62, 96] : [250, 250, 248]);
+        if (B[3] === 0) {   // yate pequeño: dos alturas de cabina y una línea azul
+          caja(u + w * 0.22, v + alt, w * 0.5, alt * 0.9, [250, 250, 248]); caja(u + w * 0.34, v + alt * 1.9, w * 0.26, alt * 0.7, [250, 250, 248]);
+          caja(u + w * 0.26, v + alt * 1.2, w * 0.4, alt * 0.35, [70, 96, 122]);
+        } else {            // velero: cabina baja, mástil y la vela recogida en la botavara
+          caja(u + w * 0.3, v + alt, w * 0.3, alt * 0.55, B[3] === 2 ? [250, 250, 248] : [236, 232, 224]);
+          ctx.fillStyle = col([84, 88, 98]); ctx.fillRect(IX(u + w * 0.52), iy - (v + alt + w * 0.95) * L, Math.max(0.8, L * 0.0009), w * 0.95 * L);
+          caja(u + w * 0.52, v + alt * 2.1, w * 0.36, alt * 0.4, [226, 214, 190]);
+        }
+      });
       ctx.restore();
     }
     // Cambio de foco, como en el cine: de lejos la isla está un poco desenfocada y se va enfocando al acercarse la cámara.
