@@ -11,24 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=4">
+<link rel="stylesheet" href="estilo.css?v=5">
 </head>
 <body>
 
-<!-- El cielo: una sola pieza fija. El guion (web.js) mueve el sol y cambia los colores al bajar. -->
-<div id="cielo" aria-hidden="true">
-  <div class="aire"></div>
-  <div class="velo"></div>
-  <div class="estrellas"></div>
-  <div class="resplandor"></div>
-  <div class="sol"></div>
-  <div class="brasa"></div>
-  <div class="neblina"></div>
-  <div class="suelo"></div>
-  <div class="reflejo"></div>
-  <svg class="gaviotas" viewBox="0 0 200 90" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 34q11-13 20-2q9-11 20 2"/><path d="M92 14q8-9 15-1q7-8 15 1"/><path d="M150 58q7-8 13-1q6-7 13 1"/></svg>
-  <svg class="velero" viewBox="0 0 60 64"><path d="M29 4v44L6 48z" fill="#f3ead6"/><path d="M33 12v36h21z" fill="#c9cdd3"/><path d="M4 51h52l-7 9H11z" fill="#3b4656"/><path d="M30.5 2v50" stroke="#3b4656" stroke-width="1.6"/></svg>
-</div>
+<!-- El cielo: un lienzo fijo. cielo.js dibuja el amanecer de la app y web.js lo hace avanzar al bajar. -->
+<div id="cielo" aria-hidden="true"><canvas></canvas></div>
 
 <header class="cabecera">
   <a class="logo" href="#inicio" aria-label="Omlab, inicio"></a>
@@ -42,7 +30,7 @@
 
 <main>
 
-<section id="inicio" class="escena" data-cielo="0" data-sol="-0.04" data-hor="0.74">
+<section id="inicio" class="escena">
   <div class="contenido">
     <h1>La app de meditación diseñada para que no la necesites.</h1>
     <p class="entrada">Aprende a meditar en ocho semanas. Diez minutos al día.</p>
@@ -55,7 +43,7 @@
   <p class="baja" aria-hidden="true">Baja para que salga el sol <span>↓</span></p>
 </section>
 
-<section class="escena" data-cielo="2" data-sol="0.035" data-hor="0.74">
+<section class="escena">
   <div class="contenido">
     <p class="etiqueta">La idea</p>
     <h2>Ocho semanas.<br>Después, sin nosotros.</h2>
@@ -63,7 +51,7 @@
   </div>
 </section>
 
-<section id="beneficios" class="escena" data-cielo="4" data-sol="0.14" data-hor="0.74">
+<section id="beneficios" class="escena">
   <div class="contenido ancho">
     <p class="etiqueta">Beneficios</p>
     <h2>Lo que notarás<br>en pocas semanas.</h2>
@@ -79,7 +67,7 @@
   </div>
 </section>
 
-<section id="sesion" class="escena larga" data-cielo="6" data-sol="0.28" data-hor="0.74">
+<section id="sesion" class="escena larga">
   <div class="fija">
   <div class="contenido dos">
     <div class="texto">
@@ -117,7 +105,7 @@
   </div>
 </section>
 
-<section id="metodo" class="escena" data-cielo="8" data-sol="0.38" data-hor="0.74">
+<section id="metodo" class="escena">
   <div class="contenido dos al-reves">
     <img class="pantalla" src="img/programa.webp" width="772" height="1579" loading="lazy" alt="Pantalla del programa, con la lista de sesiones hechas.">
     <div class="texto">
@@ -134,7 +122,7 @@
   </div>
 </section>
 
-<section id="voces" class="escena" data-cielo="8" data-sol="0.46" data-hor="0.74">
+<section id="voces" class="escena">
   <div class="contenido ancho">
     <p class="etiqueta">Las voces</p>
     <h2>Dos voces.<br>Elige la tuya.</h2>
@@ -156,7 +144,7 @@
   </div>
 </section>
 
-<section class="escena" data-cielo="8" data-sol="0.5" data-hor="0.74">
+<section class="escena">
   <div class="contenido ancho">
     <p class="etiqueta">Cada día</p>
     <h2>Pensada para volver,<br>no para engancharte.</h2>
@@ -168,7 +156,7 @@
   </div>
 </section>
 
-<section class="escena" data-cielo="8" data-sol="0.5" data-hor="0.74">
+<section class="escena">
   <div class="contenido">
     <p class="etiqueta">Privacidad</p>
     <h2>Sin crear cuenta.<br>Lo tuyo se queda en tu iPhone.</h2>
@@ -176,7 +164,7 @@
   </div>
 </section>
 
-<section id="descargar" class="escena final" data-cielo="8" data-sol="0.43" data-hor="0.66">
+<section id="descargar" class="escena final">
   <div class="contenido">
     <h2>Tu momento es ahora.</h2>
     <p class="entrada">Empieza por diez minutos.</p>
@@ -196,6 +184,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
-<script src="web.js?v=4"></script>
+<script src="cielo.js?v=5"></script>
+<script src="web.js?v=5"></script>
 </body>
 </html>
