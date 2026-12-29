@@ -18,7 +18,7 @@ window.OmlabCielo = function (lienzo) {
   var NEGRO = [0, 0, 0], BLANCO = [255, 255, 255], AZUL_NOCHE = [8, 13, 36];
   var SALIDAS = [-0.585, -0.45, -0.31];
 
-  var ctx = lienzo.getContext("2d"), aparte = document.createElement("canvas"), otro = aparte.getContext("2d");
+  var ctx = lienzo.getContext("2d", { alpha: false }), aparte = document.createElement("canvas"), otro = aparte.getContext("2d", { willReadFrequently: true });
   var W = 0, H = 0, dpr = 1, paso = 0, quieto = false, inicio = performance.now() / 1000;
   var lanzadas = 0, salida = null, solAntes = -1;
 
@@ -29,24 +29,35 @@ window.OmlabCielo = function (lienzo) {
   function elipse(c, x, y, w, h) { c.ellipse(x + w / 2, y + h / 2, Math.abs(w / 2), Math.abs(h / 2), 0, 0, 6.2832); }
   function vuelta(v, m) { return ((v % m) + m) % m; }
 
-  // Una capa difuminada. Donde el navegador sabe desenfocar un lienzo, se desenfoca de verdad;
-  // donde no, se dibuja en pequeño y se amplía, que da un resultado parecido.
-  var conFiltro = typeof ctx.filter === "string";
+  // Una capa difuminada. Se dibuja en pequeño, se desenfoca ahí (en horizontal y en vertical) y se amplía:
+  // se ve igual en todos los navegadores y cuesta muy poco, porque el lienzo pequeño tiene pocos puntos.
+  var tercero = document.createElement("canvas"), tres = tercero.getContext("2d", { willReadFrequently: true });
+  var PESOS = [-3, -2, -1, 0, 1, 2, 3].map(function (x) { return [x, Math.exp(-x * x / 5.6)]; });
+  var suma7 = PESOS.reduce(function (a, p) { return a + p[1]; }, 0);
+  function pasada(de, a, c, w, h, enX) {
+    c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; c.clearRect(0, 0, w, h);
+    c.globalCompositeOperation = "lighter";
+    PESOS.forEach(function (p) { c.globalAlpha = p[1] / suma7; c.drawImage(de, enX ? p[0] : 0, enX ? 0 : p[0]); });
+    c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+  }
   function capa(radio, suma, opacidad, dibuja) {
-    var e = conFiltro ? Math.max(1, radio / 5) : Math.max(1, radio * 0.75);
-    var w = Math.max(2, Math.ceil(W / e)), h = Math.max(2, Math.ceil(H / e));
+    var e = Math.max(1, radio * 0.6), m = radio > 3 ? 4 : 0;   // m: margen, para que los bordes de la pantalla no se aclaren
+    var w = Math.max(2, Math.ceil(W / e)) + 2 * m, h = Math.max(2, Math.ceil(H / e)) + 2 * m;
     if (aparte.width !== w || aparte.height !== h) { aparte.width = w; aparte.height = h; }
     otro.setTransform(1, 0, 0, 1, 0, 0);
     otro.clearRect(0, 0, w, h);
-    otro.setTransform(w / W, 0, 0, h / H, 0, 0);
-    otro.globalCompositeOperation = "source-over";
+    otro.setTransform(1 / e, 0, 0, 1 / e, m, m);
     dibuja(otro);
+    if (m) {
+      if (tercero.width !== w || tercero.height !== h) { tercero.width = w; tercero.height = h; }
+      pasada(aparte, tercero, tres, w, h, true);
+      pasada(tercero, aparte, otro, w, h, false);
+    }
     ctx.save();
     ctx.globalAlpha = opacidad;
     ctx.globalCompositeOperation = suma ? "lighter" : "source-over";
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-    if (conFiltro) ctx.filter = "blur(" + (radio * dpr).toFixed(1) + "px)";
-    ctx.drawImage(aparte, 0, 0, W, H);
+    ctx.drawImage(aparte, -m * e, -m * e, w * e, h * e);
     ctx.restore();
   }
   // Degradado en elipse: del centro al borde.
@@ -65,7 +76,7 @@ window.OmlabCielo = function (lienzo) {
   var estrellas = (function () {
     var s = 20261228, lista = [];
     function azar() { s = (s * 16807) % 2147483647; return s / 2147483647; }
-    for (var i = 0; i < 140; i++) {
+    for (var i = 0; i < 380; i++) {
       var x = azar(), y = Math.pow(azar(), 1.6) * 0.8, r = 0.6 + azar() * 1.1;
       lista.push({ x: x, y: y, r: r, f: (0.45 + azar() * 0.55) * (1 - 0.7 * y / 0.8), ritmo: 0.6 + azar() * 1.8, desfase: azar() * 6.283, viva: azar() < 0.2 });
     }
@@ -85,6 +96,8 @@ window.OmlabCielo = function (lienzo) {
     var cy = h - sol * h * 0.55, cx = W / 2;
     var gordo = Math.max(1, Math.min(2.2, h / 480));   // en pantallas grandes los desenfoques crecen con el dibujo
     var g, k;
+    // La app se dibuja en un móvil. En pantallas anchas hay más de todo, para que el cielo y el mar no queden vacíos.
+    var amplio = Math.max(1, Math.min(2.7, W / 520)), dia = lim((paso - 0.625) / 0.06), pleno = lim((paso - 0.6) / 0.2);
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
@@ -115,7 +128,8 @@ window.OmlabCielo = function (lienzo) {
     // Estrellas.
     if (noche > 0.01) {
       ctx.fillStyle = "#fff";
-      for (k = 0; k < estrellas.length; k++) {
+      var cuantas = Math.round(140 * amplio);
+      for (k = 0; k < cuantas; k++) {
         var e = estrellas[k], onda = 0.5 + 0.5 * Math.sin(s * e.ritmo * 1.6 + e.desfase);
         var parpadeo = quieto ? 1 : e.viva ? 0.35 + 0.65 * onda : 0.72 + 0.28 * Math.sin(s * e.ritmo + e.desfase);
         var rr = e.r * (e.viva && !quieto ? 0.85 + 0.3 * onda : 1);
@@ -190,22 +204,42 @@ window.OmlabCielo = function (lienzo) {
       }
     }
 
+    // Ya de día, unas nubes blancas, bajas y muy suaves, que pasan despacio.
+    if (pleno > 0.01) {
+      capa(9 * gordo, false, pleno, function (c) {
+        for (var n = 0; n < 5; n++) {
+          var lx = vuelta(sem(n, 11) * 1.5 + s * (0.0012 + 0.0008 * n) + 0.25, 1.5) - 0.25, ly = 0.52 + 0.085 * n, lw = (0.15 + sem(n, 12) * 0.1) * Math.min(W, h * 1.7), la = h * (0.05 - 0.006 * n);
+          for (var b = 0; b < 6; b++) {
+            var u = b / 5 - 0.5, alto = la * (0.5 + 0.9 * (1 - 4 * u * u) * (0.6 + 0.4 * sem(n * 7 + b, 13)));
+            c.fillStyle = "rgba(255,255,255," + (0.26 - 0.02 * n).toFixed(3) + ")";
+            c.beginPath(); elipse(c, lx * W + u * lw - lw * 0.17, ly * h - alto, lw * 0.34, alto * 1.25); c.fill();
+          }
+        }
+      });
+    }
+
     // Gaviotas en grupo, ya de día: pasan, se van un rato y vuelven.
-    var dia = lim((paso - 0.625) / 0.06);
     if (dia > 0.01) {
+      // Más definidas y algo más rápidas que en la app (Kike): cada ala es una forma llena, gruesa en el cuerpo y afilada en la punta.
       var sg = quieto ? 7 : s;
-      var GRUPO = [[0.30, 0.20, 12, 0.03], [0.22, 0.165, 10, 0.03], [0.21, 0.245, 10, 0.03], [0.13, 0.14, 8, 0.03], [0.10, 0.275, 8, 0.03]];
-      var talla = Math.max(1, Math.min(1.8, W / 600));
-      ctx.strokeStyle = "rgba(51,61,77," + (0.7 * dia).toFixed(3) + ")"; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      var GRUPO = [[0.30, 0.20, 12], [0.22, 0.165, 10], [0.21, 0.245, 10], [0.13, 0.14, 8], [0.10, 0.275, 8]];
+      var talla = Math.max(1.15, Math.min(2.1, W / 560));
+      ctx.fillStyle = "rgba(30,40,58," + (0.92 * dia).toFixed(3) + ")";
       GRUPO.forEach(function (ave, n) {
-        var gx = W * ((ave[0] + sg * ave[3]) % 2.4 - 0.15), gy = h * ave[1] + Math.sin(sg * 0.5 + n * 2) * 4;
-        var ala = ave[2] * talla, bate = Math.sin(sg * (2.4 + n * 0.5) + n);
-        ctx.lineWidth = Math.max(1.2, ala * 0.16);
-        ctx.beginPath();
-        ctx.moveTo(gx - ala, gy - ala * 0.25 * bate);
-        ctx.quadraticCurveTo(gx - ala * 0.5, gy - ala * (0.35 + 0.35 * bate), gx, gy);
-        ctx.quadraticCurveTo(gx + ala * 0.5, gy - ala * (0.35 + 0.35 * bate), gx + ala, gy - ala * 0.25 * bate);
-        ctx.stroke();
+        var gx = W * ((ave[0] + sg * 0.042) % 2.1 - 0.15), gy = h * ave[1] + Math.sin(sg * 0.6 + n * 2) * 4;
+        // Bate unas cuantas veces y luego planea.
+        var planea = 0.35 + 0.65 * lim(0.5 + Math.sin(sg * 0.7 + n * 1.7) * 1.2);
+        var ala = ave[2] * talla, bate = Math.sin(sg * (3.1 + n * 0.45) + n) * planea, codo = ala * (0.34 + 0.34 * bate), punta = ala * (0.06 + 0.3 * bate), g1 = ala * 0.13;
+        [-1, 1].forEach(function (l) {
+          ctx.beginPath();
+          ctx.moveTo(gx, gy - g1 * 0.4);
+          ctx.quadraticCurveTo(gx + l * ala * 0.22, gy - codo * 1.05, gx + l * ala * 0.48, gy - codo);
+          ctx.quadraticCurveTo(gx + l * ala * 0.8, gy - codo * 0.85, gx + l * ala, gy - punta);
+          ctx.quadraticCurveTo(gx + l * ala * 0.74, gy - codo * 0.62, gx + l * ala * 0.46, gy - codo + g1);
+          ctx.quadraticCurveTo(gx + l * ala * 0.2, gy - codo * 0.62 + g1, gx, gy + g1 * 0.9);
+          ctx.closePath(); ctx.fill();
+        });
+        ctx.beginPath(); ctx.ellipse(gx, gy + g1 * 0.2, ala * 0.15, ala * 0.085, 0, 0, 6.2832); ctx.fill();
       });
     }
 
@@ -264,7 +298,9 @@ window.OmlabCielo = function (lienzo) {
     var my = h - 1, mh = H - h + 1;
     var nocheMar = lim((-0.08 - sol) / 0.34);
     var lejos = mix(mix(mix(o, m, 0.45), AZUL_NOCHE, nocheMar * 0.7), NEGRO, 0.18), hondo = mix(hondoBase, NEGRO, 0.8);
-    var brillo = lim(Math.max(0.1 + sol * 1.6, (sol + 0.35) * 1.5)), tenue = 0.3;
+    // De día, el azul océano de la tarjeta de Hoy, en vez de irse a negro.
+    lejos = mix(lejos, [46, 124, 172], pleno); hondo = mix(hondo, [7, 52, 82], pleno);
+    var brillo = lim(Math.max(0.1 + sol * 1.6, (sol + 0.35) * 1.5)), tenue = 0.3 + 0.3 * Math.max(pleno, lim((amplio - 1) / 1.7) * 0.6);
     g = ctx.createLinearGradient(0, my, 0, my + mh);
     g.addColorStop(0, tinta(lejos)); g.addColorStop(0.3, tinta(mix(lejos, hondo, 0.6))); g.addColorStop(0.8, tinta(hondo)); g.addColorStop(1, tinta(hondo));
     ctx.fillStyle = g; ctx.fillRect(0, my, W, mh);
@@ -274,7 +310,7 @@ window.OmlabCielo = function (lienzo) {
     var clara = mix(lejos, BLANCO, 0.25);
     function sm(n, mm) { return frac(Math.sin(n * 91.3458 + mm * 47.853) * 24634.6345); }
     function rayas(c, lejanas, dy) {
-      for (var n = 0; n < 110; n++) {
+      for (var n = 0, total = Math.round(110 * amplio); n < total; n++) {
         var p = Math.pow(sm(n, 1), 1.9);
         if ((p < 0.2) !== lejanas) continue;
         var y = dy + mh * (0.006 + p * 0.8), w = (10 + p * 220) * (0.5 + sm(n, 2)), al = 0.7 + p * 3.4;
@@ -297,7 +333,7 @@ window.OmlabCielo = function (lienzo) {
       var az = function (n, mm) { return frac(Math.sin(n * 12.9898 + mm * 78.233) * 43758.5453); };
       // El reflejo es estrecho: en pantallas anchas no se abre con la pantalla, sino con el sol.
       var anchoReflejo = Math.min(W, d * 5.2);
-      for (k = 0; k < 110; k++) {
+      for (k = 0; k < Math.round(110 * Math.min(2, amplio)); k++) {
         var pp = Math.pow(az(k, 1), 1.8), yy = my + mh * (0.004 + pp * 0.55), ab = anchoReflejo * (0.03 + pp * 0.26), lado = az(k, 2) + az(k, 3) - 1;
         var ww = (2 + pp * 46) * (0.4 + az(k, 4)), hh = 0.8 + pp * 3.4;
         var chispa = quieto ? 0.8 : 0.5 + 0.5 * Math.sin(s * (1.2 + az(k, 5) * 2.4) + az(k, 6) * 6.283);
@@ -308,16 +344,19 @@ window.OmlabCielo = function (lienzo) {
       ctx.restore();
     }
 
-    // El velero de la tarjeta de Hoy, ya de día: avanza muy despacio y cabecea apenas.
-    if (dia > 0.01) {
-      var vela = Math.max(16, Math.min(30, h * 0.06)), bx = W * (1.1 - vuelta(0.24 + s * 0.0035, 1.2)), by = h + Math.sin(s * 0.9) * 0.6;
-      ctx.save(); ctx.globalAlpha = dia;
-      function tri(p) { ctx.beginPath(); ctx.moveTo(bx + vela * p[0], by + vela * p[1]); for (var n = 2; n < p.length; n += 2) ctx.lineTo(bx + vela * p[n], by + vela * p[n + 1]); ctx.closePath(); }
-      ctx.lineWidth = 0.7; ctx.strokeStyle = "rgba(64,69,82,.7)";
-      tri([0.02, -1.12, 0.02, -0.18, 0.5, -0.18]); ctx.fillStyle = "rgb(230,209,168)"; ctx.fill(); ctx.stroke();
-      tri([-0.04, -0.95, -0.04, -0.18, -0.42, -0.18]); ctx.fillStyle = "rgb(168,166,158)"; ctx.fill(); ctx.stroke();
-      tri([-0.5, -0.12, 0.55, -0.12, 0.38, 0.06, -0.36, 0.06]); ctx.fillStyle = "rgb(31,51,82)"; ctx.fill();
-      ctx.restore();
+    // El velero de la tarjeta de Hoy cruza el horizonte de punta a punta a lo largo de todo el amanecer.
+    // Mientras está oscuro va casi en silueta; con el día coge el color de sus velas (Kike).
+    var vela = Math.max(18, Math.min(32, h * 0.06)), bx = W * (0.94 - 0.88 * paso) + Math.sin(s * 0.12) * W * 0.008, by = h + Math.sin(s * 0.9) * 0.6;
+    var claro = lim((paso - 0.3) / 0.4), farol = lim(1 - paso / 0.35);
+    function tri(p) { ctx.beginPath(); ctx.moveTo(bx + vela * p[0], by + vela * p[1]); for (var n = 2; n < p.length; n += 2) ctx.lineTo(bx + vela * p[n], by + vela * p[n + 1]); ctx.closePath(); }
+    ctx.lineWidth = 0.7; ctx.strokeStyle = tinta(mix([150, 128, 124], [64, 69, 82], claro), 0.7);
+    tri([0.02, -1.12, 0.02, -0.18, 0.5, -0.18]); ctx.fillStyle = tinta(mix([112, 92, 88], [230, 209, 168], claro)); ctx.fill(); ctx.stroke();
+    tri([-0.04, -0.95, -0.04, -0.18, -0.42, -0.18]); ctx.fillStyle = tinta(mix([84, 72, 74], [168, 166, 158], claro)); ctx.fill(); ctx.stroke();
+    tri([-0.5, -0.12, 0.55, -0.12, 0.38, 0.06, -0.36, 0.06]); ctx.fillStyle = tinta(mix([16, 14, 20], [31, 51, 82], claro)); ctx.fill();
+    if (farol > 0.01) {   // de noche, un farol pequeño en el mástil
+      g = ctx.createRadialGradient(bx, by - vela * 1.16, 0, bx, by - vela * 1.16, 7);
+      g.addColorStop(0, "rgba(255,214,150," + (0.95 * farol).toFixed(3) + ")"); g.addColorStop(0.25, "rgba(255,196,120," + (0.4 * farol).toFixed(3) + ")"); g.addColorStop(1, "rgba(255,190,110,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by - vela * 1.16, 7, 0, 6.2832); ctx.fill();
     }
 
     // Brillo de lente cuando el sol ya está alto: halo, raya de luz, rayos anchos y círculos en diagonal.
@@ -350,24 +389,39 @@ window.OmlabCielo = function (lienzo) {
 
   function mide() {
     W = lienzo.clientWidth || window.innerWidth; H = lienzo.clientHeight || window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, W < 700 ? 1.5 : 2, Math.max(1, 2600 / W));   // el cielo es suave: más puntos no se notan y cuestan
     lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
   }
-  var ultimo = 0, visible = true;
+  var ultimo = 0, visible = true, espera = 40;
   function tic(ms) {
     requestAnimationFrame(tic);
-    if (quieto || !visible || ms - ultimo < 40) return;   // unas 24 veces por segundo, como mucho
+    if (quieto || !visible || ms - ultimo < espera) return;   // unas 24 veces por segundo, como mucho
     ultimo = ms;
+    var antes = performance.now();
     dibuja(ms / 1000);
+    var tarda = performance.now() - antes;
+    // Si dibujar cuesta, se dibuja menos a menudo: el cielo nunca ocupa más de un tercio del tiempo.
+    espera = Math.max(40, Math.min(250, tarda * 3));
   }
   document.addEventListener("visibilitychange", function () { visible = !document.hidden; });
-  window.addEventListener("resize", function () { mide(); dibuja(performance.now() / 1000); });
+  window.addEventListener("resize", function () { mide(); if (enMarcha) dibuja(performance.now() / 1000); });
   mide();
-  requestAnimationFrame(tic);
+
+  // Al abrir se ve una imagen fija de este mismo cielo (estilo.css) y el dibujo, que cuesta más, empieza encima
+  // cuando la página ya ha cargado o en cuanto alguien baja o toca.
+  var enMarcha = false;
+  function arranca() {
+    if (enMarcha) return;
+    enMarcha = true; inicio = performance.now() / 1000;
+    requestAnimationFrame(function (ms) { dibuja(ms / 1000); lienzo.classList.add("listo"); requestAnimationFrame(tic); });
+  }
+  function luego() { setTimeout(arranca, 2500); }
+  ["scroll", "pointerdown", "touchstart", "keydown"].forEach(function (e) { window.addEventListener(e, arranca, { passive: true, once: true }); });
+  if (document.readyState === "complete") luego(); else window.addEventListener("load", luego);
 
   return {
     // p: de 0 (noche) a 1 (pleno día).
-    pon: function (p) { paso = lim(p); if (quieto) dibuja(0); },
-    quieto: function (q) { quieto = !!q; dibuja(performance.now() / 1000); }
+    pon: function (p) { paso = lim(p); if (paso > 0) arranca(); if (quieto && enMarcha) dibuja(0); },
+    quieto: function (q) { quieto = !!q; if (quieto) { if (enMarcha) dibuja(0); else arranca(); } }
   };
 };

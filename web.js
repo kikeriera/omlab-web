@@ -13,7 +13,43 @@
   // El amanecer entero dura toda la página: arriba es de noche y al final, pleno día.
   var amanecer = window.OmlabCielo(cielo.querySelector("canvas"));
   amanecer.quieto(quieto.matches);
-  function pinta(p) { amanecer.pon(p / Math.max(1, escenas.length - 1)); }
+  var pintado = 0;
+  function pinta(p) { pintado = p; amanecer.pon(p / Math.max(1, escenas.length - 1)); tono(); }
+
+  // De día el cielo es claro: el texto se oscurece y pierde la sombra y el velo de detrás.
+  // Sobre el mar, que sigue oscuro, se mantiene blanco; el que cruza el horizonte cambia justo en esa línea.
+  var DIA_DESDE = 6, DIA_HASTA = 6.3, TINTA = [11, 22, 48], letras = null, conTono = false;
+  function busca() {
+    var lista = [];
+    escenas.slice(5).forEach(function (esc) {
+      esc.querySelectorAll("h2, h3, p").forEach(function (el) {
+        if (el.closest(".tarjeta, .pantalla, footer")) return;
+        var partes = el.querySelectorAll(".palabra");
+        lista = lista.concat(partes.length ? Array.prototype.slice.call(partes) : [el]);
+      });
+    });
+    return lista;
+  }
+  function tono() {
+    var dia = entre((pintado - DIA_DESDE) / (DIA_HASTA - DIA_DESDE));
+    if (dia === 0 && !conTono) return;
+    conTono = dia > 0;
+    document.documentElement.style.setProperty("--sombra", (1 - dia).toFixed(3));
+    if (!letras) letras = busca();
+    var alto = window.innerHeight, horizonte = cielo.clientHeight * 0.66;
+    var oscuro = "rgb(" + TINTA.map(function (v) { return Math.round(255 + (v - 255) * dia); }).join(",") + ")";
+    var cajas = letras.map(function (el) { return el.getBoundingClientRect(); });
+    letras.forEach(function (el, i) {
+      var r = cajas[i], st = el.style;
+      if (r.bottom < -200 || r.top > alto + 200) return;
+      var corta = dia > 0 && r.top < horizonte && r.bottom > horizonte;
+      st.color = dia === 0 || r.top >= horizonte ? "" : corta ? "transparent" : oscuro;
+      st.textShadow = corta ? "none" : "";
+      var y = (horizonte - r.top).toFixed(1) + "px";
+      st.backgroundImage = corta ? "linear-gradient(to bottom, " + oscuro + " " + y + ", #fff " + y + ")" : "";
+      st.webkitBackgroundClip = st.backgroundClip = corta ? "text" : "";
+    });
+  }
 
   function centro(el) { var r = el.getBoundingClientRect(); return r.top + window.scrollY + r.height / 2; }
 
@@ -54,6 +90,7 @@
   var estado = { p: 0 }, ultima = -1;
   function alBajar() {
     sesion();
+    tono();
     var p = punto();
     if (quieto.matches || !window.gsap) {
       var n = Math.round(p);
@@ -77,7 +114,7 @@
     gsap.registerPlugin(ScrollTrigger);
 
     // Titulares palabra a palabra. Quien usa lector de pantalla oye la frase entera.
-    document.querySelectorAll("h1, h2").forEach(function (h) {
+    document.querySelectorAll("h2").forEach(function (h) {
       h.setAttribute("aria-label", h.textContent.replace(/\s+/g, " ").trim());
       Array.prototype.slice.call(h.childNodes).forEach(function (nodo) {
         if (nodo.nodeType !== 3) return;
@@ -91,13 +128,18 @@
       });
     });
 
+    // La portada se ve desde el primer instante y sube con CSS (estilo.css): esperar aquí la retrasaba.
     escenas.forEach(function (esc, i) {
-      var disparo = i === 0 ? undefined : { trigger: esc, start: "top 68%", once: true };
+      if (i === 0) return;
+      var disparo = { trigger: esc, start: "top 68%", once: true };
       var palabras = esc.querySelectorAll(".palabra");
-      if (palabras.length) gsap.from(palabras, { opacity: 0, y: "0.5em", filter: "blur(8px)", duration: 1.1, ease: "power3.out", stagger: 0.09, delay: i === 0 ? 0.2 : 0, scrollTrigger: disparo });
+      if (palabras.length) gsap.from(palabras, { opacity: 0, y: "0.5em", filter: "blur(8px)", duration: 1.1, ease: "power3.out", stagger: 0.09, scrollTrigger: disparo });
       var piezas = esc.querySelectorAll(".etiqueta, .entrada, .contenido > .boton, .contenido > .nota, .texto > .nota, .tarjeta, .cifras > div, .funciones h3, .funciones p"); // los marcos de iPhone no se animan (normas de Apple)
-      gsap.from(piezas, { opacity: 0, y: 36, duration: 0.9, ease: "power3.out", stagger: 0.07, delay: i === 0 ? 0.9 : 0.35, scrollTrigger: disparo });
+      gsap.from(piezas, { opacity: 0, y: 36, duration: 0.9, ease: "power3.out", stagger: 0.07, delay: 0.35, scrollTrigger: disparo });
     });
+
+    // Mientras los textos entran se mueven: la línea del mar se recalcula hasta que se paran.
+    gsap.ticker.add(function () { if (conTono && gsap.ticker.frame % 3 === 0) tono(); });
 
     gsap.to(".baja span", { y: 6, duration: 1.1, ease: "sine.inOut", repeat: -1, yoyo: true });
     gsap.to(".baja", { opacity: 0, scrollTrigger: { trigger: "#inicio", start: "top top", end: "30% top", scrub: true } });
