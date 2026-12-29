@@ -1,13 +1,14 @@
 // Aviso de cookies y carga de las herramientas de medición y de publicidad.
-// Nada de esto se carga hasta que la persona lo acepta. La elección se guarda en su navegador (no es una cookie)
+// Nada se carga hasta que la persona lo acepta. La elección se guarda en su navegador (no es una cookie)
 // y se puede cambiar en «Cookies», al pie de cada página. Lo que hace cada herramienta está en privacidad.html#web:
 // si aquí cambia algo, hay que cambiar esa página en el mismo paso.
 //
-// - Medición y publicidad aceptadas: se carga el contenedor de Tag Manager, con todo lo que lleve.
-// - Solo medición: Google Analytics, sin Tag Manager (el contenedor no separa sus etiquetas por permiso).
-// - Solo publicidad: Google Ads, sin Tag Manager.
+// - Medición: Google Analytics y Ahrefs Web Analytics.
+// - Publicidad: Google Ads y el píxel de Meta (los dos píxeles que llevaba el contenedor de Omlab).
+// El contenedor de Tag Manager (GTM-W36MGS64) no se carga: además de esto lleva Hotjar, TruConversion
+// y Datapulse, y no separa sus etiquetas por permiso (Kike, 29-12-2026).
 (function () {
-  var GTM = "GTM-W36MGS64", ANALYTICS = "G-WGZSRXRE9D", ADS = "AW-16906124272";
+  var ANALYTICS = "G-WGZSRXRE9D", ADS = "AW-16906124272", META = ["4281513482108376", "1435782137932076"], AHREFS = "IZa447Up/NcXiu52qpCx7g", CON_ANUNCIOS = true;
   var CLAVE = "omlab-cookies", MESES = 12;
   var T = {
     es: { nombre: "Cookies", texto: "Con tu permiso, usamos cookies para medir las visitas y para la publicidad de Omlab. Si no quieres, la web funciona igual.", mas: "Privacidad y cookies", si: "Aceptar", no: "Rechazar", elegir: "Configurar", guardar: "Guardar",
@@ -34,7 +35,7 @@
     return null;
   }
   function guarda(medir, anuncios) {
-    var e = { medir: !!medir, anuncios: !!anuncios, dia: Date.now() };
+    var e = { medir: !!medir, anuncios: CON_ANUNCIOS && !!anuncios, dia: Date.now() };
     try { localStorage.setItem(CLAVE, JSON.stringify(e)); } catch (x) {}
     return e;
   }
@@ -45,6 +46,7 @@
   var cargado = false;
   function pon(src) { var s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s); }
   function carga(e) {
+    if (!CON_ANUNCIOS) e.anuncios = false;
     if (cargado || !(e.medir || e.anuncios)) return;
     cargado = true;
     var si = "granted", no = "denied";
@@ -52,14 +54,20 @@
       analytics_storage: e.medir ? si : no,
       ad_storage: e.anuncios ? si : no, ad_user_data: e.anuncios ? si : no, ad_personalization: e.anuncios ? si : no
     });
-    if (e.medir && e.anuncios) {
-      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-      pon("https://www.googletagmanager.com/gtm.js?id=" + GTM);
-    } else {
-      var id = e.medir ? ANALYTICS : ADS;
-      gtag("js", new Date());
-      gtag("config", id);
-      pon("https://www.googletagmanager.com/gtag/js?id=" + id);
+    gtag("js", new Date());
+    if (e.medir) gtag("config", ANALYTICS);
+    if (e.anuncios) gtag("config", ADS);
+    pon("https://www.googletagmanager.com/gtag/js?id=" + (e.medir ? ANALYTICS : ADS));
+    if (e.medir) {
+      var a = document.createElement("script"); a.async = true; a.src = "https://analytics.ahrefs.com/analytics.js";
+      a.setAttribute("data-key", AHREFS); document.head.appendChild(a);
+    }
+    if (e.anuncios) {
+      var f = window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); };
+      window._fbq = f; f.push = f; f.loaded = true; f.version = "2.0"; f.queue = [];
+      pon("https://connect.facebook.net/en_US/fbevents.js");
+      META.forEach(function (id) { f("init", id); });
+      f("track", "PageView");
     }
   }
   // Al retirar un permiso: se borran las cookies de esas herramientas y se vuelve a cargar la página sin ellas.
@@ -100,6 +108,7 @@
     return l;
   }
   function abre(conAjustes) {
+    if (!CON_ANUNCIOS) conAjustes = false;
     cierra();
     var e = lee() || { medir: false, anuncios: false };
     caja = document.createElement("section");
@@ -118,7 +127,8 @@
     var guardar = boton(t.guardar, "ck-b", function () { elige(document.getElementById("ck-medir").checked, document.getElementById("ck-anuncios").checked); });
     var elegir = boton(t.elegir, "ck-t", function () { filas.hidden = false; elegir.hidden = true; guardar.hidden = false; document.getElementById("ck-medir").focus(); });
     guardar.hidden = !conAjustes; elegir.hidden = !!conAjustes;
-    b.appendChild(no); b.appendChild(si); b.appendChild(guardar); b.appendChild(elegir);
+    b.appendChild(no); b.appendChild(si);
+    if (CON_ANUNCIOS) { b.appendChild(guardar); b.appendChild(elegir); }
     caja.appendChild(b);
     document.body.appendChild(caja);
     if (conAjustes) document.getElementById("ck-medir").focus();

@@ -57,6 +57,6 @@ Lo que se sube a la rama `main` se publica solo en uno o dos minutos.
 
 ## Cookies y medición
 
-`cookies.js` enseña el aviso de cookies en los seis idiomas y carga las herramientas solo con permiso: el contenedor de Tag Manager si se aceptan medición y publicidad; solo Google Analytics o solo Google Ads si se acepta una de las dos. Sin permiso no se carga nada. La elección se guarda doce meses en el navegador y se cambia en «Cookies», al pie. Las páginas de invitación no lo llevan.
+`cookies.js` enseña el aviso de cookies en los seis idiomas y carga las herramientas solo con permiso, por separado: medición (Google Analytics y Ahrefs) y publicidad (Google Ads y el píxel de Meta). Sin permiso no se carga nada. El contenedor de Tag Manager no se carga, porque lleva otras herramientas (Kike, 29-12-2026). La elección se guarda doce meses en el navegador y se cambia en «Cookies», al pie. Las páginas de invitación no lo llevan.
 
-Lo que hace cada herramienta está en `privacidad.html#web`. Si cambian las etiquetas del contenedor, hay que cambiar esa página y sus traducciones en el mismo paso.
+Lo que hace cada herramienta está en `privacidad.html#web`. Si se añaden herramientas, hay que cambiar esa página y sus traducciones en el mismo paso.
