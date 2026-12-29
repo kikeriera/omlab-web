@@ -510,24 +510,34 @@ window.OmlabCielo = function (lienzo) {
 
     // Brillo de lente cuando el sol ya está alto: halo, raya de luz, rayos anchos y círculos en diagonal.
     if (sol > 0.45) {
+      // En el plano final el resplandor se hace más transparente, para no tapar la isla ni el texto (Kike).
       // En el plano final el resplandor cobra vida, muy despacio: los rayos se mecen y laten, y el halo respira (Kike).
       var vivo = quieto ? 0 : e;
-      var fl = Math.min(1, (sol - 0.45) / 0.3) * (1 + vivo * 0.1 * Math.sin(s * 0.33)), D = d * 2, halo = D * (1.5 + vivo * 0.1 * Math.sin(s * 0.21));
+      var fl = Math.min(1, (sol - 0.45) / 0.3) * (1 - 0.45 * e) * (1 + vivo * 0.1 * Math.sin(s * 0.33)), D = d * 2, halo = D * (1.5 + vivo * 0.1 * Math.sin(s * 0.21));
       ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = fl;
       g = ctx.createRadialGradient(cx, cy, D * 0.45, cx, cy, halo);
       g.addColorStop(0, tinta(luz, 0.35)); g.addColorStop(0.5, tinta(luz, 0.08)); g.addColorStop(1, tinta(luz, 0));
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, halo, 0, 6.2832); ctx.fill();
       ctx.restore();
       capa(9 * gordo, true, fl, function (c) { c.fillStyle = tinta(luz, 0.3); c.beginPath(); elipse(c, cx - W * 0.6, cy - 5, W * 1.2, 10); c.fill(); });
-      capa(22 * gordo, true, fl, function (c) {
+      // Más real al final (Kike): una bruma de luz ancha alrededor del sol y rayos más finos, desiguales y difusos.
+      if (e > 0.02) {
+        ctx.save(); ctx.globalCompositeOperation = "lighter";
+        g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.55);
+        g.addColorStop(0, tinta(luz, 0.22 * e)); g.addColorStop(0.35, tinta(luz, 0.09 * e)); g.addColorStop(1, tinta(luz, 0));
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      }
+      var fino = 0.11 - 0.065 * e;
+      capa((22 + 16 * e) * gordo, true, fl, function (c) {
         c.fillStyle = tinta(luz, 0.2);
         for (var n = 0; n < 7; n++) {
-          var an = n / 7 * 6.2832 + 0.5 + vivo * (0.16 * Math.sin(s * 0.23 + n * 1.3) + 0.1 * Math.sin(s * 0.11)), lg = D * (n % 2 === 0 ? 1.5 : 1.15) * (1 + vivo * 0.09 * Math.sin(s * 0.37 + n * 2.1));
-          c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(an - 0.11) * lg, cy + Math.sin(an - 0.11) * lg); c.lineTo(cx + Math.cos(an + 0.11) * lg, cy + Math.sin(an + 0.11) * lg); c.closePath(); c.fill();
+          var an = n / 7 * 6.2832 + 0.5 + vivo * (0.16 * Math.sin(s * 0.23 + n * 1.3) + 0.1 * Math.sin(s * 0.11)), lg = D * (n % 2 === 0 ? 1.5 : 1.15) * (1 + e * ([0.9, 0.2, 0.55, 0.05, 0.75, 0.35, 0.6][n] - 0.35) * 0.9) * (1 + vivo * 0.09 * Math.sin(s * 0.37 + n * 2.1));
+          c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(an - fino) * lg, cy + Math.sin(an - fino) * lg); c.lineTo(cx + Math.cos(an + fino) * lg, cy + Math.sin(an + fino) * lg); c.closePath(); c.fill();
         }
       });
       var base = Math.min(W, H * 0.6);   // los círculos de lente, a la escala de un móvil aunque la pantalla sea ancha
-      capa(7 * gordo, true, fl, function (c) {
+      capa(7 * gordo, true, fl * (1 - 0.6 * e), function (c) {
         [[0.5, 0.06, [255, 191, 102], 0.1, 0], [0.68, 0.03, [153, 255, 191], 0.09, 0], [0.85, 0.12, [255, 153, 128], 0.09, 1],
          [1.0, 0.05, [153, 204, 255], 0.09, 0], [1.2, 0.16, [255, 217, 153], 0.07, 0]].forEach(function (F) {
           var qx = cx + base * (0.36 + vivo * 0.012 * Math.sin(s * 0.19)) * F[0], qy = cy + H * 0.42 * F[0], r = base * F[1] * (1 + vivo * 0.06 * Math.sin(s * 0.29 + F[0] * 4));
