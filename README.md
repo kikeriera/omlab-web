@@ -26,7 +26,7 @@ Español (la raíz), inglés, francés, alemán e italiano (`en/`, `fr/`, `de/`,
 
 - Las páginas de esas carpetas **no se editan a mano**: salen de las españolas con `python3 idiomas/generar.py`. Las traducciones están en `idiomas/<idioma>.json`.
 - Al cambiar un texto o una pieza en español: poner la traducción nueva en los cuatro `.json` y volver a generar. Si falta alguna, avisa y no escribe nada.
-- Las páginas traducidas dicen que la app y las sesiones están en español. Cambiarlo cuando la app tenga más idiomas.
+- La app será multiidioma (Kike, 29-12-2026): las páginas traducidas no dicen que esté en español y nombran sus pantallas en cada idioma («Settings», «Réglages»…). Comprobar que coinciden con los nombres de la app cuando esté traducida.
 - Las insignias de cada idioma son las oficiales de Apple y de Google. Las dos cajas miden lo mismo (Kike, 29-12-2026): la de Apple va tal cual y la de Google se encoge sin deformarse dentro de una caja negra del mismo tamaño.
 
 ## Verla en este ordenador
