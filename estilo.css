@@ -103,8 +103,10 @@ ul { list-style: none; padding: 0; }
 @media (max-width: 820px) { .funciones { grid-template-columns: 1fr; gap: 56px; } }
 
 /* ---------- Cierre ---------- */
-.final { justify-content: flex-end; padding-bottom: 0; }
-.final .contenido { margin-bottom: clamp(40px, 7vh, 80px); }
+/* El bloque, en el centro de la pantalla; el pie, abajo. Si no caben, el pie baja y no se pisan. */
+.final { display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(min-content, 1fr); justify-items: center; padding-top: 0; padding-bottom: 0; }
+.final .contenido { grid-row: 2; padding: 40px 0; }
+.final footer { grid-row: 3; align-self: end; }
 footer { width: 100%; padding: 24px 0 max(28px, env(safe-area-inset-bottom)); font-size: .8125rem; opacity: .9; display: flex; flex-direction: column; gap: 4px; }
 footer a { color: inherit; }
 .tarjeta .etiqueta { font-size: .8125rem; }
@@ -147,6 +149,8 @@ footer a { color: inherit; }
 .insignia.google { width: var(--caja); height: 60px; display: flex; align-items: center; justify-content: center; overflow: hidden;
   background: #000; border: 1.2px solid #a6a6a6; border-radius: 10px; }
 .insignia.google img { width: var(--caja); height: auto; flex: none; clip-path: inset(14% 1.2% round 5px); }
+/* La imagen inglesa de Google trae más margen alrededor: se amplía y se recorta más, para que su borde no asome. */
+.insignia.google:lang(en) img { width: calc(var(--caja) * 1.145); clip-path: inset(19% 7.6% round 5px); }
 
 /* ---------- Idioma ---------- */
 .idioma { position: relative; margin-left: clamp(8px, 1.6vw, 20px); }
