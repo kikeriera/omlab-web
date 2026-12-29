@@ -32,6 +32,12 @@ Español (la raíz), inglés, francés, alemán, italiano y portugués de Brasil
 - Imagen de compartir: `img/compartir.jpg` (español) y `img/compartir-<idioma>.jpg`, de 1200 × 630. Salen de `idiomas/compartir.html#<idioma>`, con una captura de Chrome a ese tamaño (`--headless --screenshot --window-size=1200,630`) pasada a JPG. Rehacerlas si cambia la frase de la portada o el cielo.
 - Las insignias de cada idioma son las oficiales de Apple y de Google. Las dos cajas miden lo mismo (Kike, 29-12-2026): la de Apple va tal cual y la de Google se encoge sin deformarse dentro de una caja negra del mismo tamaño.
 
+## Capturas por idioma y teléfonos que se recorren
+
+- `img/<pantalla>.webp` es la captura en español y `img/<pantalla>-<idioma>.webp`, la de cada idioma (con `-m` al final, el tamaño pequeño). Las pone `generar.py`. Las de la sesión que amanece siguen en español.
+- Programa y Progreso siguen más abajo de lo que cabe: el teléfono se queda fijo y su contenido sube con el scroll (`subidas()` en `web.js`, `.riel` en `estilo.css`). `tira-` es el contenido entero, unido de varias capturas reales; `barras-` y `titulo-` son la hora, el menú y el título pequeño, que no se mueven.
+- Si a un idioma le falta la `tira-<pantalla>-<idioma>.webp`, su captura se queda quieta. Al añadirla (con sus `barras-` y `titulo-`) y volver a generar, se activa sola.
+
 ## Verla en este ordenador
 
     python3 -m http.server 8417

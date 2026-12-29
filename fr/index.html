@@ -39,7 +39,7 @@
 <link rel="icon" href="../img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
 <link rel="preload" as="image" href="../img/cielo-alto.webp" media="(max-aspect-ratio: 1/1)">
-<link rel="stylesheet" href="../estilo.css?v=23">
+<link rel="stylesheet" href="../estilo.css?v=24">
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="../letra/inter.woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -139,7 +139,10 @@
 
 <section id="metodo" class="escena">
   <div class="contenido dos al-reves">
-    <img class="pantalla" src="../img/programa.webp" srcset="../img/programa-m.webp 420w, ../img/programa.webp 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="L’écran du programme, avec la liste des séances terminées.">
+    <div class="riel" data-riel="programa"><div class="pantalla sube">
+      <img src="../img/programa-fr.webp?v=2" srcset="../img/programa-fr-m.webp?v=2 420w, ../img/programa-fr.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="L’écran du programme, avec la liste des séances terminées.">
+      
+    </div></div>
     <div class="texto">
       <p class="etiqueta">La méthode</p>
       <h2>Méditer, ce n’est pas en faire plus, ni faire mieux.</h2>
@@ -180,11 +183,14 @@
   <div class="contenido ancho">
     <p class="etiqueta">Au quotidien</p>
     <h2>Pensée pour y revenir,<br>pas pour vous rendre accro.</h2>
-    <ul class="funciones">
-      <li><img class="pantalla" src="../img/hoy.webp" srcset="../img/hoy-m.webp 420w, ../img/hoy.webp 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="L’écran Aujourd’hui, avec la séance du jour et le bouton Une respiration."><h3>Une respiration</h3><p>Trois minutes quand tout devient trop lourd. Toujours à portée de main.</p></li>
-      <li><img class="pantalla" src="../img/diario.webp" srcset="../img/diario-m.webp 420w, ../img/diario.webp 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="L’écran du journal, avec deux notes."><h3>Votre journal</h3><p>Notez ce que vous avez ressenti à la fin. Vous seul pouvez le voir.</p></li>
-      <li><img class="pantalla" src="../img/progreso.webp" srcset="../img/progreso-m.webp 420w, ../img/progreso.webp 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="L’écran de progression, avec les étapes du chemin franchies."><h3>Votre progression</h3><p>Si vous manquez un jour, vous ne perdez rien de ce que vous avez accompli.</p></li>
-    </ul>
+    <div class="riel-fila"><ul class="funciones">
+      <li><img class="pantalla" src="../img/hoy-fr.webp?v=2" srcset="../img/hoy-fr-m.webp?v=2 420w, ../img/hoy-fr.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="L’écran Aujourd’hui, avec la séance du jour et le bouton Une respiration."><h3>Une respiration</h3><p>Trois minutes quand tout devient trop lourd. Toujours à portée de main.</p></li>
+      <li><img class="pantalla" src="../img/diario-fr.webp?v=2" srcset="../img/diario-fr-m.webp?v=2 420w, ../img/diario-fr.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="L’écran du journal, avec deux notes."><h3>Votre journal</h3><p>Notez ce que vous avez ressenti à la fin. Vous seul pouvez le voir.</p></li>
+      <li><div class="riel" data-riel="progreso"><div class="pantalla sube">
+      <img src="../img/progreso-fr.webp?v=2" srcset="../img/progreso-fr-m.webp?v=2 420w, ../img/progreso-fr.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="L’écran de progression, avec les étapes du chemin franchies.">
+      
+    </div></div><h3>Votre progression</h3><p>Si vous manquez un jour, vous ne perdez rien de ce que vous avez accompli.</p></li>
+    </ul></div>
   </div>
 </section>
 
@@ -220,7 +226,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
 <script defer src="../cielo.js?v=17"></script>
-<script defer src="../web.js?v=10"></script>
+<script defer src="../web.js?v=11"></script>
 <script defer src="../idioma.js?v=1"></script>
 <script defer src="../cookies.js?v=6"></script>
 </body>

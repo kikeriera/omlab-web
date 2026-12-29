@@ -29,7 +29,12 @@
     escenas.slice(6).forEach(function (esc) { esc.style.color = color; });
   }
 
-  function centro(el) { var r = el.getBoundingClientRect(); return r.top + window.scrollY + r.height / 2; }
+  function centro(el) {
+    var r = el.getBoundingClientRect();
+    // Una escena con el teléfono que se recorre cuenta hasta que se suelta: así el texto no cambia de color a medias.
+    if (el.querySelector(".con-tira") && !quieto.matches && r.height > window.innerHeight * 1.5) return r.bottom + window.scrollY - window.innerHeight / 2;
+    return r.top + window.scrollY + r.height / 2;
+  }
 
   // En qué punto del recorrido está la mitad de la ventana.
   function punto() {
@@ -65,6 +70,26 @@
     vuelta.textContent = "-" + reloj(600 - v * 600);
   }
 
+  // Programa y Progreso: el teléfono está fijo y su contenido sube con el scroll, a la velocidad de la página.
+  var rieles = Array.prototype.slice.call(document.querySelectorAll(".riel.con-tira")).map(function (r) {
+    return { riel: r, fila: r.closest(".riel-fila"), tel: r.querySelector(".sube"), pant: r.querySelector(".v-pant"), arriba: r.querySelector(".s-arriba") };
+  });
+  function subidas() {
+    if (quieto.matches) return;
+    rieles.forEach(function (x) {
+      var rec = parseFloat(getComputedStyle(x.riel).getPropertyValue("--rec")), ancho = x.pant.clientWidth;
+      if (!ancho || !rec) return;
+      // En la fila de tres (ordenador) se queda fija la fila entera; en lo demás, solo el teléfono.
+      var enFila = x.fila && getComputedStyle(x.tel).position !== "sticky";
+      var caja = enFila ? x.fila : x.riel, pieza = enFila ? x.fila.firstElementChild : x.tel;
+      var bajado = pieza.getBoundingClientRect().top - caja.getBoundingClientRect().top;
+      var s = Math.max(0, Math.min(rec, bajado / ancho));
+      x.pant.style.setProperty("--s", s.toFixed(4));
+      // Como en iOS: al esconderse el título grande aparece la barra con el pequeño.
+      x.arriba.style.opacity = entre((s - 0.07) / 0.06).toFixed(3);
+    });
+  }
+
   // El final: al bajar por el mirador, la cámara se acerca a la isla de Tabarca hasta dejarla en primer plano.
   var mirador = document.querySelector(".mirador"), lienzo = cielo.querySelector("canvas");
   var vineta = document.createElement("div"); vineta.className = "vineta"; cielo.appendChild(vineta);
@@ -84,7 +109,7 @@
 
   var estado = { p: 0, z: 0 }, ultima = -1;
   function alBajar() {
-    sesion();
+    sesion(); subidas();
     var p = punto(), z = cerca();
     if (quieto.matches || !window.gsap) {
       acerca(z);

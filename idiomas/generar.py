@@ -92,6 +92,14 @@ def genera(idioma, pagina, trad):
     for voz in ("emma", "martin"):
         if (RAIZ / "audio" / f"muestra-{voz}-{idioma}.mp3").exists():
             h = h.replace(f"audio/muestra-{voz}.mp3", f"audio/muestra-{voz}-{idioma}.mp3")
+    # Capturas de la app en su idioma. Las tiras largas (Programa y Progreso), solo si existen; si no, la captura queda quieta.
+    for cap in ("hoy", "programa", "diario", "progreso"):
+        h = re.sub(rf"img/{cap}(-m)?\.webp", rf"img/{cap}-{idioma}\1.webp", h)
+        if (RAIZ / "img" / f"tira-{cap}-{idioma}.webp").exists():
+            h = re.sub(rf"img/tira-{cap}(-m)?\.webp", rf"img/tira-{cap}-{idioma}\1.webp", h)
+            h = h.replace(f"img/titulo-{cap}.webp", f"img/titulo-{cap}-{idioma}.webp").replace(f"img/barras-{cap}.webp", f"img/barras-{cap}-{idioma}.webp")
+        else:
+            h = re.sub(rf'class="riel con-tira" (data-riel="{cap}">.*?)<!-- tira -->.*?<!-- /tira -->', r'class="riel" \1', h, flags=re.S)
     # Imagen de compartir con el texto en su idioma, y los demás idiomas como alternativos.
     h = h.replace("https://www.omlab.es/img/compartir.jpg", f"https://www.omlab.es/img/compartir-{idioma}.jpg")
     h = h.replace(f'<meta property="og:locale:alternate" content="{IDIOMAS[idioma]}">', '<meta property="og:locale:alternate" content="es_ES">')

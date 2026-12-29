@@ -155,6 +155,39 @@ footer a { color: inherit; }
   .larga .viva { width: min(330px, 74vw, calc((100svh - 390px) / 2.045)); }
 }
 
+/* ---------- Pantallas más largas que el teléfono: Programa y Progreso ----------
+   El teléfono se queda quieto y su contenido sube con el scroll, a la misma velocidad que la página (Kike, 29-12-2026).
+   --an: ancho del teléfono. --rec: lo que sube el contenido, en anchos de su pantalla (lo mide web.js en --s, de 0 a --rec). */
+.riel { --an: min(330px, 74vw); --rec: 0; --alto: calc(var(--an) * 2.0453); flex: none; width: var(--an); }
+.funciones .riel { --an: min(286px, 70vw); margin-bottom: 14px; }
+.riel .pantalla { width: 100%; margin: 0; position: relative; }
+.sube > img { display: block; width: 100%; height: auto; }
+.sube .v-pant { --s: 0; }
+.tira { display: block; width: 100%; height: auto; transform: translateY(calc(var(--s) * -100cqw)); }
+.s-arriba { position: absolute; left: 0; right: 0; top: 0; height: 28.8cqw; opacity: 0; background: rgba(252, 252, 254, .82); border-bottom: .5px solid rgba(0, 0, 0, .14);
+  -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); }
+.s-arriba img { display: block; width: 100%; height: auto; }
+.s-menu { position: absolute; left: 5.1cqw; top: 196.8cqw; width: 89.8cqw; height: 15.5cqw; border-radius: 99px; background: rgba(250, 250, 251, .78);
+  -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .22), 0 1cqw 4cqw rgba(0, 0, 0, .08); }
+.s-menu::before { content: ""; position: absolute; top: 1cqw; bottom: 1cqw; width: 23.7cqw; left: 22.4cqw; border-radius: 99px; background: rgba(0, 0, 0, .085); }
+[data-riel="progreso"] .s-menu::before { left: 43.7cqw; }
+.s-barras { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .riel.con-tira { height: calc(var(--alto) + var(--an) * .8938 * var(--rec)); }
+  .con-tira .sube { position: sticky; top: calc(50vh - var(--alto) / 2); top: calc(50svh - var(--alto) / 2); }
+  [data-riel="programa"].con-tira { --rec: 2.2388; }
+  [data-riel="progreso"].con-tira { --rec: 3.3167; }
+  @media (min-width: 821px) {
+    /* En ordenador, el texto de al lado (y, en la fila de tres, los otros dos teléfonos) espera quieto a la vez. */
+    #metodo .texto { align-self: flex-start; position: sticky; top: calc(50vh - 337px); top: calc(50svh - 337px); min-height: 675px; justify-content: center; }
+    .riel-fila:has(.con-tira) { width: 100%; }
+    .riel-fila:has(.con-tira)::after { content: ""; display: block; height: calc(286px * .8938 * 3.3167); }
+    .riel-fila .riel.con-tira { height: auto; }
+    .riel-fila .con-tira .sube { position: relative; top: 0; }
+    .riel-fila:has(.con-tira) .funciones { position: sticky; top: calc(50vh - 350px); top: calc(50svh - 350px); }
+  }
+}
+
 /* Insignia oficial del App Store: sin modificar ni animar, con su espacio libre alrededor (un cuarto de su altura). */
 .insignia { display: inline-block; margin: 15px; line-height: 0; border-radius: 10px; }
 .insignia img { height: 60px; width: auto; display: block; }
