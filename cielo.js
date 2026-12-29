@@ -352,16 +352,16 @@ window.OmlabCielo = function (lienzo) {
 
     // La isla de Tabarca, al final de la página: primero es un punto en el horizonte y, al bajar, la cámara se acerca
     // hasta dejarla de lado a lado, con mar por detrás y por delante. Formas planas y sin contorno, como el resto del cielo.
-    {
-      var e = isla * isla * (3 - 2 * isla), retrato = W / Math.max(1, H) < 0.8;
+    var e = isla * isla * (3 - 2 * isla), retrato = W / Math.max(1, H) < 0.8;
+    function pintaIsla(ctx) {
       // u va de 0 a 1 a lo largo del pueblo amurallado; el resto de la isla, baja y llana, sigue hacia la izquierda.
       // Desde la costa esa parte se ve en escorzo, mucho más corta de lo que es: por eso se encoge a un tercio (Kike).
       // La isla está siempre en el horizonte, pequeña y a un lado; solo al final la cámara se acerca.
       // La cámara va a ras de agua, como desde un barco: la isla no se despega del horizonte. El acercamiento es parejo
-      // (cada tramo de página amplía lo mismo) y acaba en el plano de la foto de Kike: el istmo con sus palmeras a la
-      // izquierda, la muralla en el centro y la iglesia a la derecha. En vertical, la iglesia sola.
-      var L = W * 0.085 * Math.pow((retrato ? 2.2 : 1.04) / 0.085, e), giro = Math.pow(e, 1.25);
-      var ancla = 0.04 + ((retrato ? 0.41 : 0.045) - 0.04) * giro;
+      // (cada tramo de página amplía lo mismo) y acaba con la iglesia en el centro y la isla a media pantalla de ancho,
+      // sin acercarse más (Kike). En vertical, algo más cerca, para que la iglesia se vea.
+      var L = W * 0.085 * Math.pow((retrato ? 1.5 : 0.52) / 0.085, e), giro = Math.pow(e, 1.25);
+      var ancla = 0.04 + (0.395 - 0.04) * giro;
       var ix = W * (0.84 - 0.34 * giro) - ancla * L, iy = h, bruma = (1 - e) * 0.5;
       var IX = function (u) { return ix + (u < -0.45 ? -0.45 + (u + 0.45) * 0.33 : u) * L; };
       // De noche va casi en silueta, como el velero; con el día coge sus colores.
@@ -404,12 +404,8 @@ window.OmlabCielo = function (lienzo) {
       ctx.fillStyle = col([176, 160, 132]); ctx.beginPath(); ctx.moveTo(IX(-0.80) - 0.004 * L, iy - 0.015 * L); ctx.lineTo(IX(-0.80), iy - 0.04 * L); ctx.lineTo(IX(-0.80) + 0.034 * L, iy - 0.04 * L); ctx.lineTo(IX(-0.80) + 0.038 * L, iy - 0.015 * L); ctx.closePath(); ctx.fill();
       ctx.fillStyle = col([190, 174, 146]); ctx.fillRect(IX(-0.80) - 0.002 * L, iy - 0.052 * L, 0.038 * L, 0.003 * L + 0.6);
       if (L > 620) { ctx.fillStyle = col([96, 88, 80]); ctx.fillRect(IX(-0.80) + 0.012 * L, iy - 0.04 * L, 0.004 * L, 0.006 * L); ctx.fillRect(IX(-0.80) + 0.021 * L, iy - 0.04 * L, 0.004 * L, 0.006 * L); }
-      // El puerto: espigón, barcas y las casas bajas del istmo.
+      // El espigón del istmo, sin barcos (los veleros no atracan ahí, Kike), y las casas bajas.
       poli([-0.36, 0, -0.36, 0.0055, -0.13, 0.0055, -0.125, 0], [132, 124, 114]);
-      [-0.33, -0.29, -0.262, -0.225, -0.19, -0.16].forEach(function (u, n) {
-        caja(u, 0.0055, 0.018 + (n % 2) * 0.006, 0.0035, [250, 250, 248]); caja(u + 0.004, 0.009, 0.007, 0.003, n % 3 ? [250, 250, 248] : [70, 110, 150]);
-        ctx.fillStyle = col([90, 90, 96], 0.8); ctx.fillRect(IX(u + 0.012), iy - 0.026 * L, Math.max(0.6, L * 0.0007), 0.014 * L);
-      });
       [[-0.115, 0.022, 0.009, 0], [-0.088, 0.03, 0.011, 4], [-0.052, 0.02, 0.008, 2], [-0.028, 0.026, 0.012, 6], [0.004, 0.02, 0.009, 0], [0.03, 0.03, 0.011, 4], [0.066, 0.028, 0.01, 2]].forEach(function (C) {
         caja(C[0], 0.009 + (C[0] > -0.04 ? 0.004 : 0), C[1], C[2], [[247, 244, 236], [238, 229, 208], [226, 192, 128], [216, 156, 118]][C[3] / 2]);
       });
@@ -451,6 +447,9 @@ window.OmlabCielo = function (lienzo) {
       ctx.fillStyle = tinta(BLANCO, 0.35 * e); ctx.fillRect(IX(-1.88), iy - 0.5, IX(1) - IX(-1.88), Math.max(1, L * 0.0012));
       ctx.restore();
     }
+    // Cambio de foco, como en el cine: de lejos la isla está un poco desenfocada y se va enfocando al acercarse la cámara.
+    var foco = 4.6 * gordo * Math.pow(1 - e, 2);
+    if (foco > 1.2) capa(foco, false, 1, pintaIsla); else pintaIsla(ctx);
 
     // El velero de la tarjeta de Hoy cruza el horizonte de punta a punta a lo largo de todo el amanecer.
     // Mientras está oscuro va casi en silueta; con el día coge el color de sus velas (Kike).
@@ -458,16 +457,20 @@ window.OmlabCielo = function (lienzo) {
     // Paralaje: al estar más cerca que la isla, con el acercamiento crece y se desliza más deprisa que ella, hasta salir
     // del plano por la izquierda antes de que la cámara se detenga.
     var cercaV = 1 + 2.6 * e, vela = Math.max(18, Math.min(32, h * 0.06)) * cercaV, bx = W * (0.94 - 0.88 * paso) - W * 0.24 * Math.pow(e, 1.15) + Math.sin(s * 0.12) * W * 0.008, by = h + 4 * cercaV * cercaV + Math.sin(s * 0.9) * 0.6;
-    function tri(p) { ctx.beginPath(); ctx.moveTo(bx + vela * p[0], by + vela * p[1]); for (var n = 2; n < p.length; n += 2) ctx.lineTo(bx + vela * p[n], by + vela * p[n + 1]); ctx.closePath(); }
-    ctx.lineWidth = 0.7; ctx.strokeStyle = tinta(mix([150, 128, 124], [64, 69, 82], claro), 0.7);
-    tri([0.02, -1.12, 0.02, -0.18, 0.5, -0.18]); ctx.fillStyle = tinta(mix([112, 92, 88], [230, 209, 168], claro)); ctx.fill(); ctx.stroke();
-    tri([-0.04, -0.95, -0.04, -0.18, -0.42, -0.18]); ctx.fillStyle = tinta(mix([84, 72, 74], [168, 166, 158], claro)); ctx.fill(); ctx.stroke();
-    tri([-0.5, -0.12, 0.55, -0.12, 0.38, 0.06, -0.36, 0.06]); ctx.fillStyle = tinta(mix([16, 14, 20], [31, 51, 82], claro)); ctx.fill();
-    if (farol > 0.01) {   // de noche, un farol pequeño en el mástil
-      g = ctx.createRadialGradient(bx, by - vela * 1.16, 0, bx, by - vela * 1.16, 7);
-      g.addColorStop(0, "rgba(255,214,150," + (0.95 * farol).toFixed(3) + ")"); g.addColorStop(0.25, "rgba(255,196,120," + (0.4 * farol).toFixed(3) + ")"); g.addColorStop(1, "rgba(255,190,110,0)");
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by - vela * 1.16, 7, 0, 6.2832); ctx.fill();
+    function pintaVelero(ctx) {
+      function tri(p) { ctx.beginPath(); ctx.moveTo(bx + vela * p[0], by + vela * p[1]); for (var n = 2; n < p.length; n += 2) ctx.lineTo(bx + vela * p[n], by + vela * p[n + 1]); ctx.closePath(); }
+      ctx.lineWidth = 0.7; ctx.strokeStyle = tinta(mix([150, 128, 124], [64, 69, 82], claro), 0.7);
+      tri([0.02, -1.12, 0.02, -0.18, 0.5, -0.18]); ctx.fillStyle = tinta(mix([112, 92, 88], [230, 209, 168], claro)); ctx.fill(); ctx.stroke();
+      tri([-0.04, -0.95, -0.04, -0.18, -0.42, -0.18]); ctx.fillStyle = tinta(mix([84, 72, 74], [168, 166, 158], claro)); ctx.fill(); ctx.stroke();
+      tri([-0.5, -0.12, 0.55, -0.12, 0.38, 0.06, -0.36, 0.06]); ctx.fillStyle = tinta(mix([16, 14, 20], [31, 51, 82], claro)); ctx.fill();
+      if (farol > 0.01) {   // de noche, un farol pequeño en el mástil
+        g = ctx.createRadialGradient(bx, by - vela * 1.16, 0, bx, by - vela * 1.16, 7);
+        g.addColorStop(0, "rgba(255,214,150," + (0.95 * farol).toFixed(3) + ")"); g.addColorStop(0.25, "rgba(255,196,120," + (0.4 * farol).toFixed(3) + ")"); g.addColorStop(1, "rgba(255,190,110,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by - vela * 1.16, 7, 0, 6.2832); ctx.fill();
+      }
     }
+    // Al estar tan cerca, el velero se desenfoca mientras sale del plano.
+    if (e > 0.04) capa(1.5 + 14 * e * gordo, false, 1, pintaVelero); else pintaVelero(ctx);
 
     // Brillo de lente cuando el sol ya está alto: halo, raya de luz, rayos anchos y círculos en diagonal.
     if (sol > 0.45) {
