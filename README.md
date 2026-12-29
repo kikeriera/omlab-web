@@ -35,7 +35,7 @@ Lo que se sube a la rama `main` se publica solo en uno o dos minutos.
 - Poner el enlace real de la app en el App Store (dos sitios en `index.html`; ahora apunta a la portada).
 - Quitar la línea `noindex` de las páginas cuando la app esté publicada.
 - Condiciones de uso: hay un borrador (`condiciones.html`) solo en el ordenador de casa. No subirlo hasta que se apruebe. Al publicarlo, enlazarlo en el pie de todas las páginas y en `sitemap.xml`.
-- La portada y el soporte hablan solo de iPhone. Cuando salga la app de Android: botón de Google Play y soporte para Android.
+- La portada lleva ya el botón de Google Play, que apunta a la portada de la tienda, y dice «muy pronto, para Android». Cuando salga: poner el enlace real (dos sitios) y quitar «muy pronto» y «en preparación» de las páginas.
 
 ## Normas
 

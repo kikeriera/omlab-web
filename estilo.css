@@ -140,11 +140,15 @@ footer a { color: inherit; }
 .insignia { display: inline-block; margin: 15px; line-height: 0; border-radius: 10px; }
 .insignia img { height: 60px; width: auto; display: block; }
 
-/* Las dos tiendas, a la misma altura visible. La imagen de Google trae su propio margen alrededor. */
+/* Las dos tiendas, iguales: misma altura cuando van una al lado de la otra y mismo ancho cuando van una encima de la otra.
+   La imagen de Google (646 x 250) trae 29 px transparentes arriba y abajo; aquí se ocultan. La insignia no se deforma. */
 .tiendas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
-/* La imagen mide 250 de alto y la insignia ocupa 190: con 79 px de imagen, la insignia queda en 60 px, igual que la de Apple. */
-.insignia.google { margin: 5.5px 15px; }
-.insignia.google img { height: 79px; }
+.insignia.google { width: 201.9px; aspect-ratio: 646 / 192; overflow: hidden; }
+.insignia.google img { width: 100%; height: auto; margin-top: -4.489%; }
+@media (max-width: 520px) {
+  .tiendas { flex-direction: column; }
+  .insignia.google { width: 179.5px; }
+}
 
 /* ---------- Páginas de texto: soporte y privacidad ---------- */
 .pagina .cabecera { position: static; padding-bottom: 8px; }
