@@ -184,6 +184,9 @@ footer a { color: inherit; }
 .idioma a[aria-current]::after { content: "✓"; }
 
 /* ---------- Páginas de texto: soporte y privacidad ---------- */
+/* Fondo en negro neutro, el del icono de la app, en lugar del azul noche de la portada (Kike, 29-12-2026). */
+html:has(body.pagina), body.pagina { background: #111113; }
+.pagina .idioma ul { background: rgba(44, 44, 46, .94); }
 .pagina .cabecera { position: static; padding-bottom: 8px; padding-inline: calc(var(--margen) + max(0px, 50% - 22rem)); }
 .pagina nav a:not(.boton) { display: inline; }
 .pagina .texto { max-width: 44rem; margin: 0 auto; padding: clamp(32px, 7vh, 72px) var(--margen) 48px; font-size: 1.0625rem; line-height: 1.6; }
