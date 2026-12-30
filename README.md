@@ -92,4 +92,4 @@ Como si las dos apps, iPhone y Android, ya estuvieran publicadas y completas: si
 
 ## Fotos de la página App
 
-`img/foto-*` e `img/postura-*` están creadas con Higgsfield (30-12-2026). No son personas reales: no presentarlas como usuarios de Omlab. No hay postura tumbada porque el método la desaconseja.
+`img/foto-*` e `img/postura-*` están creadas con GPT Image 2.6 en Higgsfield (31-12-2026): fotografía editorial, luz natural y personas de 25 a 54 años. No son personas reales: no presentarlas como usuarios de Omlab. No hay postura tumbada porque el método la desaconseja.
