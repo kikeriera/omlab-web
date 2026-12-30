@@ -391,9 +391,8 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .cuerpo strong { font-weight: 600; color: #1d1d1f; }
 .bloque.pegado { padding-top: 0; }
 .lugares, .ficha-app { position: relative; border-radius: 32px; background: #f5f5f7; overflow: hidden; text-align: left; }
-.lugares { margin-top: clamp(28px, 3.6vw, 48px); --lado: clamp(230px, 31vw, 380px); min-height: 700px; display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 72px; }
-.lugares > .cuerpo { padding: clamp(28px, 5vw, 64px); max-width: 40rem; width: calc(100% - 330px); }
-.lugares > .pantalla { position: absolute; right: clamp(28px, 6vw, 76px); top: 50%; translate: 0 -50%; width: 290px; z-index: 1; }
+.lugares { margin-top: clamp(28px, 3.6vw, 48px); --lado: clamp(280px, 36vw, 440px); display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 72px; }
+.lugares > .cuerpo { padding: clamp(28px, 5vw, 64px); max-width: 40rem; }
 .cinta { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; }
 .cinta li { flex: none; width: var(--lado); margin-right: 20px; }
 .cinta img { display: block; width: 100%; height: auto; border-radius: 24px; background: #e8e8ed; }
@@ -442,7 +441,6 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
   .pareja, .valores ul { grid-template-columns: 1fr; }
   .lugares { min-height: 0; gap: 8px; }
   .lugares > .cuerpo { width: auto; }
-  .lugares > .pantalla { position: static; translate: none; width: min(270px, 62vw); margin: 32px auto 0; }
   .ficha-app { min-height: 0; }
   .tiempo { margin-block: 12px; }
 }
