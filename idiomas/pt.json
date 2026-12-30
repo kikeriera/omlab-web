@@ -70,7 +70,6 @@
  "Nosotros no podemos ver tu diario ni tus respuestas. No hay registro ni contraseñas.": "Nós não podemos ver seu diário nem suas respostas. Sem cadastro e sem senhas.",
  "Tu momento es ahora.": "O seu momento é agora.",
  "Empieza por diez minutos.": "Comece com dez minutos.",
- "iPhone es una marca comercial de Apple Inc. App Store es una marca de servicio de Apple Inc. Google Play y el logotipo de Google Play son marcas comerciales de Google LLC.": "iPhone é uma marca comercial da Apple Inc. App Store é uma marca de serviço da Apple Inc. Google Play e o logotipo do Google Play são marcas comerciais da Google LLC.",
  "Omlab, volver al inicio": "Omlab, voltar ao início",
  "Ayuda": "Ajuda",
  "Ayuda con Omlab, la app para aprender a meditar: preguntas frecuentes sobre las sesiones, las voces y el progreso, y cómo escribirnos.": "Ajuda com a Omlab, o app para aprender a meditar: perguntas frequentes sobre as sessões, as vozes e o progresso, e como falar conosco.",
@@ -370,7 +369,6 @@
  "Con qué móviles, relojes y anillos funciona Omlab.": "Com quais celulares, relógios e anéis o Omlab funciona.",
  "Compatibilidad · Omlab": "Compatibilidade · Omlab",
  "Omlab solo necesita tu móvil. Si llevas un reloj o un anillo, también puedes ver tu pulso.": "O Omlab só precisa do seu celular. Se você usa um relógio ou um anel, também pode ver seus batimentos.",
- "Tu móvil": "Seu celular",
  "iOS 26 o posterior. Funciona en el iPhone 11 y posteriores, y en el iPhone SE de segunda generación y posteriores.": "iOS 26 ou posterior. Funciona no iPhone 11 e posteriores, e no iPhone SE de 2ª geração e posteriores.",
  "Android 10 o posterior.": "Android 10 ou posterior.",
  "Tu reloj o tu anillo": "Seu relógio ou seu anel",
@@ -386,5 +384,15 @@
  "Cómo conectarlo": "Como conectar",
  "En Omlab, abre Ajustes y toca Salud o, en Android, Health Connect. Tú decides qué compartes y puedes cambiarlo cuando quieras.": "No Omlab, abra Ajustes e toque em Saúde ou, no Android, em Health Connect. Você decide o que compartilhar e pode mudar quando quiser.",
  "Omlab no guarda tu pulso ni lo comparte con nadie. Lo explicamos en la página de <a href=\"privacidad.html\">privacidad</a>.": "O Omlab não guarda seus batimentos nem os compartilha com ninguém. Explicamos isso na página de <a href=\"privacidad.html\">privacidade</a>.",
- "iPhone y Apple Watch son marcas comerciales de Apple Inc. Las demás marcas son de sus propietarios.": "iPhone e Apple Watch são marcas comerciais da Apple Inc. As demais marcas pertencem aos seus proprietários."
+ "Compra universal": "Compra universal",
+ "iPhone, Apple Watch y Apple TV son marcas comerciales de Apple Inc. App Store es una marca de servicio de Apple Inc. Google Play y el logotipo de Google Play son marcas comerciales de Google LLC.": "iPhone, Apple Watch e Apple TV são marcas comerciais da Apple Inc. App Store é uma marca de serviço da Apple Inc. Google Play e o logotipo do Google Play são marcas comerciais da Google LLC.",
+ "¿Tengo que pagar otra vez en el Apple Watch o el Apple TV?": "Preciso pagar de novo no Apple Watch ou na Apple TV?",
+ "No. Es una compra universal: con un solo pago la tienes en tu iPhone, tu Apple Watch y tu Apple TV, con la misma cuenta de Apple.": "Não. É uma compra universal: com um único pagamento, você tem o Omlab no iPhone, no Apple Watch e na Apple TV, com a mesma conta Apple.",
+ "Tus dispositivos": "Seus dispositivos",
+ "watchOS 11 o posterior, enlazado con tu iPhone.": "watchOS 11 ou posterior, emparelhado com o seu iPhone.",
+ "Con la misma cuenta de Apple que tu iPhone.": "Com a mesma conta Apple do seu iPhone.",
+ "Pagas una vez y tienes Omlab en tu iPhone, tu Apple Watch y tu Apple TV, con la misma cuenta de Apple. Las compras no pasan de Apple a Android, ni al revés.": "Você paga uma vez e tem o Omlab no iPhone, no Apple Watch e na Apple TV, com a mesma conta Apple. As compras não passam da Apple para o Android, nem o contrário.",
+ "iPhone, Apple Watch y Apple TV son marcas comerciales de Apple Inc. Las demás marcas son de sus propietarios.": "iPhone, Apple Watch e Apple TV são marcas comerciais da Apple Inc. As demais marcas pertencem aos seus proprietários.",
+ "Un solo pago.<br>Tres pantallas.": "Um único pagamento.<br>Três telas.",
+ "Compra Omlab una vez y úsala en tu iPhone, tu Apple Watch y tu Apple TV, con la misma cuenta de Apple.": "Compre o Omlab uma vez e use no iPhone, no Apple Watch e na Apple TV, com a mesma conta Apple."
 }

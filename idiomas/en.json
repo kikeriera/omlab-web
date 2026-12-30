@@ -70,7 +70,6 @@
  "Nosotros no podemos ver tu diario ni tus respuestas. No hay registro ni contraseñas.": "We can’t see your journal or your answers. No sign-up, no passwords.",
  "Tu momento es ahora.": "Your moment is now.",
  "Empieza por diez minutos.": "Start with ten minutes.",
- "iPhone es una marca comercial de Apple Inc. App Store es una marca de servicio de Apple Inc. Google Play y el logotipo de Google Play son marcas comerciales de Google LLC.": "iPhone is a trademark of Apple Inc. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.",
  "Omlab, volver al inicio": "Omlab, back to home",
  "Ayuda": "Help",
  "Ayuda con Omlab, la app para aprender a meditar: preguntas frecuentes sobre las sesiones, las voces y el progreso, y cómo escribirnos.": "Help with Omlab, the app for learning to meditate: common questions about sessions, voices, and progress, and how to contact us.",
@@ -370,7 +369,6 @@
  "Con qué móviles, relojes y anillos funciona Omlab.": "Which phones, watches, and rings work with Omlab.",
  "Compatibilidad · Omlab": "Compatibility · Omlab",
  "Omlab solo necesita tu móvil. Si llevas un reloj o un anillo, también puedes ver tu pulso.": "All Omlab needs is your phone. If you wear a watch or a ring, you can also see your heart rate.",
- "Tu móvil": "Your phone",
  "iOS 26 o posterior. Funciona en el iPhone 11 y posteriores, y en el iPhone SE de segunda generación y posteriores.": "iOS 26 or later. Works on iPhone 11 and later, and on iPhone SE (2nd generation) and later.",
  "Android 10 o posterior.": "Android 10 or later.",
  "Tu reloj o tu anillo": "Your watch or your ring",
@@ -386,5 +384,15 @@
  "Cómo conectarlo": "How to connect it",
  "En Omlab, abre Ajustes y toca Salud o, en Android, Health Connect. Tú decides qué compartes y puedes cambiarlo cuando quieras.": "In Omlab, open Settings and tap Apple Health or, on Android, Health Connect. You decide what to share, and you can change it whenever you like.",
  "Omlab no guarda tu pulso ni lo comparte con nadie. Lo explicamos en la página de <a href=\"privacidad.html\">privacidad</a>.": "Omlab doesn’t store your heart rate or share it with anyone. We explain it on the <a href=\"privacidad.html\">privacy</a> page.",
- "iPhone y Apple Watch son marcas comerciales de Apple Inc. Las demás marcas son de sus propietarios.": "iPhone and Apple Watch are trademarks of Apple Inc. All other trademarks belong to their respective owners."
+ "Compra universal": "Universal purchase",
+ "iPhone, Apple Watch y Apple TV son marcas comerciales de Apple Inc. App Store es una marca de servicio de Apple Inc. Google Play y el logotipo de Google Play son marcas comerciales de Google LLC.": "iPhone, Apple Watch, and Apple TV are trademarks of Apple Inc. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.",
+ "¿Tengo que pagar otra vez en el Apple Watch o el Apple TV?": "Do I have to pay again on Apple Watch or Apple TV?",
+ "No. Es una compra universal: con un solo pago la tienes en tu iPhone, tu Apple Watch y tu Apple TV, con la misma cuenta de Apple.": "No. It’s a universal purchase: one payment gives you Omlab on your iPhone, Apple Watch, and Apple TV, with the same Apple Account.",
+ "Tus dispositivos": "Your devices",
+ "watchOS 11 o posterior, enlazado con tu iPhone.": "watchOS 11 or later, paired with your iPhone.",
+ "Con la misma cuenta de Apple que tu iPhone.": "With the same Apple Account as your iPhone.",
+ "Pagas una vez y tienes Omlab en tu iPhone, tu Apple Watch y tu Apple TV, con la misma cuenta de Apple. Las compras no pasan de Apple a Android, ni al revés.": "You pay once and have Omlab on your iPhone, Apple Watch, and Apple TV, with the same Apple Account. Purchases don’t carry over from Apple to Android, or the other way around.",
+ "iPhone, Apple Watch y Apple TV son marcas comerciales de Apple Inc. Las demás marcas son de sus propietarios.": "iPhone, Apple Watch, and Apple TV are trademarks of Apple Inc. All other trademarks belong to their respective owners.",
+ "Un solo pago.<br>Tres pantallas.": "One payment.<br>Three screens.",
+ "Compra Omlab una vez y úsala en tu iPhone, tu Apple Watch y tu Apple TV, con la misma cuenta de Apple.": "Buy Omlab once and use it on your iPhone, Apple Watch, and Apple TV, with the same Apple Account."
 }
