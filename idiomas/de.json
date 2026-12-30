@@ -486,5 +486,7 @@
  "<strong>Sin anuncios ni suscripción.</strong> Tampoco avisos que insisten ni contenido infinito. El programa tiene un final.": "<strong>Keine Werbung, kein Abo.</strong> Auch keine drängenden Mitteilungen und keine endlosen Inhalte. Das Programm hat ein Ende.",
  "<a href=\"manifiesto.html\">Leer el manifiesto</a>": "<a href=\"manifiesto.html\">Das Manifest lesen</a>",
  "<strong>La meta es el silencio.</strong> La voz se va callando semana a semana, para que un día puedas seguir sin ella.": "<strong>Das Ziel ist die Stille.</strong> Die Stimme wird Woche für Woche leiser, damit du eines Tages ohne sie weitermachen kannst.",
- "<a href=\"blog-la-voz-se-calla.html\">Por qué se calla la voz</a>": "<a href=\"blog-la-voz-se-calla.html\">Warum die Stimme leiser wird</a>"
+ "<a href=\"blog-la-voz-se-calla.html\">Por qué se calla la voz</a>": "<a href=\"blog-la-voz-se-calla.html\">Warum die Stimme leiser wird</a>",
+ "Inicio": "Start",
+ "Menú": "Menü"
 }

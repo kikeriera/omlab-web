@@ -28,7 +28,7 @@ body {
 .cabecera { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between;
   /* El menú tiene el ancho del contenido de la página (1160 px en la portada) y va centrado (Kike, 29-12-2026). */
   padding: max(24px, env(safe-area-inset-top)) max(var(--margen), calc(50% - 580px)) 0; }
-.logo { display: block; width: 104px; height: 32px; background: #fff; -webkit-mask: url(img/omlab.svg) center / contain no-repeat; mask: url(img/omlab.svg) center / contain no-repeat; }
+.logo { display: block; flex: none; width: 104px; height: 32px; background: #fff; -webkit-mask: url(img/omlab.svg) center / contain no-repeat; mask: url(img/omlab.svg) center / contain no-repeat; }
 nav { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 36px); }
 nav a { color: #fff; text-decoration: none; font-weight: 500; font-size: 15px; padding: 12px 0; }
 nav a:not(.boton) { opacity: .9; }
@@ -210,12 +210,12 @@ ul { list-style: none; padding: 0; }
 .idioma summary::-webkit-details-marker { display: none; }
 .idioma summary:hover, .idioma[open] summary { opacity: 1; background: rgba(255, 255, 255, .16); }
 .idioma summary:focus-visible { border-radius: 50%; }
-.idioma ul { position: absolute; right: 0; top: 52px; z-index: 5; min-width: 176px; padding: 6px; border-radius: 20px; background: rgba(24, 28, 44, .92); border: 1px solid rgba(255, 255, 255, .2);
+.idioma ul, .movil nav { position: absolute; right: 0; top: 52px; z-index: 5; min-width: 176px; padding: 6px; border-radius: 20px; background: rgba(24, 28, 44, .92); border: 1px solid rgba(255, 255, 255, .2);
   -webkit-backdrop-filter: blur(28px); backdrop-filter: blur(28px); }
 .idioma a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 14px; border-radius: 14px; color: #fff; text-decoration: none; font-size: 1rem; }
 .idioma a:hover { background: rgba(255, 255, 255, .14); }
 .idioma a[aria-current] { font-weight: 600; }
-.idioma a[aria-current]::after { content: "✓"; }
+.idioma ul a[aria-current]::after { content: "✓"; }
 
 /* ---------- Páginas de texto: soporte y privacidad ---------- */
 /* La portada conserva su cielo; el resto de la web es blanca y clara (Kike, 30-12-2026). Enlaces y botones, en el azul de Apple. */
@@ -226,7 +226,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .pagina :focus-visible, .pie :focus-visible { outline-color: #0071e3; }
 .pagina .boton.lleno { background: #0071e3; color: #fff; }
 .pagina .idioma summary:hover, .pagina .idioma[open] summary { background: #f5f5f7; }
-.pagina .idioma ul { background: rgba(255, 255, 255, .94); border-color: #d2d2d7; box-shadow: 0 12px 40px rgba(0, 0, 0, .12); }
+.pagina .idioma ul, .pagina .movil nav { background: rgba(255, 255, 255, .94); border-color: #d2d2d7; box-shadow: 0 12px 40px rgba(0, 0, 0, .12); }
 .pagina .idioma a { color: #1d1d1f; }
 .pagina .idioma a:hover { background: #f5f5f7; }
 .pagina .ck { background: rgba(255, 255, 255, .94); border-color: #d2d2d7; color: #1d1d1f; box-shadow: 0 12px 40px rgba(0, 0, 0, .16); }
@@ -236,7 +236,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .pagina .ck .ck-ajustes, .pagina .ck .ck-fila { border-color: #d2d2d7; }
 .pagina .ck .ck-fila input:not(:checked) { background: #c7c7cc; }
 .pagina .ck .ck-b { background: #0071e3; color: #fff; }
-.pagina .cabecera { position: static; padding-bottom: 8px; padding-inline: calc(var(--margen) + max(0px, 50% - 22rem)); }
+.pagina .cabecera { position: static; padding-bottom: 8px; }
 .pagina nav a:not(.boton) { display: inline; }
 .pagina .texto { max-width: 44rem; margin: 0 auto; padding: clamp(32px, 7vh, 72px) var(--margen) 48px; font-size: 1.0625rem; line-height: 1.6; }
 .pagina .texto h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); line-height: 1.1; font-weight: 700; letter-spacing: -.02em; }
@@ -281,7 +281,6 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 /* Como el de Apple: claro, dos grupos y, debajo, el copyright con lo legal en una línea (Kike, 30-12-2026). */
 .pie { position: relative; z-index: 1; background: #f5f5f7; color: #424245; font-size: .8125rem; line-height: 1.5;
   padding: 36px max(var(--margen), calc(50% - 580px)) max(28px, env(safe-area-inset-bottom)); }
-.pagina:not(.ancha) .pie { padding-inline: calc(var(--margen) + max(0px, 50% - 22rem)); }
 .pie-grupos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 20px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #d2d2d7; }
 .pie-titulo { color: #1d1d1f; font-weight: 600; margin-bottom: 4px; }
 .pie nav a:not(.boton) { display: flex; align-items: center; width: fit-content; min-height: 32px; padding: 0; opacity: 1; color: #424245; font-size: .875rem; font-weight: 400; text-decoration: none; }
@@ -331,7 +330,6 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 
 /* ---------- Página App ---------- */
 .boton.tinta { background: #1d1d1f; color: #fff; }
-.pagina.ancha .cabecera { padding-inline: max(var(--margen), calc(50% - 580px)); }
 .bloque { padding: clamp(56px, 9vw, 120px) max(var(--margen), calc(50% - 580px)); text-align: center; }
 .bloque.gris { background: #f5f5f7; }
 .pagina .bloque h1, .pagina .bloque h2 { text-shadow: none; }
@@ -497,3 +495,17 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .amanece .v-pant img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.8s linear; }
 .amanece .v-pant img:first-child { opacity: 1; }
 .amanece .v-pant img.ve { opacity: 1; }
+/* ---------- Menú: Inicio, App, Omlab, Contactar y Descargar (Kike, 30-12-2026) ----------
+   En el móvil, las secciones van en un menú que se despliega; Descargar sigue a la vista mientras cabe. */
+.cabecera > nav a[aria-current] { font-weight: 600; opacity: 1; }
+.movil { display: none; margin-left: 0; }
+.cabecera .movil nav { margin: 0; display: block; }
+.cabecera .movil nav a:not(.boton) { display: flex; padding: 0 14px; opacity: 1; font-weight: 400; }
+.cabecera .movil nav a[aria-current] { font-weight: 600; }
+@media (max-width: 720px) {
+  .cabecera > nav a:not(.boton) { display: none; }
+  .cabecera .movil { display: block; }
+  .cabecera .boton.pequeno { padding-inline: 16px; }
+}
+@media (min-width: 375px) { .cabecera .movil nav a:not(.boton):last-child { display: none; } }
+@media (max-width: 374px) { .cabecera > nav { display: none; } .cabecera .idioma:not(.movil) { margin-left: auto; } }

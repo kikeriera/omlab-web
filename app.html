@@ -37,15 +37,16 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="stylesheet" href="estilo.css?v=35">
+<link rel="stylesheet" href="estilo.css?v=36">
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="letra/inter.woff2" crossorigin>
 </head>
 <body class="pagina ancha">
 <header class="cabecera">
   <a class="logo" href="./" aria-label="Omlab, volver al inicio"></a>
-  <nav aria-label="Secciones"><a href="app.html">App</a><a href="soporte.html">Soporte</a></nav>
+  <nav aria-label="Secciones"><a href="./">Inicio</a><a href="app.html" aria-current="page">App</a><a href="manifiesto.html">Omlab</a><a href="contacto.html">Contactar</a><a class="boton lleno pequeno" href="#descargar">Descargar</a></nav>
   <!-- menu --><details class="idioma"><summary aria-label="Idioma: español"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></summary><ul><li><a href="app.html" lang="es" hreflang="es" aria-current="true">Español</a></li><li><a href="en/app.html" lang="en" hreflang="en">English</a></li><li><a href="fr/app.html" lang="fr" hreflang="fr">Français</a></li><li><a href="de/app.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="it/app.html" lang="it" hreflang="it">Italiano</a></li><li><a href="pt/app.html" lang="pt" hreflang="pt">Português</a></li></ul></details><!-- /menu -->
+  <details class="idioma movil"><summary aria-label="Menú"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8.500h16M4 15.500h16"/></svg></summary><nav aria-label="Menú"><a href="./">Inicio</a><a href="app.html" aria-current="page">App</a><a href="manifiesto.html">Omlab</a><a href="contacto.html">Contactar</a><a href="#descargar">Descargar</a></nav></details>
 </header>
 <nav class="submenu" aria-label="La app">
   <a href="#compra-universal"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill-rule="evenodd" d="M12 6h20a5 5 0 0 1 5 5v5h-4a6 6 0 0 0-6 6v20H12a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5z"/><rect x="30" y="19" width="14" height="23" rx="3.5"/></svg><p>Dispositivos</p></a>
@@ -246,7 +247,7 @@
 </footer>
 <script defer src="riel.js?v=2"></script>
 <script defer src="app.js?v=3"></script>
-<script defer src="idioma.js?v=1"></script>
+<script defer src="idioma.js?v=2"></script>
 <script defer src="cookies.js?v=7"></script>
 </body>
 </html>
