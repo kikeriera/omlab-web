@@ -1,4 +1,14 @@
-// Página App: el menú por dispositivo. Sin JavaScript no hay menú y se ven todos los textos seguidos.
+// Los teléfonos (o las pantallas) salen apilados y se abren al asomar y cada vez que se elige su aparato.
+function abanico(a) {
+  if (!a || !("IntersectionObserver" in window)) return;
+  a.classList.add("junto");
+  var o = new IntersectionObserver(function (v) {
+    if (!v[0].isIntersecting) return;
+    o.disconnect(); setTimeout(function () { a.classList.remove("junto"); }, 250);
+  }, { rootMargin: "0px 0px -20% 0px" });
+  o.observe(a);
+}
+// Página App: el menú por aparato. Sin JavaScript no hay menú y se ven todos los aparatos seguidos.
 (function () {
   var menu = document.querySelector(".menu-dispositivos");
   if (!menu) return;
@@ -6,7 +16,9 @@
   function elige(n, foco) {
     b.forEach(function (x, i) {
       x.setAttribute("aria-selected", i === n); x.tabIndex = i === n ? 0 : -1;
-      document.getElementById(x.getAttribute("aria-controls")).hidden = i !== n;
+      var panel = document.getElementById(x.getAttribute("aria-controls"));
+      panel.hidden = i !== n;
+      if (i === n) abanico(panel.querySelector(".abanico"));
     });
     var p = b[n].parentNode; // en el móvil la barra se desliza: la opción elegida, siempre a la vista
     p.scrollLeft = b[n].offsetLeft - (p.clientWidth - b[n].offsetWidth) / 2;
@@ -89,15 +101,4 @@ Array.prototype.forEach.call(document.querySelectorAll(".carrusel"), function (l
     });
     ojo.observe(caja);
   });
-})();
-// Los tres teléfonos se abren una sola vez, al asomar.
-(function () {
-  var a = document.querySelector(".abanico");
-  if (!a || !("IntersectionObserver" in window) || a.getBoundingClientRect().top < window.innerHeight * 0.3) return;
-  a.classList.add("junto");
-  var o = new IntersectionObserver(function (v) {
-    if (!v[0].isIntersecting) return;
-    o.disconnect(); a.classList.remove("junto");
-  }, { rootMargin: "0px 0px -32% 0px" });
-  o.observe(a);
 })();

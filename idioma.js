@@ -5,3 +5,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".idioma"), function (men
     if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
   });
 });
+// El idioma elegido a mano se recuerda, y manda sobre el del navegador.
+Array.prototype.forEach.call(document.querySelectorAll(".elige a[hreflang]"), function (a) {
+  a.addEventListener("click", function () { try { localStorage.setItem("omlab-idioma", a.hreflang); } catch (e) {} });
+});

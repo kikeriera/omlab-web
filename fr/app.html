@@ -38,7 +38,7 @@
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
-<link rel="stylesheet" href="../estilo.css?v=36">
+<link rel="stylesheet" href="../estilo.css?v=38">
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="../letra/inter.woff2" crossorigin>
 </head>
@@ -46,49 +46,65 @@
 <header class="cabecera">
   <a class="logo" href="./" aria-label="Omlab, retour à l’accueil"></a>
   <nav aria-label="Rubriques"><a href="./">Accueil</a><a href="app.html" aria-current="page">App</a><a href="manifiesto.html">Omlab</a><a href="contacto.html">Contact</a><a class="boton lleno pequeno" href="#descargar">Télécharger</a></nav>
-  <!-- menu --><details class="idioma"><summary aria-label="Langue : français"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></summary><ul><li><a href="../app.html" lang="es" hreflang="es">Español</a></li><li><a href="../en/app.html" lang="en" hreflang="en">English</a></li><li><a href="app.html" lang="fr" aria-current="true" hreflang="fr">Français</a></li><li><a href="../de/app.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="../it/app.html" lang="it" hreflang="it">Italiano</a></li><li><a href="../pt/app.html" lang="pt" hreflang="pt">Português</a></li></ul></details><!-- /menu -->
   <details class="idioma movil"><summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8.500h16M4 15.500h16"/></svg></summary><nav aria-label="Menu"><a href="./">Accueil</a><a href="app.html" aria-current="page">App</a><a href="manifiesto.html">Omlab</a><a href="contacto.html">Contact</a><a href="#descargar">Télécharger</a></nav></details>
 </header>
-<nav class="submenu" aria-label="L’app">
-  <a href="#compra-universal"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill-rule="evenodd" d="M12 6h20a5 5 0 0 1 5 5v5h-4a6 6 0 0 0-6 6v20H12a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5z"/><rect x="30" y="19" width="14" height="23" rx="3.5"/></svg><p>Appareils</p></a>
-  <a href="#cada-dia"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 32a13 13 0 0 1 26 0z"/><rect x="4" y="36" width="40" height="4" rx="2"/><path d="M24 7v6M6.500 17.500l4.500 3.500M41.500 17.500L37 21" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><p>Chaque jour</p></a>
-  <a href="#beneficios"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42S5 31.500 5 18.500a10 10 0 0 1 19-4.400 10 10 0 0 1 19 4.400C43 31.500 24 42 24 42z"/></svg><p>Bienfaits</p></a>
-  <a href="#en-tu-vida"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 6.800a3 3 0 0 1 4 0l17 15.200a2 2 0 0 1-1.300 3.500H39V38a4 4 0 0 1-4 4h-6V31a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v11h-6a4 4 0 0 1-4-4V25.500H6.300A2 2 0 0 1 5 22z"/></svg><p>Au quotidien</p></a>
-  <a href="#privacidad"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill-rule="evenodd" d="M14 21v-5a10 10 0 0 1 20 0v5a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V25a4 4 0 0 1 4-4zm4.500 0h11v-5a5.500 5.500 0 0 0-11 0z"/></svg><p>Confidentialité</p></a>
-  <a href="#descargar"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill-rule="evenodd" d="M24 5a19 19 0 1 1 0 38 19 19 0 0 1 0-38zm-2 9v12.200l-4.600-4.600a2 2 0 0 0-2.800 2.800l8 8a2 2 0 0 0 2.800 0l8-8a2 2 0 0 0-2.800-2.800L26 26.200V14a2 2 0 0 0-4 0z"/></svg><p>Télécharger</p></a>
-</nav>
+<div class="menu-dispositivos" hidden>
+  <div class="pastilla" role="tablist" aria-label="Appareils">
+    <button type="button" role="tab" id="m-iphone" aria-controls="d-iphone" aria-selected="true">iPhone</button>
+    <button type="button" role="tab" id="m-ipad" aria-controls="d-ipad" aria-selected="false" tabindex="-1">iPad</button>
+    <button type="button" role="tab" id="m-mac" aria-controls="d-mac" aria-selected="false" tabindex="-1">Mac</button>
+    <button type="button" role="tab" id="m-watch" aria-controls="d-watch" aria-selected="false" tabindex="-1">Apple Watch</button>
+    <button type="button" role="tab" id="m-tv" aria-controls="d-tv" aria-selected="false" tabindex="-1">Apple TV</button>
+    <button type="button" role="tab" id="m-android" aria-controls="d-android" aria-selected="false" tabindex="-1">Android</button>
+  </div>
+</div>
 
 <main>
 
 <section class="bloque portada-app">
-  <h1>Tout ce qu’il vous faut.<br>Rien de plus.</h1>
-  <p class="entrada">Une séance par jour, un journal et votre progression. Sans compte à créer et sans hâte.</p>
-  <div class="tiendas">
-      <a class="insignia" href="https://apps.apple.com/"><img src="../img/app-store-fr.svg" width="190" height="60" alt="Télécharger dans l’App Store"></a>
-      <a class="insignia google" href="https://play.google.com/store/apps"><img src="../img/google-play-fr.png" width="646" height="250" alt="Disponible sur Google Play"></a>
-    </div>
-    <p class="oferta"><span>Gratuite pour toujours si vous la téléchargez avant le 1er avril.</span><span>Ensuite, 19,99 € une seule fois.</span></p>
+  <div class="dispositivo" role="tabpanel" id="d-iphone" aria-labelledby="m-iphone">
+    <h1>Tout ce qu’il vous faut.<br>Rien de plus.</h1>
+    <p class="entrada">Une séance par jour, un journal et votre progression. Sans compte à créer et sans hâte.</p>
   <div class="abanico">
     <img class="pantalla izq" src="../img/programa-fr.webp?v=3" srcset="../img/programa-fr-m.webp?v=3 420w, ../img/programa-fr.webp?v=3 772w" sizes="(max-width: 720px) 34vw, 300px" width="772" height="1579" decoding="async" alt="L’écran du programme, avec la liste des séances terminées.">
     <img class="pantalla der" src="../img/progreso-fr.webp?v=3" srcset="../img/progreso-fr-m.webp?v=3 420w, ../img/progreso-fr.webp?v=3 772w" sizes="(max-width: 720px) 34vw, 300px" width="772" height="1579" decoding="async" alt="L’écran de progression, avec les étapes du chemin franchies.">
     <img class="pantalla centro" src="../img/hoy-fr.webp?v=2" srcset="../img/hoy-fr-m.webp?v=2 420w, ../img/hoy-fr.webp?v=2 772w" sizes="(max-width: 720px) 34vw, 300px" width="772" height="1579" decoding="async" alt="L’écran Aujourd’hui, avec la séance du jour et le bouton Une respiration.">
   </div>
+  </div>
+  <div class="dispositivo" role="tabpanel" id="d-ipad" aria-labelledby="m-ipad">
+    <h2>Le même programme, en plus grand.</h2>
+    <p class="entrada">Avec le même compte Apple et sans payer de nouveau.</p>
+    <div class="dibujo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="32" height="38" rx="4"/><path d="M21 38.5h6"/></svg></div>
+  </div>
+  <div class="dispositivo" role="tabpanel" id="d-mac" aria-labelledby="m-mac">
+    <h2>Aussi sur votre bureau.</h2>
+    <p class="entrada">Avec macOS 26 ou version ultérieure. Votre progression vous suit grâce à iCloud, sans payer de nouveau.</p>
+    <div class="dibujo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="9" width="32" height="22" rx="3"/><path d="M3 38h42"/></svg></div>
+  </div>
+  <div class="dispositivo" role="tabpanel" id="d-watch" aria-labelledby="m-watch">
+    <h2>Votre pouls, à chaque séance.</h2>
+    <p class="entrada">Omlab note vos minutes dans l’app Santé et vous montre le pouls mesuré pendant que vous méditiez.</p>
+    <div class="dibujo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="13" width="24" height="22" rx="6"/><path d="M17 13l1.2-7.5h11.6L31 13M17 35l1.2 7.5h11.6L31 35"/></svg></div>
+  </div>
+  <div class="dispositivo" role="tabpanel" id="d-tv" aria-labelledby="m-tv">
+    <h2>Baissez la lumière et asseyez-vous.</h2>
+    <p class="entrada">Votre séance sur l’écran du salon, avec le même compte Apple et sans payer de nouveau.</p>
+    <div class="abanico tele"><img class="der" src="../img/tele-sesion-fr.webp" srcset="../img/tele-sesion-fr-m.webp 720w, ../img/tele-sesion-fr.webp 1360w" sizes="(max-width: 720px) 80vw, 760px" width="1360" height="765" loading="lazy" decoding="async" alt="Une séance en cours sur l’Apple TV."><img class="centro" src="../img/tele-hoy-fr.webp" srcset="../img/tele-hoy-fr-m.webp 720w, ../img/tele-hoy-fr.webp 1360w" sizes="(max-width: 720px) 80vw, 760px" width="1360" height="765" loading="lazy" decoding="async" alt="Omlab sur l’Apple TV, avec la séance du jour."></div>
+  </div>
+  <div class="dispositivo" role="tabpanel" id="d-android" aria-labelledby="m-android">
+    <h2>Les mêmes séances, les mêmes voix.</h2>
+    <p class="entrada">Téléchargez-la sur Google Play. Vos minutes et votre pouls, avec Health Connect.</p>
+    <div class="dibujo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="5" width="18" height="38" rx="4"/><path d="M21.5 38.5h5"/></svg><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="32" height="38" rx="4"/><path d="M21 38.5h6"/></svg></div>
+  </div>
+  <div class="tiendas">
+      <a class="insignia" href="https://apps.apple.com/"><img src="../img/app-store-fr.svg" width="190" height="60" alt="Télécharger dans l’App Store"></a>
+      <a class="insignia google" href="https://play.google.com/store/apps"><img src="../img/google-play-fr.png" width="646" height="250" alt="Disponible sur Google Play"></a>
+    </div>
+    <p class="oferta"><span>Gratuite pour toujours si vous la téléchargez avant le 1er avril.</span><span>Ensuite, 19,99 € une seule fois.</span></p>
 </section>
 
 <section class="bloque gris" id="compra-universal">
   <h2>Un seul paiement.<br>Tous vos écrans.</h2>
-  <div class="menu-dispositivos" hidden>
-    <div class="pastilla" role="tablist" aria-label="Appareils">
-      <button type="button" role="tab" id="m-todos" aria-controls="d-todos" aria-selected="true">Tous</button>
-      <button type="button" role="tab" id="m-iphone" aria-controls="d-iphone" aria-selected="false" tabindex="-1">iPhone</button>
-      <button type="button" role="tab" id="m-ipad" aria-controls="d-ipad" aria-selected="false" tabindex="-1">iPad</button>
-      <button type="button" role="tab" id="m-mac" aria-controls="d-mac" aria-selected="false" tabindex="-1">Mac</button>
-      <button type="button" role="tab" id="m-watch" aria-controls="d-watch" aria-selected="false" tabindex="-1">Apple Watch</button>
-      <button type="button" role="tab" id="m-tv" aria-controls="d-tv" aria-selected="false" tabindex="-1">Apple TV</button>
-      <button type="button" role="tab" id="m-android" aria-controls="d-android" aria-selected="false" tabindex="-1">Android</button>
-    </div>
-  </div>
-  <div class="dispositivo" role="tabpanel" id="d-todos" aria-labelledby="m-todos">
   <ul class="aparatos">
       <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="5" width="18" height="38" rx="4"/><path d="M21.5 38.5h5"/></svg><p>Téléphone</p></li>
       <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="32" height="38" rx="4"/><path d="M21 38.5h6"/></svg><p>Tablette</p></li>
@@ -96,15 +112,8 @@
       <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="13" width="24" height="22" rx="6"/><path d="M17 13l1.2-7.5h11.6L31 13M17 35l1.2 7.5h11.6L31 35"/></svg><p>Montre</p></li>
       <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="9" width="42" height="26" rx="3"/><path d="M16 41h16"/></svg><p>Télévision</p></li>
     </ul>
-  <p>Achetez Omlab une fois et profitez-en sur votre iPhone, votre iPad, votre Mac, votre Apple Watch et votre Apple TV, avec le même compte Apple.</p>
+  <p class="entrada">Achetez Omlab une fois et profitez-en sur votre iPhone, votre iPad, votre Mac, votre Apple Watch et votre Apple TV, avec le même compte Apple.</p>
   <p class="nota">Pareil sur Android, avec le même compte Google.</p>
-  </div>
-  <div class="dispositivo" role="tabpanel" id="d-iphone" aria-labelledby="m-iphone"><h3>Omlab, dans votre poche.</h3><p>Le programme, votre journal, votre progression et une respiration pour les moments difficiles.</p></div>
-  <div class="dispositivo" role="tabpanel" id="d-ipad" aria-labelledby="m-ipad"><h3>Le même programme, en plus grand.</h3><p>Avec le même compte Apple et sans payer de nouveau.</p></div>
-  <div class="dispositivo" role="tabpanel" id="d-mac" aria-labelledby="m-mac"><h3>Aussi sur votre bureau.</h3><p>Avec macOS 26 ou version ultérieure. Votre progression vous suit grâce à iCloud, sans payer de nouveau.</p></div>
-  <div class="dispositivo" role="tabpanel" id="d-watch" aria-labelledby="m-watch"><h3>Votre pouls, à chaque séance.</h3><p>Omlab note vos minutes dans l’app Santé et vous montre le pouls mesuré pendant que vous méditiez.</p></div>
-  <div class="dispositivo" role="tabpanel" id="d-tv" aria-labelledby="m-tv"><h3>Baissez la lumière et asseyez-vous.</h3><p>Votre séance sur l’écran du salon, avec le même compte Apple et sans payer de nouveau.</p></div>
-  <div class="dispositivo" role="tabpanel" id="d-android" aria-labelledby="m-android"><h3>Les mêmes séances, les mêmes voix.</h3><p>Téléchargez-la sur Google Play. Vos minutes et votre pouls, avec Health Connect.</p></div>
 </section>
 
 <section class="bloque" id="cada-dia">
@@ -243,12 +252,12 @@
     <div><p class="pie-titulo">Omlab</p><a href="app.html">App</a><a href="manifiesto.html">Manifeste</a><a href="novedades.html">Nouveautés</a><a href="blog.html">Blog</a><a href="empresas.html">Pour les entreprises</a></div>
     <div><p class="pie-titulo">Aide</p><a href="preguntas.html">Questions fréquentes</a><a href="compatibilidad.html">Compatibilité</a><a href="soporte.html">Assistance</a><a href="contacto.html">Contact</a></div>
   </nav>
-  <div class="pie-linea"><p>© 2026 Omlab</p><nav class="pie-legal" aria-label="Mentions légales"><a href="privacidad.html">Confidentialité</a><a href="condiciones.html">Conditions</a></nav></div>
+  <div class="pie-linea"><p>© 2026 Omlab</p><nav class="pie-legal" aria-label="Mentions légales"><a href="privacidad.html">Confidentialité</a><a href="condiciones.html">Conditions</a></nav><!-- menu --><details class="idioma elige"><summary aria-label="Langue : français"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>Français</span></summary><ul><li><a href="../app.html" lang="es" hreflang="es">Español</a></li><li><a href="../en/app.html" lang="en" hreflang="en">English</a></li><li><a href="app.html" lang="fr" aria-current="true" hreflang="fr">Français</a></li><li><a href="../de/app.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="../it/app.html" lang="it" hreflang="it">Italiano</a></li><li><a href="../pt/app.html" lang="pt" hreflang="pt">Português</a></li></ul></details><!-- /menu --></div>
   <p>AirPlay, iPhone, iPad, Mac, Apple Watch et Apple TV sont des marques d’Apple Inc. App Store est une marque de service d’Apple Inc. Google Play et le logo Google Play sont des marques de Google LLC.</p>
 </footer>
 <script defer src="../riel.js?v=2"></script>
-<script defer src="../app.js?v=3"></script>
-<script defer src="../idioma.js?v=2"></script>
+<script defer src="../app.js?v=4"></script>
+<script defer src="../idioma.js?v=3"></script>
 <script defer src="../cookies.js?v=7"></script>
 </body>
 </html>

@@ -25,6 +25,7 @@ META = re.compile(r'(<meta (?:name|property)="(?:description|og:title|og:descrip
 DATOS = re.compile(r'("(?:description|alternateName)":")([^"]+)(")')
 LD = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 FAQ = re.compile(r"<!-- datos -->.*?<!-- /datos -->", re.S)
+NOMBRE = {"en": "English", "fr": "Français", "de": "Deutsch", "it": "Italiano", "pt": "Português"}
 ETIQUETA = {"es": "es", "en": "en", "fr": "fr", "de": "de", "it": "it", "pt": "pt-BR"}
 MENU = re.compile(r"<!-- menu -->.*?<!-- /menu -->", re.S)
 
@@ -82,6 +83,8 @@ def mapa():
 
 def genera(idioma, pagina, trad):
     h = recorre(lee(pagina), lambda t: trad[t])
+    # Solo las páginas españolas miran el idioma del navegador: a las demás se llega ya elegido.
+    h = re.sub(r"<!-- auto -->.*?<!-- /auto -->\n", "", h, flags=re.S)
     h = h.replace('<html lang="es">', f'<html lang="{"pt-BR" if idioma == "pt" else idioma}">').replace('content="es_ES"', f'content="{IDIOMAS[idioma]}"')
     nombre = "" if pagina == "index.html" else pagina
     for a in ('rel="canonical" href="', 'property="og:url" content="'):
@@ -106,6 +109,7 @@ def genera(idioma, pagina, trad):
             h = h.replace(f"img/titulo-{cap}.webp", f"img/titulo-{cap}-{idioma}.webp").replace(f"img/barras-{cap}.webp", f"img/barras-{cap}-{idioma}.webp")
         else:
             h = re.sub(rf'class="riel con-tira" (data-riel="{cap}">.*?)<!-- tira -->.*?<!-- /tira -->', r'class="riel" \1', h, flags=re.S)
+    h = re.sub(r"img/tele-(hoy|sesion)(-m)?\.webp", rf"img/tele-\1-{idioma}\2.webp", h)
     # Imagen de compartir con el texto en su idioma, y los demás idiomas como alternativos.
     h = h.replace("https://www.omlab.es/img/compartir.jpg", f"https://www.omlab.es/img/compartir-{idioma}.jpg")
     h = h.replace(f'<meta property="og:locale:alternate" content="{IDIOMAS[idioma]}">', '<meta property="og:locale:alternate" content="es_ES">')
@@ -122,7 +126,7 @@ def genera(idioma, pagina, trad):
         h = h.replace('width="180" height="60"', 'width="190" height="60"')
 
     def menu(m):
-        s = m[0].replace(' aria-current="true"', "").replace("Idioma: español", trad["Idioma: español"])
+        s = m[0].replace(' aria-current="true"', "").replace("Idioma: español", trad["Idioma: español"]).replace("<span>Español</span>", f"<span>{NOMBRE[idioma]}</span>")
         s = re.sub(r'href="(?:\./)?([^"]*)"( lang="(\w+)")', lambda k: f'href="../{k[1]}"{k[2]}' if k[3] != idioma else f'href="{nombre or "./"}"{k[2]} aria-current="true"', s)
         return s
     h = MENU.sub(menu, h)
