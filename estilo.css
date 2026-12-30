@@ -322,6 +322,12 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .aparatos p { font-size: 1.0625rem; font-weight: 600; }
 .aparatos svg, .con-iconos svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .aparatos svg { width: clamp(52px, 7vw, 84px); height: auto; }
+/* En el móvil no caben los cinco en una fila: tres arriba y dos abajo. */
+@media (max-width: 720px) {
+  .bloque .aparatos { flex-wrap: wrap; gap: 28px 8px; margin-bottom: 20px; }
+  .aparatos li { flex: 0 0 calc((100% - 16px) / 3); min-width: 0; }
+  .aparatos p { font-size: .9375rem; }
+}
 .con-iconos dt { display: flex; align-items: center; gap: 12px; grid-row: span 2; align-self: start; }
 .con-iconos div { row-gap: 6px; }
 .con-iconos dd { grid-column: 2; }
