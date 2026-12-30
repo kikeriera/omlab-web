@@ -38,7 +38,7 @@
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
-<link rel="stylesheet" href="../estilo.css?v=28">
+<link rel="stylesheet" href="../estilo.css?v=29">
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="../letra/inter.woff2" crossorigin>
 </head>
@@ -62,7 +62,7 @@
 <p>This is what it stores on your phone:</p>
 <ul>
   <li>The voice you’ve chosen.</li>
-  <li>The sessions you’ve done, on which day, and for how many minutes.</li>
+  <li>The sessions you’ve done, on which day, at what time, and for how many minutes.</li>
   <li>Where you were in an unfinished session.</li>
   <li>The notes you write after a session.</li>
   <li>Your answers to the five questions at the start and end of the program.</li>
@@ -72,6 +72,15 @@
 <p><strong>On iPhone,</strong> if you’re signed in to iCloud, the app copies the sessions you’ve done, your notes, your medals and your chosen voice to your iCloud, so you don’t lose them if you delete the app or change iPhone. It’s your private iCloud space, kept by Apple under its privacy policy. Your answers to the five questions are not copied there. If you delete the app, that copy stays in your iCloud. To delete your sessions, notes, medals and answers, from the copy too, use “Delete my progress” in Settings, inside the app, before removing it. Only your chosen voice remains in the copy.</p>
 <p><strong>On Android,</strong> if you delete the app, everything is deleted with it.</p>
 <p>If you back up your phone, this data may be included in the backup, depending on your settings: on iPhone it’s kept by Apple, and on Android by Google. On Android, it only goes to the cloud if the backup is encrypted.</p>
+
+<h2 id="salud">Apple Health and Health Connect</h2>
+<p>Connecting Omlab to Apple Health on iPhone, or to Health Connect on Android, is optional. If you do and give permission, the app does two things:</p>
+<ul>
+  <li>It logs the minutes you meditate there, with the start and end time. On Android, only if your phone supports it.</li>
+  <li>It reads the heart rate measured during your sessions, to show it to you in Progress.</li>
+</ul>
+<p>Omlab doesn’t store your heart rate: it looks it up each time you view it. It doesn’t send it anywhere, copy it to iCloud, share it with your friends, or use it for advertising. We can’t see it.</p>
+<p>You can remove the permissions whenever you like, in your iPhone settings or in Health Connect. Minutes already logged stay there, even if you erase your progress or delete the app; you can delete them from Apple Health or Health Connect.</p>
 
 <h2>What the app doesn’t do</h2>
 <ul>
@@ -89,7 +98,7 @@
   <li>Your current streak and the last day you practiced.</li>
   <li>The stages of the path you’ve achieved.</li>
 </ul>
-<p>The sessions you do, the time of day, your total time, your notes, and your chosen voice are not shared.</p>
+<p>The sessions you do, the time of day, your total time, your heart rate, your notes, and your chosen voice are not shared.</p>
 <p>Each summary is stored under a random code, without your email or account. It can only be read by whoever has that code, which is the person you sent the invitation to, and only you can change or delete it. We could access these summaries to maintain the service; we don’t use them for anything else or pass them on to anyone.</p>
 <p>Where it’s stored depends on your phone:</p>
 <ul>
@@ -123,7 +132,7 @@
 <footer class="pie">
   <nav class="pie-grupos" aria-label="Footer">
     <div><p class="pie-titulo">Omlab</p><a href="manifiesto.html">Manifesto</a><a href="novedades.html">What’s new</a><a href="blog.html">Blog</a><a href="empresas.html">For business</a></div>
-    <div><p class="pie-titulo">Help</p><a href="preguntas.html">FAQ</a><a href="soporte.html">Support</a><a href="contacto.html">Contact</a></div>
+    <div><p class="pie-titulo">Help</p><a href="preguntas.html">FAQ</a><a href="compatibilidad.html">Compatibility</a><a href="soporte.html">Support</a><a href="contacto.html">Contact</a></div>
     <div class="pie-legal"><p class="pie-titulo">Legal</p><a href="privacidad.html">Privacy</a><a href="condiciones.html">Terms</a></div>
   </nav>
   <p>© 2026 Omlab</p>

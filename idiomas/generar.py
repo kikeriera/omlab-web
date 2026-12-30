@@ -14,7 +14,7 @@ import json, pathlib, re, sys
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 TIRAS = json.loads((RAIZ / "idiomas" / "tiras.json").read_text())  # recorrido y alto de Programa y Progreso en cada idioma
 PAGINAS = ["index.html", "soporte.html", "privacidad.html", "condiciones.html", "contacto.html",
-           "manifiesto.html", "novedades.html", "preguntas.html", "empresas.html",
+           "manifiesto.html", "novedades.html", "preguntas.html", "compatibilidad.html", "empresas.html",
            "blog.html", "blog-mente-en-blanco.html", "blog-como-sentarte.html", "blog-la-voz-se-calla.html"]
 IDIOMAS = {"en": "en_US", "fr": "fr_FR", "de": "de_DE", "it": "it_IT", "pt": "pt_BR"}
 BLOQUE = r"<(?:p|h[1-3]|li|ul|div|img|article|button|a class=\"insignia|span class=\"v-)"

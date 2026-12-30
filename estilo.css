@@ -285,3 +285,11 @@ html:has(body.pagina), body.pagina { background: #111113; }
 .pagina .texto .articulos h2 { margin: 0; }
 .pagina .texto .articulos p { margin-top: .25rem; }
 .pagina .texto .articulos a:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Compatibilidad: filas como las de una ficha técnica */
+.ficha { margin-top: 1rem; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.ficha div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+.ficha dt { font-weight: 600; color: #fff; }
+.ficha dd { margin: 0; color: rgba(255, 255, 255, .88); }
+.mas { margin-top: 1rem; }
+.mas a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-underline-offset: 4px; }
