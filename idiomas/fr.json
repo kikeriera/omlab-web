@@ -442,10 +442,6 @@
  "AirPlay, iPhone, iPad, Mac, Apple Watch y Apple TV son marcas comerciales de Apple Inc. Las demás marcas son de sus propietarios.": "AirPlay, iPhone, iPad, Mac, Apple Watch et Apple TV sont des marques d’Apple Inc. Les autres marques appartiennent à leurs propriétaires respectifs.",
  "Cada día": "Chaque jour",
  "En tu vida": "Au quotidien",
- "Una mujer medita sentada en el sofá.": "Une femme médite assise sur le canapé.",
- "Una mujer medita en el tren.": "Une femme médite dans le train.",
- "Un hombre medita sentado en el borde de la cama.": "Un homme médite assis au bord du lit.",
- "Un hombre medita frente al mar.": "Un homme médite face à la mer.",
  "Pausar": "Mettre en pause",
  "Reanudar": "Reprendre",
  "Una mujer medita sentada en una silla.": "Une femme médite assise sur une chaise.",
@@ -504,5 +500,9 @@
  "La voz se va callando y sabes quedarte en silencio.": "La voix se tait peu à peu et vous savez rester en silence.",
  "Con los meses": "Au fil des mois",
  "Una atención más estable, también fuera de la sesión. Y ya no necesitas la app.": "Une attention plus stable, même en dehors de la séance. Et vous n’avez plus besoin de l’app.",
- "Un hombre medita en un banco del parque.": "Un homme médite sur un banc du parc."
+ "Una mujer medita en el sofá del salón, con una sesión de Omlab en la tele.": "Une femme médite sur le canapé du salon, avec une séance d’Omlab à la télé.",
+ "Un hombre medita con auriculares en un parque de la ciudad.": "Un homme médite avec un casque dans un parc de la ville.",
+ "Una mujer medita con auriculares en el metro.": "Une femme médite avec un casque dans le métro.",
+ "Un hombre medita con auriculares sentado en el borde de la cama.": "Un homme médite avec un casque, assis au bord du lit.",
+ "Una mujer medita con auriculares frente al mar, con la ciudad al fondo.": "Une femme médite avec un casque face à la mer, la ville en arrière-plan."
 }
