@@ -156,8 +156,13 @@
 
   function empieza() {
     // «Cookies», al pie: para cambiar la elección cuando se quiera.
-    var pie = document.querySelector("footer p");
-    if (pie) {
+    var legal = document.querySelector(".pie-legal"), pie = document.querySelector("footer p");
+    if (legal) {
+      // En el pie por grupos, «Cookies» cierra el de lo legal.
+      var ultimo = document.createElement("a"); ultimo.href = "#cookies"; ultimo.textContent = t.nombre;
+      ultimo.addEventListener("click", function (ev) { ev.preventDefault(); abre(true); });
+      legal.appendChild(ultimo);
+    } else if (pie) {
       var enlace = document.createElement("a"); enlace.href = "#cookies"; enlace.textContent = t.nombre;
       enlace.addEventListener("click", function (ev) { ev.preventDefault(); abre(true); });
       // «Cookies» va delante de «Contactar», que cierra la línea (Kike).

@@ -107,10 +107,9 @@ ul { list-style: none; padding: 0; }
 @media (max-width: 820px) { .funciones { grid-template-columns: 1fr; gap: 56px; } }
 
 /* ---------- Cierre ---------- */
-/* El bloque cae al final, en el tercio alto de la pantalla, para dejar la isla a la vista debajo; el pie, abajo. Si no caben, el pie baja y no se pisan. */
+/* El bloque cae al final, en el tercio alto de la pantalla, para dejar la isla a la vista debajo; el pie va aparte, en su bloque, y no tapa el paisaje. */
 .final { display: grid; grid-template-rows: minmax(0, .25fr) auto minmax(min-content, 1fr); justify-items: center; padding-top: 0; padding-bottom: 0; }
 .final .contenido { grid-row: 2; padding: 40px 0; }
-.final footer { grid-row: 3; align-self: end; }
 /* En móvil las dos tiendas van en una fila, algo más pequeñas (sin deformar), y el bloque sube: así no tapa la ermita. */
 @media (max-width: 560px) {
   .final { grid-template-rows: minmax(0, .12fr) auto minmax(min-content, 1fr); }
@@ -124,8 +123,6 @@ ul { list-style: none; padding: 0; }
 @media (prefers-reduced-motion: reduce) { .mirador { min-height: 0; } }
 #cielo canvas { transform-origin: 50% 66%; }
 #cielo .vineta { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse 75% 70% at 50% 62%, rgba(4, 16, 36, 0) 55%, rgba(4, 16, 36, .42) 100%); }
-footer { width: 100%; padding: 24px 0 max(28px, env(safe-area-inset-bottom)); font-size: .8125rem; opacity: .9; display: flex; flex-direction: column; gap: 4px; }
-footer a { color: inherit; }
 .tarjeta .etiqueta { font-size: .8125rem; }
 
 
@@ -253,10 +250,35 @@ html:has(body.pagina), body.pagina { background: #111113; }
 .aviso { display: none; margin-top: 1.5rem; padding: 4px 20px 16px; border-radius: 20px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .3); }
 .aviso.visible, .aviso:target { display: block; }
 
-.pie { max-width: 44rem; margin: 0 auto; padding: 24px var(--margen) max(32px, env(safe-area-inset-bottom)); font-size: .8125rem; color: rgba(255,255,255,.75); }
 
 /* ---------- Entrada de la portada ---------- */
 @media (prefers-reduced-motion: no-preference) {
   #inicio h1, #inicio .entrada { animation: sube 1s cubic-bezier(.2, .7, .2, 1) both; }
   @keyframes sube { from { transform: translateY(22px); } to { transform: none; } }
 }
+
+/* ---------- Pie ---------- */
+/* Tres grupos, en un bloque propio bajo el paisaje: así no tapa la isla (Kike, 30-12-2026). */
+.pie { position: relative; z-index: 1; background: #111113; color: rgba(255, 255, 255, .72); font-size: .8125rem; line-height: 1.5;
+  padding: 40px max(var(--margen), calc(50% - 580px)) max(32px, env(safe-area-inset-bottom)); }
+.pagina .pie { border-top: 1px solid rgba(255, 255, 255, .14); padding-inline: calc(var(--margen) + max(0px, 50% - 22rem)); }
+.pie-grupos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 24px; margin-bottom: 24px; }
+.pie-titulo { color: #fff; font-weight: 600; margin-bottom: 4px; }
+.pie .pie-grupos a, .pagina .pie .pie-grupos a:not(.boton) { display: flex; align-items: center; width: fit-content; min-height: 36px; padding: 0; opacity: 1; color: inherit; font-size: .875rem; font-weight: 400; text-decoration: none; }
+.pie .pie-grupos a:hover { color: #fff; text-decoration: underline; }
+.pie > p + p { margin-top: 4px; }
+@media (max-width: 560px) {
+  .pie-grupos { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  .pie .pie-grupos a, .pagina .pie .pie-grupos a:not(.boton) { min-height: 44px; }
+}
+
+/* ---------- Manifiesto y blog ---------- */
+.pagina .texto .firma { margin-top: 2rem; font-weight: 600; color: #fff; }
+.pagina .texto .volver { margin: 0 0 .5rem; }
+.pagina .texto .siguiente { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, .14); }
+.pagina .texto .articulos { list-style: none; padding: 0; margin-top: 1.5rem; }
+.pagina .texto .articulos li + li { margin: 0; }
+.pagina .texto .articulos a { display: block; padding: 20px 0; text-decoration: none; border-top: 1px solid rgba(255, 255, 255, .14); }
+.pagina .texto .articulos h2 { margin: 0; }
+.pagina .texto .articulos p { margin-top: .25rem; }
+.pagina .texto .articulos a:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
