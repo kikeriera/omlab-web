@@ -89,3 +89,7 @@ Activado el 29-12-2026: `omlab.es` está dado de alta en Email Sending e info@om
 ## Cómo habla la web de las apps
 
 Como si las dos apps, iPhone y Android, ya estuvieran publicadas y completas: sin «próximamente», sin avisos de idioma y sin «desde la versión 1.1» (Kike, 30-12-2026). No se promociona hasta que lo estén.
+
+## Fotos de la página App
+
+`img/foto-*` e `img/postura-*` están creadas con Higgsfield (30-12-2026). No son personas reales: no presentarlas como usuarios de Omlab. No hay postura tumbada porque el método la desaconseja.

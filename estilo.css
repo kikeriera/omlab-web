@@ -480,3 +480,20 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .rueda.gira ul { position: absolute; inset: 0; display: block; }
 .rueda.gira li { position: absolute; left: 24px; right: 24px; top: calc(50% - 36px); height: 72px; display: grid; place-items: center; transition: transform .7s cubic-bezier(.4, 0, .2, 1), opacity .7s ease; }
 @media (max-width: 560px) { .lamina { height: 450px; } .lamina .pantalla { width: 196px; } .saludos { font-size: 2.125rem; } }
+/* Tres teléfonos: salen apilados y, al asomar, los de los lados se abren (Kike, 30-12-2026). Al final se ven los tres enteros: Apple no quiere sus aparatos tapados. */
+.abanico { --an: min(300px, 31vw); --hueco: clamp(6px, 2vw, 32px); position: relative; width: var(--an); margin: clamp(48px, 6vw, 80px) auto 0; }
+.abanico .pantalla { display: block; width: 100%; margin: 0; }
+.abanico .centro { position: relative; z-index: 1; }
+.abanico .izq, .abanico .der { position: absolute; inset: 0 auto auto 0; height: auto; transform: translateX(var(--x)) scale(.889); }
+.abanico .izq { --x: calc(-94.5% - var(--hueco)); }
+.abanico .der { --x: calc(94.5% + var(--hueco)); }
+@media (prefers-reduced-motion: no-preference) {
+  .abanico .pantalla { transition: transform 1.2s cubic-bezier(.3, .1, .15, 1); }
+  .abanico.junto .pantalla { transform: translateY(40px) scale(1.12); transition: none; }
+}
+/* El cielo de la sesión, de la noche al azul, dentro del teléfono. */
+.amanece { position: relative; }
+.amanece > .pantalla { display: block; }
+.amanece .v-pant img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.8s linear; }
+.amanece .v-pant img:first-child { opacity: 1; }
+.amanece .v-pant img.ve { opacity: 1; }

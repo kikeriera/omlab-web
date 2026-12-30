@@ -73,10 +73,31 @@ Array.prototype.forEach.call(document.querySelectorAll(".carrusel"), function (l
       caja.classList.add("gira"); coloca();
       setInterval(function () { if (caja.classList.contains("parado") || caja.classList.contains("fuera")) return; f = (f + 1) % t; coloca(); }, 1900);
     }
+    var cielo = caja.querySelector(".amanece");
+    if (cielo) { // cada cielo aparece encima del anterior; al volver a la noche se quitan todos
+      var cielos = cielo.querySelectorAll(".v-pant img"), z = 0;
+      Array.prototype.forEach.call(cielos, function (im) { im.loading = "eager"; });
+      setInterval(function () {
+        if (caja.classList.contains("parado") || caja.classList.contains("fuera")) return;
+        z = (z + 1) % (cielos.length + 1); // una vuelta más con el cielo azul
+        Array.prototype.forEach.call(cielos, function (im, k) { if (z < cielos.length) im.classList.toggle("ve", k <= z); });
+      }, 2000);
+    }
     boton.hidden = false;
     boton.addEventListener("click", function () {
       boton.setAttribute("aria-label", caja.classList.toggle("parado") ? boton.dataset.escuchar : boton.dataset.parar);
     });
     ojo.observe(caja);
   });
+})();
+// Los tres teléfonos se abren una sola vez, al asomar.
+(function () {
+  var a = document.querySelector(".abanico");
+  if (!a || !("IntersectionObserver" in window) || a.getBoundingClientRect().top < window.innerHeight * 0.3) return;
+  a.classList.add("junto");
+  var o = new IntersectionObserver(function (v) {
+    if (!v[0].isIntersecting) return;
+    o.disconnect(); a.classList.remove("junto");
+  }, { rootMargin: "0px 0px -32% 0px" });
+  o.observe(a);
 })();

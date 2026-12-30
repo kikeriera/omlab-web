@@ -37,7 +37,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="stylesheet" href="estilo.css?v=34">
+<link rel="stylesheet" href="estilo.css?v=35">
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="letra/inter.woff2" crossorigin>
 </head>
@@ -66,6 +66,11 @@
       <a class="insignia google" href="https://play.google.com/store/apps"><img src="img/google-play-es.png" width="646" height="250" alt="Disponible en Google Play"></a>
     </div>
     <p class="oferta"><span>Gratis para siempre si la descargas hasta el 31 de marzo.</span><span>Después, 19,99 € una sola vez.</span></p>
+  <div class="abanico">
+    <img class="pantalla izq" src="img/programa.webp?v=3" srcset="img/programa-m.webp?v=3 420w, img/programa.webp?v=3 772w" sizes="(max-width: 720px) 34vw, 300px" width="772" height="1579" decoding="async" alt="Pantalla del programa, con la lista de sesiones hechas.">
+    <img class="pantalla der" src="img/progreso.webp?v=3" srcset="img/progreso-m.webp?v=3 420w, img/progreso.webp?v=3 772w" sizes="(max-width: 720px) 34vw, 300px" width="772" height="1579" decoding="async" alt="Pantalla de progreso, con las etapas del camino conseguidas.">
+    <img class="pantalla centro" src="img/hoy.webp?v=2" srcset="img/hoy-m.webp?v=2 420w, img/hoy.webp?v=2 772w" sizes="(max-width: 720px) 34vw, 300px" width="772" height="1579" decoding="async" alt="Pantalla Hoy, con la sesión del día y el botón Un respiro.">
+  </div>
 </section>
 
 <section class="bloque gris" id="compra-universal">
@@ -111,7 +116,7 @@
       <li><img src="img/foto-cama.webp" srcset="img/foto-cama-m.webp 420w, img/foto-cama.webp 800w" sizes="(max-width: 720px) 240px, 380px" width="800" height="800" loading="lazy" decoding="async" alt="Un hombre medita sentado en el borde de la cama."></li>
       <li><img src="img/foto-mar.webp" srcset="img/foto-mar-m.webp 420w, img/foto-mar.webp 800w" sizes="(max-width: 720px) 240px, 380px" width="800" height="800" loading="lazy" decoding="async" alt="Un hombre medita frente al mar."></li>
     </ul>
-    <img class="pantalla" src="img/hoy.webp?v=2" srcset="img/hoy-m.webp?v=2 420w, img/hoy.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Pantalla Hoy, con la sesión del día y el botón Un respiro.">
+    <img class="pantalla" src="img/sesion.webp" srcset="img/sesion-m.webp 420w, img/sesion.webp 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Una sesión en marcha, con el amanecer de fondo.">
     <button type="button" class="pausa" aria-label="Pausar" data-parar="Pausar" data-escuchar="Reanudar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="r" d="M9 6.500v11l8.500-5.500z"/></svg></button>
   </div>
 </section>
@@ -192,7 +197,7 @@
 <section class="bloque gris" id="detalles">
   <div class="fila-titulo"><p class="sobre">Y además</p><h2>Pequeños detalles<br>que dan calma.</h2></div>
   <ul class="carrusel detalles" tabindex="0" aria-label="Pequeños detalles">
-    <li><div class="lamina"><img class="pantalla" src="img/sesion.webp" srcset="img/sesion-m.webp 420w, img/sesion.webp 772w" sizes="220px" width="772" height="1579" loading="lazy" decoding="async" alt="Una sesión en marcha, con el amanecer de fondo."></div><p class="cuerpo"><strong>Amanece contigo.</strong> Cada sesión empieza de noche y termina con el cielo azul.</p></li>
+    <li><div class="lamina" data-anima><div class="amanece"><img class="pantalla" src="img/sesion.webp" srcset="img/sesion-m.webp 420w, img/sesion.webp 772w" sizes="220px" width="772" height="1579" loading="lazy" decoding="async" alt="Una sesión en marcha, con el amanecer de fondo."><div class="v-pant" aria-hidden="true"><img src="img/sesion-1.webp" srcset="img/sesion-1-m.webp 420w, img/sesion-1.webp 690w" sizes="220px" width="690" height="1501" loading="lazy" decoding="async" alt=""><img src="img/sesion-4.webp" srcset="img/sesion-4-m.webp 420w, img/sesion-4.webp 690w" sizes="220px" width="690" height="1501" loading="lazy" decoding="async" alt=""><img src="img/sesion-8.webp" srcset="img/sesion-8-m.webp 420w, img/sesion-8.webp 690w" sizes="220px" width="690" height="1501" loading="lazy" decoding="async" alt=""><img src="img/sesion-12.webp" srcset="img/sesion-12-m.webp 420w, img/sesion-12.webp 690w" sizes="220px" width="690" height="1501" loading="lazy" decoding="async" alt=""><img src="img/sesion-15.webp" srcset="img/sesion-15-m.webp 420w, img/sesion-15.webp 690w" sizes="220px" width="690" height="1501" loading="lazy" decoding="async" alt=""></div></div><button type="button" class="pausa" aria-label="Pausar" data-parar="Pausar" data-escuchar="Reanudar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="r" d="M9 6.500v11l8.500-5.500z"/></svg></button></div><p class="cuerpo"><strong>Amanece contigo.</strong> Cada sesión empieza de noche y termina con el cielo azul.</p></li>
     <li><div class="lamina"><img class="pantalla" src="img/diario.webp?v=2" srcset="img/diario-m.webp?v=2 420w, img/diario.webp?v=2 772w" sizes="220px" width="772" height="1579" loading="lazy" decoding="async" alt="Pantalla del diario, con dos notas."></div><p class="cuerpo"><strong>Tu diario.</strong> Apunta lo que has notado al terminar. Solo lo ves tú.</p></li>
     <li><div class="lamina saludos" aria-hidden="true"><span lang="es">Respira.</span><span lang="en">Breathe.</span><span lang="fr">Respirez.</span><span lang="de">Atme.</span><span lang="it">Respira.</span><span lang="pt">Respire.</span></div><p class="cuerpo"><strong>En tu idioma.</strong> Seis idiomas y dos voces, Emma y Martín. Elige la que más te calme.</p></li>
     <li class="ancho"><div class="lamina rueda" data-anima><ul>
@@ -240,7 +245,7 @@
   <p>AirPlay, iPhone, iPad, Mac, Apple Watch y Apple TV son marcas comerciales de Apple Inc. App Store es una marca de servicio de Apple Inc. Google Play y el logotipo de Google Play son marcas comerciales de Google LLC.</p>
 </footer>
 <script defer src="riel.js?v=2"></script>
-<script defer src="app.js?v=2"></script>
+<script defer src="app.js?v=3"></script>
 <script defer src="idioma.js?v=1"></script>
 <script defer src="cookies.js?v=7"></script>
 </body>

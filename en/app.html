@@ -38,7 +38,7 @@
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
-<link rel="stylesheet" href="../estilo.css?v=34">
+<link rel="stylesheet" href="../estilo.css?v=35">
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="../letra/inter.woff2" crossorigin>
 </head>
@@ -67,6 +67,11 @@
       <a class="insignia google" href="https://play.google.com/store/apps"><img src="../img/google-play-en.png" width="646" height="250" alt="Get it on Google Play"></a>
     </div>
     <p class="oferta"><span>Free forever if you download it by March 31.</span><span>After that, €19.99, just once.</span></p>
+  <div class="abanico">
+    <img class="pantalla izq" src="../img/programa-en.webp?v=3" srcset="../img/programa-en-m.webp?v=3 420w, ../img/programa-en.webp?v=3 772w" sizes="(max-width: 720px) 34vw, 300px" width="772" height="1579" decoding="async" alt="The program screen, with a list of completed sessions.">
+    <img class="pantalla der" src="../img/progreso-en.webp?v=3" srcset="../img/progreso-en-m.webp?v=3 420w, ../img/progreso-en.webp?v=3 772w" sizes="(max-width: 720px) 34vw, 300px" width="772" height="1579" decoding="async" alt="The progress screen, with the stages of the path achieved so far.">
+    <img class="pantalla centro" src="../img/hoy-en.webp?v=2" srcset="../img/hoy-en-m.webp?v=2 420w, ../img/hoy-en.webp?v=2 772w" sizes="(max-width: 720px) 34vw, 300px" width="772" height="1579" decoding="async" alt="The Today screen, with the session of the day and the “A breather” button.">
+  </div>
 </section>
 
 <section class="bloque gris" id="compra-universal">
@@ -112,7 +117,7 @@
       <li><img src="../img/foto-cama.webp" srcset="../img/foto-cama-m.webp 420w, ../img/foto-cama.webp 800w" sizes="(max-width: 720px) 240px, 380px" width="800" height="800" loading="lazy" decoding="async" alt="A man meditating on the edge of his bed."></li>
       <li><img src="../img/foto-mar.webp" srcset="../img/foto-mar-m.webp 420w, ../img/foto-mar.webp 800w" sizes="(max-width: 720px) 240px, 380px" width="800" height="800" loading="lazy" decoding="async" alt="A man meditating by the sea."></li>
     </ul>
-    <img class="pantalla" src="../img/hoy-en.webp?v=2" srcset="../img/hoy-en-m.webp?v=2 420w, ../img/hoy-en.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="The Today screen, with the session of the day and the “A breather” button.">
+    <img class="pantalla" src="../img/sesion.webp" srcset="../img/sesion-m.webp 420w, ../img/sesion.webp 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="A session playing, with the sunrise in the background.">
     <button type="button" class="pausa" aria-label="Pause" data-parar="Pause" data-escuchar="Resume" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="r" d="M9 6.500v11l8.500-5.500z"/></svg></button>
   </div>
 </section>
@@ -193,7 +198,7 @@
 <section class="bloque gris" id="detalles">
   <div class="fila-titulo"><p class="sobre">And there’s more</p><h2>Little details<br>that bring calm.</h2></div>
   <ul class="carrusel detalles" tabindex="0" aria-label="Little details">
-    <li><div class="lamina"><img class="pantalla" src="../img/sesion.webp" srcset="../img/sesion-m.webp 420w, ../img/sesion.webp 772w" sizes="220px" width="772" height="1579" loading="lazy" decoding="async" alt="A session playing, with the sunrise in the background."></div><p class="cuerpo"><strong>A sunrise with you.</strong> Every session begins at night and ends under a blue sky.</p></li>
+    <li><div class="lamina" data-anima><div class="amanece"><img class="pantalla" src="../img/sesion.webp" srcset="../img/sesion-m.webp 420w, ../img/sesion.webp 772w" sizes="220px" width="772" height="1579" loading="lazy" decoding="async" alt="A session playing, with the sunrise in the background."><div class="v-pant" aria-hidden="true"><img src="../img/sesion-1.webp" srcset="../img/sesion-1-m.webp 420w, ../img/sesion-1.webp 690w" sizes="220px" width="690" height="1501" loading="lazy" decoding="async" alt=""><img src="../img/sesion-4.webp" srcset="../img/sesion-4-m.webp 420w, ../img/sesion-4.webp 690w" sizes="220px" width="690" height="1501" loading="lazy" decoding="async" alt=""><img src="../img/sesion-8.webp" srcset="../img/sesion-8-m.webp 420w, ../img/sesion-8.webp 690w" sizes="220px" width="690" height="1501" loading="lazy" decoding="async" alt=""><img src="../img/sesion-12.webp" srcset="../img/sesion-12-m.webp 420w, ../img/sesion-12.webp 690w" sizes="220px" width="690" height="1501" loading="lazy" decoding="async" alt=""><img src="../img/sesion-15.webp" srcset="../img/sesion-15-m.webp 420w, ../img/sesion-15.webp 690w" sizes="220px" width="690" height="1501" loading="lazy" decoding="async" alt=""></div></div><button type="button" class="pausa" aria-label="Pause" data-parar="Pause" data-escuchar="Resume" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="r" d="M9 6.500v11l8.500-5.500z"/></svg></button></div><p class="cuerpo"><strong>A sunrise with you.</strong> Every session begins at night and ends under a blue sky.</p></li>
     <li><div class="lamina"><img class="pantalla" src="../img/diario-en.webp?v=2" srcset="../img/diario-en-m.webp?v=2 420w, ../img/diario-en.webp?v=2 772w" sizes="220px" width="772" height="1579" loading="lazy" decoding="async" alt="The journal screen, with two notes."></div><p class="cuerpo"><strong>Your journal.</strong> Write down what you noticed when you finish. Only you can see it.</p></li>
     <li><div class="lamina saludos" aria-hidden="true"><span lang="es">Respira.</span><span lang="en">Breathe.</span><span lang="fr">Respirez.</span><span lang="de">Atme.</span><span lang="it">Respira.</span><span lang="pt">Respire.</span></div><p class="cuerpo"><strong>In your language.</strong> Six languages and two voices, Emma and Martín. Choose the one that calms you most.</p></li>
     <li class="ancho"><div class="lamina rueda" data-anima><ul>
@@ -241,7 +246,7 @@
   <p>AirPlay, iPhone, iPad, Mac, Apple Watch, and Apple TV are trademarks of Apple Inc. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </footer>
 <script defer src="../riel.js?v=2"></script>
-<script defer src="../app.js?v=2"></script>
+<script defer src="../app.js?v=3"></script>
 <script defer src="../idioma.js?v=1"></script>
 <script defer src="../cookies.js?v=7"></script>
 </body>
