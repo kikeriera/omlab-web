@@ -109,11 +109,13 @@ ul { list-style: none; padding: 0; }
 /* ---------- Cierre ---------- */
 /* El bloque cae al final, en el tercio alto de la pantalla, para dejar la isla a la vista debajo; el pie va aparte, en su bloque, y no tapa el paisaje. */
 .final { display: grid; grid-template-rows: minmax(0, .25fr) auto minmax(min-content, 1fr); justify-items: center; padding-top: 0; padding-bottom: 0; }
-.final .contenido { grid-row: 2; padding: 40px 0; }
+/* Al asomar el pie, el bloque se detiene arriba y no se pierde (Kike). Ocupa hasta la última fila para tener recorrido. */
+.final .contenido { grid-row: 2 / -1; align-self: start; position: sticky; top: 0; padding: 40px 0; }
 /* En móvil las dos tiendas van en una fila, algo más pequeñas (sin deformar), y el bloque sube: así no tapa la ermita. */
 @media (max-width: 560px) {
   .final { grid-template-rows: minmax(0, .12fr) auto minmax(min-content, 1fr); }
   .final .contenido { padding: 24px 0 0; }
+  .final h2 { font-size: clamp(1.625rem, 8vw, 2.125rem); }
   /* También en la portada (Kike). */
   .tiendas { zoom: .8; flex-wrap: nowrap; }
   .tiendas .insignia { margin: 12px 8px; }
@@ -269,9 +271,15 @@ html:has(body.pagina), body.pagina { background: #111113; }
 .pie-titulo { color: #fff; font-weight: 600; margin-bottom: 4px; }
 .pie .pie-grupos a, .pagina .pie .pie-grupos a:not(.boton) { display: flex; align-items: center; width: fit-content; min-height: 36px; padding: 0; opacity: 1; color: inherit; font-size: .875rem; font-weight: 400; text-decoration: none; }
 .pie .pie-grupos a:hover { color: #fff; text-decoration: underline; }
+/* Copyright y marcas, en letra pequeña (Kike): 11 px, el mínimo de Apple. */
+.pie > p { font-size: .6875rem; line-height: 1.45; color: rgba(255, 255, 255, .6); }
 .pie > p + p { margin-top: 4px; }
 @media (max-width: 560px) {
-  .pie-grupos { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  /* Más bajo en móvil, para que quepa encima el bloque de descarga: Legal va en una fila. */
+  .pie { padding-top: 28px; }
+  .pie-grupos { grid-template-columns: 1fr 1fr; gap: 16px 20px; margin-bottom: 16px; }
+  .pie-legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; column-gap: 24px; }
+  .pie-legal .pie-titulo { flex-basis: 100%; margin-bottom: 0; }
   .pie .pie-grupos a, .pagina .pie .pie-grupos a:not(.boton) { min-height: 44px; }
 }
 
