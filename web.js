@@ -156,7 +156,7 @@
       var disparo = { trigger: esc, start: "top 68%", once: true };
       var palabras = esc.querySelectorAll(".palabra");
       if (palabras.length) gsap.from(palabras, { opacity: 0, y: "0.5em", filter: "blur(8px)", duration: 1.1, ease: "power3.out", stagger: 0.09, scrollTrigger: disparo });
-      var piezas = esc.querySelectorAll(".etiqueta, .entrada, .contenido > .boton, .contenido > .nota, .contenido > .mas, .texto > .nota, .tarjeta, .cifras > div, .funciones h3, .funciones p"); // los marcos de iPhone no se animan (normas de Apple)
+      var piezas = esc.querySelectorAll(".etiqueta, .entrada, .aparatos li, .contenido > .boton, .contenido > .nota, .contenido > .mas, .texto > .nota, .tarjeta, .cifras > div, .funciones h3, .funciones p"); // los marcos de iPhone no se animan (normas de Apple)
       gsap.from(piezas, { opacity: 0, y: 36, duration: 0.9, ease: "power3.out", stagger: 0.07, delay: 0.35, scrollTrigger: disparo });
     });
 
