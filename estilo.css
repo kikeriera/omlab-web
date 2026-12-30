@@ -498,6 +498,15 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .dibujo { display: flex; justify-content: center; align-items: center; gap: clamp(20px, 4vw, 48px); min-height: clamp(220px, 30vw, 360px); }
 .dibujo svg { width: clamp(150px, 20vw, 250px); height: auto; fill: none; stroke: #1d1d1f; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 /* La televisión: dos pantallas, sin marco. Se abren como los teléfonos. */
+/* iPad, Mac y reloj en su marco oficial: enteros, sin taparse ni inclinarse. */
+.equipos { display: flex; justify-content: center; align-items: flex-end; gap: clamp(20px, 3vw, 40px); margin-top: clamp(32px, 4vw, 56px); }
+.equipos img { display: block; height: auto; }
+.equipos.ipad img:first-child { width: min(590px, 50vw); }
+.equipos.ipad img:last-child { width: min(420px, 35.6vw); }
+.equipos.mac img { width: min(860px, 92%); }
+.equipos.reloj { gap: clamp(10px, 4vw, 56px); }
+.equipos.reloj img { width: min(230px, 29%); }
+@media (max-width: 720px) { .equipos.ipad img:first-child { width: 100%; } .equipos.ipad img:last-child { display: none; } .equipos.mac img { width: 100%; } }
 .abanico.tele { --an: min(720px, 72vw); padding-top: clamp(28px, 5vw, 64px); }
 .tele img { border-radius: clamp(10px, 1.6vw, 20px); box-shadow: 0 12px 40px rgba(0, 0, 0, .18); }
 .tele .centro { transform: translateX(-11%); }

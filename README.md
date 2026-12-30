@@ -64,6 +64,7 @@ Lo que se sube a la rama `main` se publica solo en uno o dos minutos.
 
 - Letra Inter. La insignia del App Store no se modifica ni se anima.
 - Marcos de iPhone: solo los oficiales de Apple (Bezel-iPhone-18, de developer.apple.com/design/resources) y tal cual: sin sombras, reflejos, recortes, giros ni animación, y nada encima. El archivo del marco suelto no se guarda en este repositorio, porque su licencia no permite redistribuirlo: aquí solo van las capturas ya montadas. Para cambiar una captura hay que volver a montarla con el marco descargado (hueco de pantalla: 1206 × 2622 en x 72, y 69 de una imagen de 1350 × 2760).
+- Marcos de iPad, Apple Watch y Mac: igual que los de iPhone (Bezel-iPad-Pro-(M5), Bezel-Apple-Watch-Series-11-2025 y Bezel-MacBook-Air-M5). Huecos: iPad de 11", 2420 × 1668 en x 110, y 106 de 2640 × 1880 (en vertical, 1668 × 2420 en 106, 110); reloj de 46 mm, 416 × 496 en 72, 192 de 560 × 880; MacBook Air de 13", 2560 × 1664 en 420, 288 de 3400 × 2240 (a pantalla completa, los 64 px de arriba van en negro). De momento, `ipad-*`, `mac-*` y `reloj-*` son capturas en español para todos los idiomas.
 - Las normas de diseño y de marca están en el proyecto de la app (`docs/guias-apple.md`).
 
 ## Cookies y medición
