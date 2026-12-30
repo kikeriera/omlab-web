@@ -14,19 +14,26 @@
   var amanecer = window.OmlabCielo(cielo.querySelector("canvas"));
   amanecer.quieto(quieto.matches);
   var pintado = 0;
-  function pinta(p) { pintado = p; amanecer.pon(p / Math.max(1, escenas.length - 1)); tono(); }
+  // Hasta las voces es de noche o amanece; en «La app», ya es de día, y el final es pleno sol.
+  function paso(p) {
+    var n = escenas.length - 1, voces = n - 2;
+    if (p <= voces) return 0.5 * p / voces;
+    if (p <= n - 1) return 0.5 + 0.36 * (p - voces);
+    return 0.86 + 0.14 * (p - n + 1);
+  }
+  function pinta(p) { pintado = p; amanecer.pon(paso(p)); tono(); }
 
   // Al hacerse de día, el texto pasa poco a poco de blanco a gris casi negro, todo a la vez y al ritmo de la página,
   // y pierde la sombra y el velo de detrás. El mar se aclara en el mismo tramo (cielo.js) para que se lea también encima.
-  var DIA_DESDE = 6.2, DIA_HASTA = 6.8, TINTA = [24, 28, 38], conTono = false;
+  var DIA_DESDE = 0.775, DIA_HASTA = 0.85, TINTA = [24, 28, 38], conTono = false;
   function tono() {
-    var dia = entre((pintado - DIA_DESDE) / (DIA_HASTA - DIA_DESDE));
+    var dia = entre((paso(pintado) - DIA_DESDE) / (DIA_HASTA - DIA_DESDE));
     if (dia === 0 && !conTono) return;
     conTono = dia > 0;
     dia = dia * dia * (3 - 2 * dia);
     document.documentElement.style.setProperty("--sombra", (1 - dia).toFixed(3));
     var color = dia ? "rgb(" + TINTA.map(function (v) { return Math.round(255 + (v - 255) * dia); }).join(",") + ")" : "";
-    escenas.slice(6).forEach(function (esc) { esc.style.color = color; });
+    escenas.slice(-2).forEach(function (esc) { esc.style.color = color; });
   }
 
   function centro(el) {
@@ -70,26 +77,6 @@
     vuelta.textContent = "-" + reloj(600 - v * 600);
   }
 
-  // Programa y Progreso: el teléfono está fijo y su contenido sube con el scroll, hasta el final.
-  var rieles = Array.prototype.slice.call(document.querySelectorAll(".riel.con-tira")).map(function (r) {
-    return { riel: r, fila: r.closest(".riel-fila"), tel: r.querySelector(".sube"), pant: r.querySelector(".v-pant"), arriba: r.querySelector(".s-arriba") };
-  });
-  function subidas() {
-    if (quieto.matches) return;
-    rieles.forEach(function (x) {
-      var e = getComputedStyle(x.riel), rec = parseFloat(e.getPropertyValue("--rec")), vel = parseFloat(e.getPropertyValue("--vel")) || 1, ancho = x.pant.clientWidth;
-      if (!ancho || !rec) return;
-      // En la fila de tres (ordenador) se queda fija la fila entera; en lo demás, solo el teléfono.
-      var enFila = x.fila && getComputedStyle(x.tel).position !== "sticky";
-      var caja = enFila ? x.fila : x.riel, pieza = enFila ? x.fila.firstElementChild : x.tel;
-      var bajado = pieza.getBoundingClientRect().top - caja.getBoundingClientRect().top;
-      var s = Math.max(0, Math.min(rec, bajado * vel / ancho));
-      x.pant.style.setProperty("--s", s.toFixed(4));
-      // Como en iOS: al esconderse el título grande aparece la barra con el pequeño.
-      x.arriba.style.opacity = entre((s - 0.07) / 0.06).toFixed(3);
-    });
-  }
-
   // El final: al bajar por el mirador, la cámara se acerca a la isla de Tabarca hasta dejarla en primer plano.
   var mirador = document.querySelector(".mirador"), lienzo = cielo.querySelector("canvas");
   var vineta = document.createElement("div"); vineta.className = "vineta"; cielo.appendChild(vineta);
@@ -109,7 +96,7 @@
 
   var estado = { p: 0, z: 0 }, ultima = -1;
   function alBajar() {
-    sesion(); subidas();
+    sesion();
     var p = punto(), z = cerca();
     if (quieto.matches || !window.gsap) {
       acerca(z);
@@ -156,7 +143,7 @@
       var disparo = { trigger: esc, start: "top 68%", once: true };
       var palabras = esc.querySelectorAll(".palabra");
       if (palabras.length) gsap.from(palabras, { opacity: 0, y: "0.5em", filter: "blur(8px)", duration: 1.1, ease: "power3.out", stagger: 0.09, scrollTrigger: disparo });
-      var piezas = esc.querySelectorAll(".etiqueta, .entrada, .aparatos li, .contenido > .boton, .contenido > .nota, .contenido > .mas, .texto > .nota, .tarjeta, .cifras > div, .funciones h3, .funciones p"); // los marcos de iPhone no se animan (normas de Apple)
+      var piezas = esc.querySelectorAll(".etiqueta, .entrada, .contenido > .boton, .contenido > .nota, .contenido > .ir, .texto > .nota, .tarjeta, .cifras > div, .funciones h3, .funciones p"); // los marcos de iPhone no se animan (normas de Apple)
       gsap.from(piezas, { opacity: 0, y: 36, duration: 0.9, ease: "power3.out", stagger: 0.07, delay: 0.35, scrollTrigger: disparo });
     });
 

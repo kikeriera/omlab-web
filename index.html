@@ -38,7 +38,7 @@
 <link rel="icon" href="img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/icono-180.png">
 <link rel="preload" as="image" href="img/cielo-alto.webp" media="(max-aspect-ratio: 1/1)">
-<link rel="stylesheet" href="estilo.css?v=31">
+<link rel="stylesheet" href="estilo.css?v=32">
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="letra/inter.woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -52,7 +52,7 @@
 <header class="cabecera">
   <a class="logo" href="#inicio" aria-label="Omlab, inicio"></a>
   <nav aria-label="Secciones">
-    <a href="#beneficios">Beneficios</a>
+    <a href="app.html">App</a>
     <a href="#metodo">El método</a>
     <a href="#voces">Las voces</a>
     <a class="boton cristal pequeno" href="#descargar">Descargar</a>
@@ -80,22 +80,6 @@
     <p class="etiqueta">La idea</p>
     <h2>Ocho semanas.<br>Después, sin nosotros.</h2>
     <p class="entrada">Empiezas con una voz que te guía. Semana a semana, la voz se retira y crece el silencio. Al terminar, sabes meditar por tu cuenta: sin voz y sin app.</p>
-  </div>
-</section>
-
-<section id="beneficios" class="escena">
-  <div class="contenido ancho">
-    <p class="etiqueta">Beneficios</p>
-    <h2>Lo que notarás<br>en pocas semanas.</h2>
-    <ul class="beneficios">
-      <li class="tarjeta"><h3>Menos estrés</h3><p>Calma la mente para afrontar el día con más claridad y serenidad.</p></li>
-      <li class="tarjeta"><h3>Sueño reparador</h3><p>Descansa mejor: el cuerpo aprende a soltar antes de dormir.</p></li>
-      <li class="tarjeta"><h3>Mayor concentración</h3><p>Entrena la atención y mantén el foco en lo importante.</p></li>
-      <li class="tarjeta"><h3>Gestión emocional</h3><p>Reconoce lo que sientes sin que te arrastre.</p></li>
-      <li class="tarjeta"><h3>Autoconocimiento</h3><p>Descubre tus patrones y vive con más autenticidad.</p></li>
-      <li class="tarjeta"><h3>Bienestar duradero</h3><p>Prácticas simples que se sostienen en el tiempo.</p></li>
-    </ul>
-    <p class="nota">Y con los meses: más resiliencia, mejores decisiones y relaciones más sanas.</p>
   </div>
 </section>
 
@@ -185,54 +169,11 @@
 </section>
 
 <section class="escena">
-  <div class="contenido ancho">
-    <p class="etiqueta">Cada día</p>
-    <h2>Pensada para volver,<br>no para engancharte.</h2>
-    <div class="riel-fila" style="--rec:4.3242"><ul class="funciones">
-      <li><img class="pantalla" src="img/hoy.webp?v=2" srcset="img/hoy-m.webp?v=2 420w, img/hoy.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Pantalla Hoy, con la sesión del día y el botón Un respiro."><h3>Un respiro</h3><p>Tres minutos para un momento de agobio. Siempre a mano.</p></li>
-      <li><img class="pantalla" src="img/diario.webp?v=2" srcset="img/diario-m.webp?v=2 420w, img/diario.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Pantalla del diario, con dos notas."><h3>Tu diario</h3><p>Apunta lo que has notado al terminar. Solo lo ves tú.</p></li>
-      <li><div class="riel con-tira" data-riel="progreso" style="--rec:4.3242"><div class="pantalla sube">
-      <img src="img/progreso.webp?v=3" srcset="img/progreso-m.webp?v=3 420w, img/progreso.webp?v=3 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Pantalla de progreso, con las etapas del camino conseguidas.">
-      <!-- tira --><div class="v-pant" aria-hidden="true">
-        <img class="tira" src="img/tira-progreso.webp?v=2" srcset="img/tira-progreso-m.webp?v=2 420w, img/tira-progreso.webp?v=2 690w" width="690" height="4484" sizes="(max-width: 720px) 60vw, 280px" loading="lazy" decoding="async" alt="">
-        <div class="s-arriba"><img src="img/titulo-progreso.webp" width="690" height="197" loading="lazy" decoding="async" alt=""></div>
-        <div class="s-menu"></div>
-        <img class="s-barras" src="img/barras-progreso.webp?v=2" width="690" height="1501" loading="lazy" decoding="async" alt="">
-      </div><!-- /tira -->
-    </div></div><h3>Tu progreso</h3><p>Si un día no meditas, no pierdes nada de lo conseguido.</p></li>
-    </ul></div>
-  </div>
-</section>
-
-<section class="escena">
   <div class="contenido">
-    <p class="etiqueta">Compatibilidad</p>
-    <h2>Con tu reloj<br>o tu anillo.</h2>
-    <p class="entrada">Omlab apunta tus minutos en la app Salud y te enseña el pulso medido en cada sesión. En Android, con Health Connect.</p>
-    <p class="mas"><a href="compatibilidad.html">Ver los dispositivos compatibles</a></p>
-  </div>
-</section>
-
-<section class="escena">
-  <div class="contenido">
-    <p class="etiqueta">Privacidad</p>
-    <h2>Sin crear cuenta.<br>Lo tuyo es solo tuyo.</h2>
-    <p class="entrada">Nosotros no podemos ver tu diario ni tus respuestas. No hay registro ni contraseñas.</p>
-  </div>
-</section>
-
-<section class="escena">
-  <div class="contenido">
-    <p class="etiqueta">Compra universal</p>
-    <h2>Un solo pago.<br>Todas tus pantallas.</h2>
-    <ul class="aparatos">
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="5" width="18" height="38" rx="4"/><path d="M21.5 38.5h5"/></svg><p>Móvil</p></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="32" height="38" rx="4"/><path d="M21 38.5h6"/></svg><p>Tableta</p></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="13" width="24" height="22" rx="6"/><path d="M17 13l1.2-7.5h11.6L31 13M17 35l1.2 7.5h11.6L31 35"/></svg><p>Reloj</p></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="9" width="42" height="26" rx="3"/><path d="M16 41h16"/></svg><p>Televisión</p></li>
-    </ul>
-    <p class="entrada">Compra Omlab una vez y úsala en tu iPhone, tu iPad, tu Apple Watch y tu Apple TV, con la misma cuenta de Apple.</p>
-    <p class="nota">En Android, igual, con la misma cuenta de Google.</p>
+    <p class="etiqueta">La app</p>
+    <h2>Hoy, una sesión.<br>Nada más que decidir.</h2>
+    <p class="entrada">Tu diario, tu progreso y un respiro para los momentos de agobio, siempre a mano.</p>
+    <p class="ir"><a class="boton tinta" href="app.html">Conocer la app</a></p>
   </div>
 </section>
 
@@ -256,18 +197,18 @@
 
 <footer class="pie">
   <nav class="pie-grupos" aria-label="Pie de página">
-    <div><p class="pie-titulo">Omlab</p><a href="manifiesto.html">Manifiesto</a><a href="novedades.html">Novedades</a><a href="blog.html">Blog</a><a href="empresas.html">Para empresas</a></div>
+    <div><p class="pie-titulo">Omlab</p><a href="app.html">App</a><a href="manifiesto.html">Manifiesto</a><a href="novedades.html">Novedades</a><a href="blog.html">Blog</a><a href="empresas.html">Para empresas</a></div>
     <div><p class="pie-titulo">Ayuda</p><a href="preguntas.html">Preguntas frecuentes</a><a href="compatibilidad.html">Compatibilidad</a><a href="soporte.html">Soporte</a><a href="contacto.html">Contactar</a></div>
-    <div class="pie-legal"><p class="pie-titulo">Legal</p><a href="privacidad.html">Privacidad</a><a href="condiciones.html">Condiciones</a></div>
   </nav>
-  <p>© 2026 Omlab</p>
-  <p>iPhone, iPad, Apple Watch y Apple TV son marcas comerciales de Apple Inc. App Store es una marca de servicio de Apple Inc. Google Play y el logotipo de Google Play son marcas comerciales de Google LLC.</p>
+  <div class="pie-linea"><p>© 2026 Omlab</p><nav class="pie-legal" aria-label="Legal"><a href="privacidad.html">Privacidad</a><a href="condiciones.html">Condiciones</a></nav></div>
+  <p>iPhone, iPad, Mac, Apple Watch y Apple TV son marcas comerciales de Apple Inc. App Store es una marca de servicio de Apple Inc. Google Play y el logotipo de Google Play son marcas comerciales de Google LLC.</p>
 </footer>
 
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
 <script defer src="cielo.js?v=17"></script>
-<script defer src="web.js?v=14"></script>
+<script defer src="riel.js?v=1"></script>
+<script defer src="web.js?v=15"></script>
 <script defer src="idioma.js?v=1"></script>
 <script defer src="cookies.js?v=7"></script>
 </body>

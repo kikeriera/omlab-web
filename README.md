@@ -6,6 +6,9 @@ Este repositorio es público: todo lo que hay aquí se puede ver en internet. No
 
 ## Cómo está hecha
 
+- La portada conserva el cielo que amanece al bajar; el resto de la web es blanca y clara, sin modo oscuro (Kike, 30-12-2026). Los colores claros van bajo `.pagina`, en `estilo.css`.
+- `app.html` y `app.js`: la página «App», con lo que antes llenaba la portada: menú por dispositivo, pantallas, beneficios, reloj, amigos, familia y privacidad. El menú dice qué hay en cada aparato: al cambiar los requisitos de la app, revisar también `compatibilidad.html`. En PC no hay app, y el texto invita a conocerla en la web.
+- `riel.js`: los teléfonos cuyo contenido sube con el scroll (Programa en la portada, Progreso en «App»).
 - `index.html`, `estilo.css`, `web.js`: una sola página. El cielo es una pieza fija que amanece al bajar.
 - `cielo.js`: el amanecer de la app, dibujado en la web. Al abrir se ve una imagen fija del mismo cielo (`img/cielo-ancho.webp` y `img/cielo-alto.webp`) y la animación empieza al cargar la página o al bajar. Si cambia el cielo de noche, hay que rehacer esas dos imágenes.
 - Desde la última parte, con el cielo ya de día, los textos pasan poco a poco de blanco a casi negro y el mar se aclara a la vez (`tono()` en `web.js`, `verano` en `cielo.js`: van en el mismo tramo).
@@ -17,8 +20,8 @@ Este repositorio es público: todo lo que hay aquí se puede ver en internet. No
 
 - `soporte.html` y `privacidad.html`: las dos páginas que Apple pide al publicar la app. Si la app empieza a tratar algún dato (compras, medición…), hay que cambiar antes la de privacidad.
 - `privacidad.html` vale para iPhone y para Android (29-12-2026) y explica dónde se guarda Amigos en cada uno. No cambiar lo que dice sin comprobarlo en las apps.
-- `manifiesto.html`, `novedades.html`, `preguntas.html`, `compatibilidad.html`, `empresas.html`, `blog.html` y los tres `blog-*.html`: páginas del pie, en los seis idiomas. Las respuestas de `preguntas.html` para buscadores las escribe `generar.py`. Una página nueva se añade a `PAGINAS`, en `idiomas/generar.py`.
-- Oferta de lanzamiento (Kike, 30-12-2026): gratis para siempre si se descarga hasta el 31 de marzo de 2027; después, 19,99 € una sola vez. Está en la portada (arriba y al final), `preguntas.html` y `condiciones.html`. El 1 de abril de 2027 hay que quitarla.
+- `app.html`, `manifiesto.html`, `novedades.html`, `preguntas.html`, `compatibilidad.html`, `empresas.html`, `blog.html` y los tres `blog-*.html`: páginas del pie, en los seis idiomas. Las respuestas de `preguntas.html` para buscadores las escribe `generar.py`. Una página nueva se añade a `PAGINAS`, en `idiomas/generar.py`.
+- Oferta de lanzamiento (Kike, 30-12-2026): gratis para siempre si se descarga hasta el 31 de marzo de 2027; después, 19,99 € una sola vez. Está en la portada (arriba y al final), en `app.html` (arriba y al final), `preguntas.html` y `condiciones.html`. El 1 de abril de 2027 hay que quitarla.
 - `invitacion.html` (iPhone) e `invitacion-android.html` (Android): las páginas que abren las invitaciones de Amigos. Las apps enlazan a ellas: no cambiarles el nombre ni quitar lo que lee el código del enlace.
 - `amigos.omlab.es` no es una página: es el servicio de Amigos de la app de Android. No está en este repositorio.
 
@@ -37,8 +40,8 @@ Español (la raíz), inglés, francés, alemán, italiano y portugués de Brasil
 ## Capturas por idioma y teléfonos que se recorren
 
 - `img/<pantalla>.webp` es la captura en español y `img/<pantalla>-<idioma>.webp`, la de cada idioma (con `-m` al final, el tamaño pequeño). Las pone `generar.py`. Las de la sesión que amanece siguen en español.
-- Programa y Progreso siguen más abajo de lo que cabe: el teléfono se queda fijo y su contenido sube con el scroll (`subidas()` en `web.js`, `.riel` en `estilo.css`). `tira-` es el contenido entero, unido de varias capturas reales; `barras-` y `titulo-` son la hora, el menú y el título pequeño, que no se mueven.
-- Las dos se ven enteras, hasta el final (Kike, 30-12-2026). Cada idioma tiene su largo: está en `idiomas/tiras.json` y en el `--rec` de `index.html`. `--vel`, en `estilo.css`, dice cuánto corre el contenido respecto a la página. Los amigos del final de Progreso son de ejemplo.
+- Programa y Progreso siguen más abajo de lo que cabe: el teléfono se queda fijo y su contenido sube con el scroll (`subidas()` en `riel.js`, `.riel` en `estilo.css`). `tira-` es el contenido entero, unido de varias capturas reales; `barras-` y `titulo-` son la hora, el menú y el título pequeño, que no se mueven.
+- Las dos se ven enteras, hasta el final (Kike, 30-12-2026). Cada idioma tiene su largo: está en `idiomas/tiras.json` y en el `--rec` de `index.html` y `app.html`. `--vel`, en `estilo.css`, dice cuánto corre el contenido respecto a la página. Los amigos del final de Progreso son de ejemplo.
 - Si a un idioma le falta la `tira-<pantalla>-<idioma>.webp`, su captura se queda quieta. Al añadirla (con sus `barras-` y `titulo-`) y volver a generar, se activa sola.
 
 ## Verla en este ordenador
@@ -53,9 +56,9 @@ Lo que se sube a la rama `main` se publica solo en uno o dos minutos.
 
 ## Pendiente
 
-- Poner el enlace real de la app en el App Store (dos sitios en `index.html`; ahora apunta a la portada).
+- Poner el enlace real de la app en el App Store (dos sitios en `index.html` y dos en `app.html`; ahora apunta a la portada).
 - Quitar la línea `noindex` de las páginas (y volver a generar los idiomas) cuando la app esté publicada.
-- La portada lleva ya el botón de Google Play, que apunta a la portada de la tienda, y la web presenta las dos apps como ya publicadas (Kike, 29-12-2026). Cuando salga la de Android: poner el enlace real (dos sitios en `index.html`).
+- La portada lleva ya el botón de Google Play, que apunta a la portada de la tienda, y la web presenta las dos apps como ya publicadas (Kike, 29-12-2026). Cuando salga la de Android: poner el enlace real (dos sitios en `index.html` y dos en `app.html`).
 
 ## Normas
 
