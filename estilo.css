@@ -156,11 +156,14 @@ footer a { color: inherit; }
 }
 
 /* ---------- Pantallas más largas que el teléfono: Programa y Progreso ----------
-   El teléfono se queda quieto y su contenido sube con el scroll, a la misma velocidad que la página (Kike, 29-12-2026).
-   --an: ancho del teléfono. --rec: lo que sube el contenido, en anchos de su pantalla (lo mide web.js en --s, de 0 a --rec). */
-.riel { --an: min(330px, 74vw); --rec: 0; --alto: calc(var(--an) * 2.0453); flex: none; width: var(--an); }
+   El teléfono se queda quieto y su contenido sube con el scroll, entero, hasta el final (Kike, 30-12-2026).
+   --an: ancho del teléfono. --rec: lo que sube el contenido, en anchos de su pantalla (va en el HTML, porque cambia con el idioma; web.js lo recorre en --s).
+   --vel: cuánto corre el contenido por cada paso de la página: las listas son largas y a velocidad 1 no se acabarían nunca. */
+.riel { --an: min(330px, 74vw); --vel: 1; --alto: calc(var(--an) * 2.0453); flex: none; width: var(--an); }
 .funciones .riel { --an: min(286px, 70vw); margin-bottom: 14px; }
 .riel .pantalla { width: 100%; margin: 0; position: relative; }
+[data-riel="programa"] { --vel: 2.2; }
+[data-riel="progreso"], .riel-fila { --vel: 1.4; }
 .sube > img { display: block; width: 100%; height: auto; }
 .sube .v-pant { --s: 0; }
 .tira { display: block; width: 100%; height: auto; transform: translateY(calc(var(--s) * -100cqw)); }
@@ -171,15 +174,13 @@ footer a { color: inherit; }
   -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .22), 0 1cqw 4cqw rgba(0, 0, 0, .08); }
 .s-barras { position: absolute; inset: 0; width: 100%; height: 100%; }
 @media (prefers-reduced-motion: no-preference) {
-  .riel.con-tira { height: calc(var(--alto) + var(--an) * .8938 * var(--rec)); }
+  .riel.con-tira { height: calc(var(--alto) + var(--an) * .8938 * var(--rec) / var(--vel)); }
   .con-tira .sube { position: sticky; top: calc(50vh - var(--alto) / 2); top: calc(50svh - var(--alto) / 2); }
-  [data-riel="programa"].con-tira { --rec: 2.2388; }
-  [data-riel="progreso"].con-tira { --rec: 3.3167; }
   @media (min-width: 821px) {
     /* En ordenador, el texto de al lado (y, en la fila de tres, los otros dos teléfonos) espera quieto a la vez. */
     #metodo .texto { align-self: flex-start; position: sticky; top: calc(50vh - 337px); top: calc(50svh - 337px); min-height: 675px; justify-content: center; }
     .riel-fila:has(.con-tira) { width: 100%; }
-    .riel-fila:has(.con-tira)::after { content: ""; display: block; height: calc(286px * .8938 * 3.3167); }
+    .riel-fila:has(.con-tira)::after { content: ""; display: block; height: calc(286px * .8938 * var(--rec) / var(--vel)); }
     .riel-fila .riel.con-tira { height: auto; }
     .riel-fila .con-tira .sube { position: relative; top: 0; }
     .riel-fila:has(.con-tira) .funciones { position: sticky; top: calc(50vh - 350px); top: calc(50svh - 350px); }

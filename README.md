@@ -36,6 +36,7 @@ Español (la raíz), inglés, francés, alemán, italiano y portugués de Brasil
 
 - `img/<pantalla>.webp` es la captura en español y `img/<pantalla>-<idioma>.webp`, la de cada idioma (con `-m` al final, el tamaño pequeño). Las pone `generar.py`. Las de la sesión que amanece siguen en español.
 - Programa y Progreso siguen más abajo de lo que cabe: el teléfono se queda fijo y su contenido sube con el scroll (`subidas()` en `web.js`, `.riel` en `estilo.css`). `tira-` es el contenido entero, unido de varias capturas reales; `barras-` y `titulo-` son la hora, el menú y el título pequeño, que no se mueven.
+- Las dos se ven enteras, hasta el final (Kike, 30-12-2026). Cada idioma tiene su largo: está en `idiomas/tiras.json` y en el `--rec` de `index.html`. `--vel`, en `estilo.css`, dice cuánto corre el contenido respecto a la página. Los amigos del final de Progreso son de ejemplo.
 - Si a un idioma le falta la `tira-<pantalla>-<idioma>.webp`, su captura se queda quieta. Al añadirla (con sus `barras-` y `titulo-`) y volver a generar, se activa sola.
 
 ## Verla en este ordenador

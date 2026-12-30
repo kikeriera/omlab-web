@@ -12,6 +12,7 @@ No editar a mano las páginas de en/, fr/, de/, it/ y pt/: se pierde al volver a
 import json, pathlib, re, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
+TIRAS = json.loads((RAIZ / "idiomas" / "tiras.json").read_text())  # recorrido y alto de Programa y Progreso en cada idioma
 PAGINAS = ["index.html", "soporte.html", "privacidad.html", "condiciones.html", "contacto.html"]
 IDIOMAS = {"en": "en_US", "fr": "fr_FR", "de": "de_DE", "it": "it_IT", "pt": "pt_BR"}
 BLOQUE = r"<(?:p|h[1-3]|li|ul|div|img|article|button|a class=\"insignia|span class=\"v-)"
@@ -97,6 +98,9 @@ def genera(idioma, pagina, trad):
         h = re.sub(rf"img/{cap}(-m)?\.webp", rf"img/{cap}-{idioma}\1.webp", h)
         if (RAIZ / "img" / f"tira-{cap}-{idioma}.webp").exists():
             h = re.sub(rf"img/tira-{cap}(-m)?\.webp", rf"img/tira-{cap}-{idioma}\1.webp", h)
+            # Cada idioma tiene su largo: se cambian el recorrido y el alto de la imagen.
+            es, suyo = TIRAS["es"][cap], TIRAS[idioma][cap]
+            h = h.replace(f"--rec:{es[0]}", f"--rec:{suyo[0]}").replace(f'height="{es[1]}"', f'height="{suyo[1]}"')
             h = h.replace(f"img/titulo-{cap}.webp", f"img/titulo-{cap}-{idioma}.webp").replace(f"img/barras-{cap}.webp", f"img/barras-{cap}-{idioma}.webp")
         else:
             h = re.sub(rf'class="riel con-tira" (data-riel="{cap}">.*?)<!-- tira -->.*?<!-- /tira -->', r'class="riel" \1', h, flags=re.S)
