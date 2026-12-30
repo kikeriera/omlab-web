@@ -17,6 +17,8 @@ Este repositorio es público: todo lo que hay aquí se puede ver en internet. No
 
 - `soporte.html` y `privacidad.html`: las dos páginas que Apple pide al publicar la app. Si la app empieza a tratar algún dato (compras, medición…), hay que cambiar antes la de privacidad.
 - `privacidad.html` vale para iPhone y para Android (29-12-2026) y explica dónde se guarda Amigos en cada uno. No cambiar lo que dice sin comprobarlo en las apps.
+- `manifiesto.html`, `novedades.html`, `preguntas.html`, `empresas.html`, `blog.html` y los tres `blog-*.html`: páginas del pie, en los seis idiomas. Las respuestas de `preguntas.html` para buscadores las escribe `generar.py`. Una página nueva se añade a `PAGINAS`, en `idiomas/generar.py`.
+- Oferta de lanzamiento (Kike, 30-12-2026): gratis para siempre si se descarga hasta el 31 de marzo de 2027; después, 19,99 € una sola vez. Está en la portada (arriba y al final), `preguntas.html` y `condiciones.html`. El 1 de abril de 2027 hay que quitarla.
 - `invitacion.html` (iPhone) e `invitacion-android.html` (Android): las páginas que abren las invitaciones de Amigos. Las apps enlazan a ellas: no cambiarles el nombre ni quitar lo que lee el código del enlace.
 - `amigos.omlab.es` no es una página: es el servicio de Amigos de la app de Android. No está en este repositorio.
 
@@ -53,7 +55,6 @@ Lo que se sube a la rama `main` se publica solo en uno o dos minutos.
 
 - Poner el enlace real de la app en el App Store (dos sitios en `index.html`; ahora apunta a la portada).
 - Quitar la línea `noindex` de las páginas (y volver a generar los idiomas) cuando la app esté publicada.
-- Condiciones de uso: hay un borrador (`condiciones.html`) solo en el ordenador de casa. No subirlo hasta que se apruebe. Al publicarlo, enlazarlo en el pie de todas las páginas y en `sitemap.xml`.
 - La portada lleva ya el botón de Google Play, que apunta a la portada de la tienda, y la web presenta las dos apps como ya publicadas (Kike, 29-12-2026). Cuando salga la de Android: poner el enlace real (dos sitios en `index.html`).
 
 ## Normas

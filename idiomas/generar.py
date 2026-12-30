@@ -13,7 +13,9 @@ import json, pathlib, re, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 TIRAS = json.loads((RAIZ / "idiomas" / "tiras.json").read_text())  # recorrido y alto de Programa y Progreso en cada idioma
-PAGINAS = ["index.html", "soporte.html", "privacidad.html", "condiciones.html", "contacto.html"]
+PAGINAS = ["index.html", "soporte.html", "privacidad.html", "condiciones.html", "contacto.html",
+           "manifiesto.html", "novedades.html", "preguntas.html", "empresas.html",
+           "blog.html", "blog-mente-en-blanco.html", "blog-como-sentarte.html", "blog-la-voz-se-calla.html"]
 IDIOMAS = {"en": "en_US", "fr": "fr_FR", "de": "de_DE", "it": "it_IT", "pt": "pt_BR"}
 BLOQUE = r"<(?:p|h[1-3]|li|ul|div|img|article|button|a class=\"insignia|span class=\"v-)"
 TEXTO = re.compile(r"(<(title|h1|h2|h3|p|li|dd|button)\b[^>]*>)((?:(?!" + BLOQUE + r").)*?)(</\2>)", re.S)
@@ -55,7 +57,7 @@ def limpio(t):
 
 
 def preguntas(h, idioma):
-    """Datos marcados de la página de soporte: cada título con su respuesta, tal como se leen en la página."""
+    """Datos marcados de las páginas de soporte y de preguntas: cada título con su respuesta, tal como se leen en la página."""
     cuerpo = re.search(r"<main\b.*?</main>", h, re.S)[0]
     pares = re.findall(r"<h2>(.*?)</h2>(.*?)(?=<h2>|</main>)", cuerpo, re.S)
     d = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": ETIQUETA[idioma],
@@ -143,9 +145,10 @@ if __name__ == "__main__":
                 paginas[RAIZ / idioma / p] = genera(idioma, p, trad)
     if faltan:
         sys.exit("Faltan traducciones, no se ha escrito nada:\n" + "\n".join(faltan))
-    paginas[RAIZ / "soporte.html"] = preguntas(lee("soporte.html"), "es")
+    for p in ("soporte.html", "preguntas.html"):
+        paginas[RAIZ / p] = preguntas(lee(p), "es")
     paginas[RAIZ / "sitemap.xml"] = mapa()
     for ruta, h in paginas.items():
         ruta.parent.mkdir(exist_ok=True)
         ruta.write_text(h, encoding="utf-8")
-    print(len(paginas) - 2, "páginas escritas, más los datos de soporte.html y sitemap.xml")
+    print(len(paginas) - 3, "páginas escritas, más los datos de soporte.html y preguntas.html, y sitemap.xml")
