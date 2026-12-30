@@ -7,7 +7,7 @@ Este repositorio es público: todo lo que hay aquí se puede ver en internet. No
 ## Cómo está hecha
 
 - La portada conserva el cielo que amanece al bajar; el resto de la web es blanca y clara, sin modo oscuro (Kike, 30-12-2026). Los colores claros van bajo `.pagina`, en `estilo.css`.
-- `app.html` y `app.js`: la página «App», con lo que antes llenaba la portada: menú por dispositivo, pantallas, beneficios, reloj, amigos, familia y privacidad. El menú dice qué hay en cada aparato: al cambiar los requisitos de la app, revisar también `compatibilidad.html`. En PC no hay app, y el texto invita a conocerla en la web.
+- `app.html` y `app.js`: la página «App», con lo que antes llenaba la portada: menú por dispositivo, pantallas, beneficios, reloj, amigos, familia y privacidad. El menú dice qué hay en cada aparato: al cambiar los requisitos de la app, revisar también `compatibilidad.html`.
 - `riel.js`: los teléfonos cuyo contenido sube con el scroll (Programa en la portada, Progreso en «App»).
 - `index.html`, `estilo.css`, `web.js`: una sola página. El cielo es una pieza fija que amanece al bajar.
 - `cielo.js`: el amanecer de la app, dibujado en la web. Al abrir se ve una imagen fija del mismo cielo (`img/cielo-ancho.webp` y `img/cielo-alto.webp`) y la animación empieza al cargar la página o al bajar. Si cambia el cielo de noche, hay que rehacer esas dos imágenes.
