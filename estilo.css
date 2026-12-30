@@ -504,3 +504,10 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .pie .elige ul { top: auto; bottom: 50px; background: rgba(255, 255, 255, .96); border-color: #d2d2d7; box-shadow: 0 12px 40px rgba(0, 0, 0, .12); }
 .pie .elige a { color: #1d1d1f; }
 .pie .elige a:hover { background: #f5f5f7; }
+/* Beneficios en el tiempo: cuatro momentos, con el sol cada vez más alto (Kike, 31-12-2026). */
+.momentos { list-style: none; margin-bottom: 0; }
+.momentos > li { flex-basis: min(275px, 76vw); }
+@media (min-width: 1100px) { .momentos > li { flex: 1 1 0; min-width: 0; } .momentos + .flechas { display: none; } }
+/* Cada postura, con su consejo. */
+.posturas h3 { margin-top: 14px; text-align: center; font-size: 1.0625rem; line-height: 1.3; font-weight: 600; letter-spacing: 0; }
+.posturas p { margin-top: 4px; padding-inline: 8px; font-size: .9375rem; line-height: 1.4; font-weight: 400; color: #6e6e73; text-wrap: balance; }
