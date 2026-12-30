@@ -192,6 +192,7 @@ ul { list-style: none; padding: 0; }
    La de Google es algo más apaisada: su dibujo se encoge entero, sin deformarse, y la caja negra completa el alto. */
 .tiendas { --caja: 179.5px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
 .contenido .oferta { margin: -18px auto 0; font-size: 15px; line-height: 1.45; opacity: .85; text-align: center; }
+.oferta span { display: block; text-wrap: balance; }
 @media (max-width: 560px) { .contenido .oferta { margin-top: -6px; } }
 :lang(fr) .tiendas { --caja: 189.76px; }
 .insignia.google { width: var(--caja); height: 60px; display: flex; align-items: center; justify-content: center; overflow: hidden;
