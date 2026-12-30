@@ -38,7 +38,7 @@
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
-<link rel="stylesheet" href="../estilo.css?v=33">
+<link rel="stylesheet" href="../estilo.css?v=34">
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="../letra/inter.woff2" crossorigin>
 </head>
@@ -102,11 +102,46 @@
 </section>
 
 <section class="bloque" id="cada-dia">
-  <h2>Made to come back to,<br>not to get hooked on.</h2>
-  <div class="riel-fila" style="--rec:4.3615"><ul class="funciones">
-      <li><img class="pantalla" src="../img/hoy-en.webp?v=2" srcset="../img/hoy-en-m.webp?v=2 420w, ../img/hoy-en.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="The Today screen, with the session of the day and the “A breather” button."><h3>A breather</h3><p>Three minutes for when it all gets too much. Always at hand.</p></li>
-      <li><img class="pantalla" src="../img/diario-en.webp?v=2" srcset="../img/diario-en-m.webp?v=2 420w, ../img/diario-en.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="The journal screen, with two notes."><h3>Your journal</h3><p>Write down what you noticed when you finish. Only you can see it.</p></li>
-      <li><div class="riel con-tira" data-riel="progreso" style="--rec:4.3615"><div class="pantalla sube">
+  <h2>Meditate wherever you are.</h2>
+  <div class="lugares" data-anima>
+    <p class="cuerpo"><strong>One session a day, about ten minutes long.</strong> At home, in the park or on your way to work. And a three-minute breather for when it all gets too much.</p>
+    <ul class="cinta">
+      <li><img src="../img/foto-sofa.webp" srcset="../img/foto-sofa-m.webp 420w, ../img/foto-sofa.webp 800w" sizes="(max-width: 720px) 240px, 380px" width="800" height="800" loading="lazy" decoding="async" alt="A woman meditating on the sofa."></li>
+      <li><img src="../img/foto-parque.webp" srcset="../img/foto-parque-m.webp 420w, ../img/foto-parque.webp 800w" sizes="(max-width: 720px) 240px, 380px" width="800" height="800" loading="lazy" decoding="async" alt="An older man meditating on a park bench."></li>
+      <li><img src="../img/foto-tren.webp" srcset="../img/foto-tren-m.webp 420w, ../img/foto-tren.webp 800w" sizes="(max-width: 720px) 240px, 380px" width="800" height="800" loading="lazy" decoding="async" alt="A woman meditating on the train."></li>
+      <li><img src="../img/foto-cama.webp" srcset="../img/foto-cama-m.webp 420w, ../img/foto-cama.webp 800w" sizes="(max-width: 720px) 240px, 380px" width="800" height="800" loading="lazy" decoding="async" alt="A man meditating on the edge of his bed."></li>
+      <li><img src="../img/foto-mar.webp" srcset="../img/foto-mar-m.webp 420w, ../img/foto-mar.webp 800w" sizes="(max-width: 720px) 240px, 380px" width="800" height="800" loading="lazy" decoding="async" alt="A man meditating by the sea."></li>
+    </ul>
+    <img class="pantalla" src="../img/hoy-en.webp?v=2" srcset="../img/hoy-en-m.webp?v=2 420w, ../img/hoy-en.webp?v=2 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="The Today screen, with the session of the day and the “A breather” button.">
+    <button type="button" class="pausa" aria-label="Pause" data-parar="Pause" data-escuchar="Resume" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="r" d="M9 6.500v11l8.500-5.500z"/></svg></button>
+  </div>
+</section>
+
+<section class="bloque pegado" id="a-tu-manera">
+  <h2>Your way.<br>At your pace.</h2>
+  <div class="pareja">
+    <div class="ficha-app" data-anima>
+      <p class="cuerpo"><strong>Sit however suits you.</strong> There’s no need to cross your legs. Just be comfortable and awake.</p>
+      <ul class="cinta posturas">
+      <li><img src="../img/postura-silla.webp" srcset="../img/postura-silla-m.webp 420w, ../img/postura-silla.webp 800w" sizes="(max-width: 720px) 240px, 380px" width="800" height="800" loading="lazy" decoding="async" alt="A woman meditating on a chair."><p>On a chair</p></li>
+      <li><img src="../img/postura-cojin.webp" srcset="../img/postura-cojin-m.webp 420w, ../img/postura-cojin.webp 800w" sizes="(max-width: 720px) 240px, 380px" width="800" height="800" loading="lazy" decoding="async" alt="A man meditating cross-legged on a cushion."><p>On a cushion</p></li>
+      <li><img src="../img/postura-rodillas.webp" srcset="../img/postura-rodillas-m.webp 420w, ../img/postura-rodillas.webp 800w" sizes="(max-width: 720px) 240px, 380px" width="800" height="800" loading="lazy" decoding="async" alt="A woman meditating on her knees."><p>Kneeling</p></li>
+      </ul>
+      <button type="button" class="pausa" aria-label="Pause" data-parar="Pause" data-escuchar="Resume" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="r" d="M9 6.500v11l8.500-5.500z"/></svg></button>
+    </div>
+    <div class="ficha-app" data-anima>
+      <p class="cuerpo"><strong>Stay as long as you like.</strong> When you finish the programme you’ll have silent sessions and a timer, from 5 minutes to 3 hours.</p>
+      <div class="tiempo" aria-hidden="true"><svg viewBox="0 0 400 400"><path d="M200.0 50.0L200.0 16.0"/><path d="M282.0 58.0L286.0 51.0"/><path d="M329.9 125.0L359.3 108.0"/><path d="M364.0 200.0L372.0 200.0"/><path d="M329.9 275.0L359.3 292.0"/><path d="M282.0 342.0L286.0 349.0"/><path d="M200.0 350.0L200.0 384.0"/><path d="M118.0 342.0L114.0 349.0"/><path d="M70.1 275.0L40.7 292.0"/><path d="M36.0 200.0L28.0 200.0"/><path d="M70.1 125.0L40.7 108.0"/><path d="M118.0 58.0L114.0 51.0"/></svg><div><b>30</b><span>MIN</span></div></div>
+      <button type="button" class="pausa" aria-label="Pause" data-parar="Pause" data-escuchar="Resume" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="r" d="M9 6.500v11l8.500-5.500z"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="bloque pegado" id="progreso">
+  <h2>See how far you’ve come.</h2>
+  <div class="pareja">
+    <div class="ficha-app alza">
+      <div class="riel con-tira" data-riel="progreso" style="--rec:4.3615"><div class="pantalla sube">
       <img src="../img/progreso-en.webp?v=3" srcset="../img/progreso-en-m.webp?v=3 420w, ../img/progreso-en.webp?v=3 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="The progress screen, with the stages of the path achieved so far.">
       <!-- tira --><div class="v-pant" aria-hidden="true">
         <img class="tira" src="../img/tira-progreso-en.webp?v=2" srcset="../img/tira-progreso-en-m.webp?v=2 420w, ../img/tira-progreso-en.webp?v=2 690w" width="690" height="4510" sizes="(max-width: 720px) 60vw, 280px" loading="lazy" decoding="async" alt="">
@@ -114,8 +149,14 @@
         <div class="s-menu"></div>
         <img class="s-barras" src="../img/barras-progreso-en.webp?v=2" width="690" height="1501" loading="lazy" decoding="async" alt="">
       </div><!-- /tira -->
-    </div></div><h3>Your progress</h3><p>If you miss a day, you don’t lose anything you’ve achieved.</p></li>
-    </ul></div>
+    </div></div>
+      <p class="cuerpo">In <strong>Progress</strong> you’ll see how long you’ve meditated, the stages you’ve reached and what’s left until the next one.</p>
+    </div>
+    <div class="ficha-app alza">
+      <div class="hueco"><svg class="medalla" viewBox="-4 -4 408 408" aria-hidden="true"><defs><linearGradient id="oro" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="400"><stop stop-color="#f7e7a8"/><stop offset=".333" stop-color="#d6a93a"/><stop offset=".667" stop-color="#fbf0c4"/><stop offset="1" stop-color="#9a7420"/></linearGradient><linearGradient id="luz" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-opacity=".14"/></linearGradient><clipPath id="hexa"><path d="M176.7 11.3A46.7 46.7 0 0 1 223.3 11.3L351.8 85.4A46.7 46.7 0 0 1 375.1 125.8L375.1 274.2A46.7 46.7 0 0 1 351.8 314.6L223.3 388.7A46.7 46.7 0 0 1 176.7 388.7L48.2 314.6A46.7 46.7 0 0 1 24.9 274.2L24.9 125.8A46.7 46.7 0 0 1 48.2 85.4Z"/></clipPath></defs><g clip-path="url(#hexa)"><path fill="#4aa6f0" d="M0 0h400v400H0z"/><circle cx="200" cy="240" r="112" fill="#f3eedf"/><path fill="#f3eedf" d="M0 240h400v200H0z"/><path fill="#4aa6f0" d="M0 312h400v200H0z"/><path fill="url(#luz)" d="M0 0h400v400H0z"/><g fill="none" stroke="url(#oro)" stroke-width="11.2"><circle cx="200" cy="240" r="112"/><path d="M-10 240h420v.01M-10 312h420v.01"/></g></g><path d="M176.7 11.3A46.7 46.7 0 0 1 223.3 11.3L351.8 85.4A46.7 46.7 0 0 1 375.1 125.8L375.1 274.2A46.7 46.7 0 0 1 351.8 314.6L223.3 388.7A46.7 46.7 0 0 1 176.7 388.7L48.2 314.6A46.7 46.7 0 0 1 24.9 274.2L24.9 125.8A46.7 46.7 0 0 1 48.2 85.4Z" fill="none" stroke="url(#oro)" stroke-width="14.6"/></svg></div>
+      <p class="cuerpo">Every seven sessions you earn <strong>a medal.</strong> Gold, if you do them on seven days in a row. And if you skip a day, you lose nothing you’ve achieved.</p>
+    </div>
+  </div>
 </section>
 
 <section class="bloque gris" id="beneficios">
@@ -149,9 +190,35 @@
   </div>
 </section>
 
-<section class="bloque" id="privacidad">
-  <h2>No account needed.<br>What’s yours is yours alone.</h2>
-  <p class="entrada">We can’t see your journal or your answers. No sign-up, no passwords.</p>
+<section class="bloque gris" id="detalles">
+  <div class="fila-titulo"><p class="sobre">And there’s more</p><h2>Little details<br>that bring calm.</h2></div>
+  <ul class="carrusel detalles" tabindex="0" aria-label="Little details">
+    <li><div class="lamina"><img class="pantalla" src="../img/sesion.webp" srcset="../img/sesion-m.webp 420w, ../img/sesion.webp 772w" sizes="220px" width="772" height="1579" loading="lazy" decoding="async" alt="A session playing, with the sunrise in the background."></div><p class="cuerpo"><strong>A sunrise with you.</strong> Every session begins at night and ends under a blue sky.</p></li>
+    <li><div class="lamina"><img class="pantalla" src="../img/diario-en.webp?v=2" srcset="../img/diario-en-m.webp?v=2 420w, ../img/diario-en.webp?v=2 772w" sizes="220px" width="772" height="1579" loading="lazy" decoding="async" alt="The journal screen, with two notes."></div><p class="cuerpo"><strong>Your journal.</strong> Write down what you noticed when you finish. Only you can see it.</p></li>
+    <li><div class="lamina saludos" aria-hidden="true"><span lang="es">Respira.</span><span lang="en">Breathe.</span><span lang="fr">Respirez.</span><span lang="de">Atme.</span><span lang="it">Respira.</span><span lang="pt">Respire.</span></div><p class="cuerpo"><strong>In your language.</strong> Six languages and two voices, Emma and Martín. Choose the one that calms you most.</p></li>
+    <li class="ancho"><div class="lamina rueda" data-anima><ul>
+      <li>A reminder at the time you choose</li>
+      <li>Meditate offline</li>
+      <li>Progress saved in iCloud</li>
+      <li>Silent sessions from 10 to 30 minutes</li>
+      <li>AirPlay to your speaker or TV</li>
+      <li>Light and dark mode</li>
+      <li>A card to share your sunrise</li>
+      <li>Start again and keep your medals</li>
+    </ul><button type="button" class="pausa" aria-label="Pause" data-parar="Pause" data-escuchar="Resume" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="r" d="M9 6.500v11l8.500-5.500z"/></svg></button></div><p class="cuerpo"><strong>And that’s not all.</strong> Things you don’t notice until you need them.</p></li>
+  </ul>
+  <div class="flechas" hidden><button type="button" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<section class="bloque valores" id="privacidad">
+  <p class="sobre">Omlab values</p>
+  <h2>Made to come back to,<br>not to get hooked on.</h2>
+  <p class="entrada">Omlab wants you to meditate, not to look at your phone. So it asks for little, doesn’t insist and gradually goes quiet.</p>
+  <ul>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#1d1d1f" fill-rule="evenodd" d="M14 21v-5a10 10 0 0 1 20 0v5a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V25a4 4 0 0 1 4-4zm4.500 0h11v-5a5.500 5.500 0 0 0-11 0z"/></svg><p><strong>What’s yours is yours alone.</strong> No sign-up, no passwords. We can’t see your journal or your answers.</p><p><a href="privacidad.html">More about privacy</a></p></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#248a3d" stroke-width="4" stroke-linecap="round"><circle cx="24" cy="24" r="18"/><path d="M11.500 36.500l25-25"/></g></svg><p><strong>No ads, no subscription.</strong> No nagging notifications or endless content either. The programme has an ending.</p><p><a href="manifiesto.html">Read the manifesto</a></p></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#0071e3" stroke-width="4" stroke-linecap="round"><path d="M12 33a12 12 0 0 1 24 0M4 33h40M14 41h20M24 8v6M8.500 15.500l4 4M39.500 15.500l-4 4"/></g></svg><p><strong>The goal is silence.</strong> The voice goes quieter week by week, so that one day you can carry on without it.</p><p><a href="blog-la-voz-se-calla.html">Why the voice goes quiet</a></p></li>
+  </ul>
 </section>
 
 <section class="bloque gris" id="descargar">
@@ -173,8 +240,8 @@
   <div class="pie-linea"><p>© 2026 Omlab</p><nav class="pie-legal" aria-label="Legal"><a href="privacidad.html">Privacy</a><a href="condiciones.html">Terms</a></nav></div>
   <p>AirPlay, iPhone, iPad, Mac, Apple Watch, and Apple TV are trademarks of Apple Inc. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </footer>
-<script defer src="../riel.js?v=1"></script>
-<script defer src="../app.js?v=1"></script>
+<script defer src="../riel.js?v=2"></script>
+<script defer src="../app.js?v=2"></script>
 <script defer src="../idioma.js?v=1"></script>
 <script defer src="../cookies.js?v=7"></script>
 </body>

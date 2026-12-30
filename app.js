@@ -22,10 +22,10 @@
   menu.hidden = false;
   elige(0);
 })();
-// Las flechas del carrusel. Sin ellas se desliza igual, con el dedo o con el teclado.
-(function () {
-  var lista = document.querySelector(".carrusel"), caja = document.querySelector(".flechas");
-  if (!lista || !caja) return;
+// Las flechas de cada carrusel. Sin ellas se desliza igual, con el dedo o con el teclado.
+Array.prototype.forEach.call(document.querySelectorAll(".carrusel"), function (lista) {
+  var caja = lista.nextElementSibling;
+  if (!caja || !caja.classList.contains("flechas")) return;
   var b = caja.querySelectorAll("button"), quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
   function mueve(s) { lista.scrollBy({ left: s * (lista.firstElementChild.offsetWidth + 20), behavior: quieto.matches ? "auto" : "smooth" }); }
   function estado() {
@@ -38,4 +38,45 @@
   lista.addEventListener("scroll", estado, { passive: true });
   window.addEventListener("resize", estado);
   estado();
+});
+// Fotos que pasan solas y minutos que cambian. Con «Reducir movimiento» no se mueve nada; fuera de la vista, tampoco.
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  var MIN = [5, 10, 15, 20, 25, 30, 45, 60, 75, 90, 120, 180];
+  var ojo = new IntersectionObserver(function (v) { v.forEach(function (e) { e.target.classList.toggle("fuera", !e.isIntersecting); }); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-anima]"), function (caja) {
+    var cinta = caja.querySelector(".cinta"), reloj = caja.querySelector(".tiempo"), boton = caja.querySelector(".pausa");
+    if (cinta) {
+      var suyas = Array.prototype.slice.call(cinta.children), veces = Math.max(1, Math.ceil(6 / suyas.length)), n;
+      // Copias para que la fila no se acabe: la mitad del total mide siempre más que la caja.
+      for (n = 1; n < veces * 2; n++) suyas.forEach(function (li) {
+        var c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.querySelector("img").alt = ""; cinta.appendChild(c);
+      });
+      cinta.style.setProperty("--dura", suyas.length * veces * 9 + "s");
+      cinta.classList.add("corre");
+    }
+    if (reloj) {
+      var rayas = reloj.querySelectorAll("path"), num = reloj.querySelector("b"), i = 0;
+      var pon = function () { num.textContent = MIN[i]; Array.prototype.forEach.call(rayas, function (r, k) { r.classList.toggle("no", k > i); }); };
+      pon();
+      setInterval(function () { if (caja.classList.contains("parado") || caja.classList.contains("fuera")) return; i = (i + 1) % MIN.length; pon(); }, 1400);
+    }
+    if (caja.classList.contains("rueda")) { // cada frase pasa por el centro y se va desvaneciendo al alejarse
+      var frases = caja.querySelectorAll("li"), t = frases.length, f = 0;
+      var coloca = function () {
+        Array.prototype.forEach.call(frases, function (li, k) {
+          var lejos = (k - f + t + Math.floor(t / 2)) % t - Math.floor(t / 2);
+          li.style.transform = "translateY(" + lejos * 78 + "px)";
+          li.style.opacity = [1, .3, .14, 0][Math.min(3, Math.abs(lejos))];
+        });
+      };
+      caja.classList.add("gira"); coloca();
+      setInterval(function () { if (caja.classList.contains("parado") || caja.classList.contains("fuera")) return; f = (f + 1) % t; coloca(); }, 1900);
+    }
+    boton.hidden = false;
+    boton.addEventListener("click", function () {
+      boton.setAttribute("aria-label", caja.classList.toggle("parado") ? boton.dataset.escuchar : boton.dataset.parar);
+    });
+    ojo.observe(caja);
+  });
 })();

@@ -15,6 +15,10 @@
       var caja = enFila ? x.fila : x.riel, pieza = enFila ? x.fila.firstElementChild : x.tel;
       var bajado = pieza.getBoundingClientRect().top - caja.getBoundingClientRect().top;
       var s = Math.max(0, Math.min(rec, bajado * vel / ancho));
+      if (x.riel.closest(".alza")) { // en la tarjeta de App: sube mientras el teléfono cruza la pantalla
+        var c = x.tel.getBoundingClientRect(), alto = window.innerHeight;
+        s = rec * entre((alto * 0.5 - c.top) / c.height);
+      }
       x.pant.style.setProperty("--s", s.toFixed(4));
       // Como en iOS: al esconderse el título grande aparece la barra con el pequeño.
       x.arriba.style.opacity = entre((s - 0.07) / 0.06).toFixed(3);
