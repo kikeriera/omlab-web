@@ -83,9 +83,6 @@ Inter va en `letra/inter.woff2` (un archivo variable, grosores 400 a 700, letras
 
 Activado el 29-12-2026: `omlab.es` está dado de alta en Email Sending e info@omlab.es, verificado como destino. Si se cambia el servicio, publicarlo desde `formulario/` con `npx wrangler deploy` (no se publica solo con la web). El correo de siempre sigue en Hostinger: no activar Email Routing para `omlab.es` ni cambiar sus MX.
 
-## Textos de la versión 1.0 de iPhone
+## Cómo habla la web de las apps
 
-La 1.0 sale solo en español, sin copia en iCloud, sin temporizador y sin relojes ni anillos (Kike, 30-12-2026). Al publicarse cada actualización hay que quitar:
-
-- **Con la 1.1:** «próximamente» en `novedades.html`; «desde la versión 1.1» en `soporte.html`, `condiciones.html` y `privacidad.html`; la fila «Omlab 1.0 (iPhone)» de `compatibilidad.html`; el aviso de idioma de la oferta, que solo está en `idiomas/*.json`; y volver a nombrar el temporizador en `preguntas.html`.
-- **Con relojes y anillos:** «Próximamente» en `index.html`, `compatibilidad.html` y `soporte.html`, y el aviso de `privacidad.html`.
+Como si las dos apps, iPhone y Android, ya estuvieran publicadas y completas: sin «próximamente», sin avisos de idioma y sin «desde la versión 1.1» (Kike, 30-12-2026). No se promociona hasta que lo estén.
