@@ -503,10 +503,10 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .equipos img { display: block; height: auto; }
 .equipos.ipad img:first-child { width: min(590px, 50vw); }
 .equipos.ipad img:last-child { width: min(420px, 35.6vw); }
-.equipos.mac img { width: min(860px, 92%); }
+.equipos.mac img { width: min(540px, 48%); }
 .equipos.reloj { gap: clamp(10px, 4vw, 56px); }
 .equipos.reloj img { width: min(230px, 29%); }
-@media (max-width: 720px) { .equipos.ipad img:first-child { width: 100%; } .equipos.ipad img:last-child { display: none; } .equipos.mac img { width: 100%; } }
+@media (max-width: 720px) { .equipos.ipad img:first-child { width: 100%; } .equipos.ipad img:last-child { display: none; } .equipos.mac img { width: 100%; } .equipos.mac img:first-child { display: none; } }
 .abanico.tele { --an: min(720px, 72vw); padding-top: clamp(28px, 5vw, 64px); }
 .tele img { border-radius: clamp(10px, 1.6vw, 20px); box-shadow: 0 12px 40px rgba(0, 0, 0, .18); }
 .tele .centro { transform: translateX(-11%); }
