@@ -317,17 +317,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .mas a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-underline-offset: 4px; }
 
 /* Aparatos: iconos propios y genéricos. Apple no permite dibujar sus productos ni usar SF Symbols en webs. */
-.aparatos { list-style: none; margin: clamp(4px, 1vw, 12px) 0; padding: 0; display: flex; justify-content: center; gap: clamp(18px, 5vw, 64px); }
-.aparatos li { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.aparatos p { font-size: 1.0625rem; font-weight: 600; }
-.aparatos svg, .con-iconos svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.aparatos svg { width: clamp(52px, 7vw, 84px); height: auto; }
-/* En el móvil no caben los cinco en una fila: tres arriba y dos abajo. */
-@media (max-width: 720px) {
-  .bloque .aparatos { flex-wrap: wrap; gap: 28px 8px; margin-bottom: 20px; }
-  .aparatos li { flex: 0 0 calc((100% - 16px) / 3); min-width: 0; }
-  .aparatos p { font-size: .9375rem; }
-}
+.con-iconos svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .con-iconos dt { display: flex; align-items: center; gap: 12px; grid-row: span 2; align-self: start; }
 .con-iconos div { row-gap: 6px; }
 .con-iconos dd { grid-column: 2; }
@@ -349,7 +339,6 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .portada-app { padding-top: clamp(40px, 7vw, 88px); }
 .bloque .riel-fila { margin-top: clamp(32px, 4vw, 56px); }
 .bloque .funciones p { color: #6e6e73; opacity: 1; }
-.bloque .aparatos { margin-top: clamp(32px, 4vw, 48px); }
 /* Beneficios: tarjetas blancas que se deslizan sobre gris. */
 #beneficios, #detalles { padding-inline: 0; text-align: left; }
 .fila-titulo, .flechas { padding-inline: max(var(--margen), calc(50% - 580px)); }
@@ -505,6 +494,15 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .equipos.reloj { gap: clamp(10px, 4vw, 56px); }
 .equipos.reloj img { width: min(230px, 29%); }
 @media (max-width: 720px) { .equipos.ipad img:first-child { width: 100%; } .equipos.ipad img:last-child { display: none; } .equipos.mac img { width: 100%; } .equipos.mac img:first-child { display: none; } }
+/* «Un solo pago»: los aparatos, enteros y a escala entre sí (Mac 304 mm de ancho, iPad 177, iPhone 72, reloj de 46 mm). La tele va aparte, encima. */
+.familia { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: clamp(28px, 4vw, 48px) 3%; width: min(1060px, 100%); margin: clamp(32px, 4vw, 56px) auto clamp(28px, 4vw, 48px); }
+.familia img { display: block; height: auto; }
+.familia .tv { width: 58%; margin-inline: 20%; border-radius: 6px; border: 5px solid #111; box-sizing: border-box; }
+.familia .mac { width: 47%; margin-bottom: -.8%; }
+.familia .ipad { width: 26.3%; }
+.familia .iphone { width: 10.7%; }
+.familia .watch { width: 6.4%; }
+@media (max-width: 720px) { .familia { column-gap: 4%; } .familia .tv { width: 100%; margin-inline: 0; border-width: 4px; } .familia .mac { width: 98%; } .familia .ipad { width: 54.8%; } .familia .iphone { width: 22.3%; } .familia .watch { width: 13.3%; } }
 .abanico.tele { --an: min(720px, 72vw); padding-top: clamp(28px, 5vw, 64px); }
 .tele img { border-radius: clamp(10px, 1.6vw, 20px); box-shadow: 0 12px 40px rgba(0, 0, 0, .18); }
 .tele .centro { transform: translateX(-11%); }
