@@ -159,11 +159,11 @@ footer a { color: inherit; }
    El teléfono se queda quieto y su contenido sube con el scroll, entero, hasta el final (Kike, 30-12-2026).
    --an: ancho del teléfono. --rec: lo que sube el contenido, en anchos de su pantalla (va en el HTML, porque cambia con el idioma; web.js lo recorre en --s).
    --vel: cuánto corre el contenido por cada paso de la página: las listas son largas y a velocidad 1 no se acabarían nunca. */
-.riel { --an: min(330px, 74vw); --vel: 1; --alto: calc(var(--an) * 2.0453); flex: none; width: var(--an); }
+.riel { --an: min(330px, 74vw); --alto: calc(var(--an) * 2.0453); flex: none; width: var(--an); }
 .funciones .riel { --an: min(286px, 70vw); margin-bottom: 14px; }
 .riel .pantalla { width: 100%; margin: 0; position: relative; }
-[data-riel="programa"] { --vel: 2.2; }
-[data-riel="progreso"], .riel-fila { --vel: 1.4; }
+/* La misma velocidad en todas (Kike, 30-12-2026). */
+.riel, .riel-fila { --vel: 1.5; }
 .sube > img { display: block; width: 100%; height: auto; }
 .sube .v-pant { --s: 0; }
 .tira { display: block; width: 100%; height: auto; transform: translateY(calc(var(--s) * -100cqw)); }
