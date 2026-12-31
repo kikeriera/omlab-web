@@ -1017,5 +1017,14 @@
  "El programa completo en una ventana de Windows, con las mismas sesiones y las mismas voces.": "Das ganze Programm in einem Windows-Fenster, mit denselben Sitzungen und denselben Stimmen.",
  "Omlab en una ventana de Windows, con la sesión del día.": "Omlab in einem Windows-Fenster, mit der Sitzung des Tages.",
  "AirPlay, iPhone, iPad, Mac, Apple Watch, Apple TV y Apple Vision Pro son marcas comerciales de Apple Inc. App Store es una marca de servicio de Apple Inc. Google Play y el logotipo de Google Play son marcas comerciales de Google LLC. Windows es una marca comercial del grupo de empresas Microsoft.": "AirPlay, iPhone, iPad, Mac, Apple Watch, Apple TV und Apple Vision Pro sind Marken von Apple Inc. App Store ist eine Dienstleistungsmarke von Apple Inc. Google Play und das Google Play-Logo sind Marken von Google LLC. Windows ist eine Marke der Microsoft-Unternehmensgruppe.",
- "<span>En Windows, Omlab se compra aparte,</span><span>al mismo precio que en el móvil: 19,99 € una sola vez.</span>": "<span>Unter Windows kaufst du Omlab separat,</span><span>zum selben Preis wie auf dem Handy: einmalig 19,99 €.</span>"
+ "Próximamente": "Demnächst",
+ "Medita con el amanecer rodeándote. Tú decides cuándo entrar y sales con un botón.": "Meditiere, umgeben vom Sonnenaufgang. Du entscheidest, wann du eintauchst, und eine Taste bringt dich zurück.",
+ "<strong>Funciona sin internet.</strong> Las voces van dentro de la app. No hay nada que descargar antes de meditar.": "<strong>Funktioniert ohne Internet.</strong> Die Stimmen sind in der App enthalten. Vor dem Meditieren musst du nichts laden.",
+ "<strong>El amanecer llena la ventana.</strong> Al empezar, todo lo demás desaparece. Con F11, ocupa la pantalla entera.": "<strong>Der Sonnenaufgang füllt das Fenster.</strong> Sobald du startest, verschwindet alles andere. Mit F11 füllt er den ganzen Bildschirm.",
+ "<strong>Se maneja con el teclado.</strong> Espacio pausa, la flecha izquierda vuelve 15 segundos y Escape sale.": "<strong>Lässt sich mit der Tastatur bedienen.</strong> Die Leertaste pausiert, die linke Pfeiltaste springt 15 Sekunden zurück, Escape beendet.",
+ "Se compra aparte: lo que pagues en el móvil no vale en Windows. Tu progreso se queda en ese ordenador.": "Separater Kauf: Was du auf dem Handy bezahlst, gilt nicht für Windows. Dein Fortschritt bleibt auf diesem Computer.",
+ "Tu ordenador,<br>en calma.": "Dein Computer,<br>ganz ruhig.",
+ "Próximamente en Apple Vision Pro.": "Demnächst für Apple Vision Pro.",
+ "Próximamente en Windows.": "Demnächst für Windows.",
+ "Próximamente, Apple Vision Pro con visionOS 26 o posterior.": "Demnächst: Apple Vision Pro mit visionOS 26 oder neuer."
 }

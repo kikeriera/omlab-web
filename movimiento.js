@@ -90,7 +90,10 @@
     .filter(function (e) { return !e.querySelector(".pantalla:not(.simple), .riel, .alto:not(.simple), .ancha:not(.tv)"); }); // los marcos de Apple no se mueven
   gsap.set(entran, { opacity: 0, y: 36 });
   ScrollTrigger.batch(entran, { start: "top 88%", once: true, onEnter: function (v) {
-    gsap.to(v, { opacity: 1, y: 0, duration: .9, ease: "power3.out", stagger: .12, overwrite: true, clearProps: "transform" });
+    // Lo de los aparatos que no se están mirando queda listo al momento: en la misma cola, tardaba segundos en verse.
+    var seven = v.filter(function (e) { return e.offsetHeight; });
+    gsap.set(v.filter(function (e) { return !e.offsetHeight; }), { opacity: 1, clearProps: "transform" });
+    if (seven.length) gsap.to(seven, { opacity: 1, y: 0, duration: .9, ease: "power3.out", stagger: .12, overwrite: true, clearProps: "transform" });
   } });
 
   // 2b. Un solo pago: se empieza dentro del sol de la tele, a pantalla completa, y al bajar la cámara se aleja

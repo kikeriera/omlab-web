@@ -1017,5 +1017,14 @@
  "El programa completo en una ventana de Windows, con las mismas sesiones y las mismas voces.": "The full program in a Windows window, with the same sessions and the same voices.",
  "Omlab en una ventana de Windows, con la sesión del día.": "Omlab in a window on Windows, with the session of the day.",
  "AirPlay, iPhone, iPad, Mac, Apple Watch, Apple TV y Apple Vision Pro son marcas comerciales de Apple Inc. App Store es una marca de servicio de Apple Inc. Google Play y el logotipo de Google Play son marcas comerciales de Google LLC. Windows es una marca comercial del grupo de empresas Microsoft.": "AirPlay, iPhone, iPad, Mac, Apple Watch, Apple TV, and Apple Vision Pro are trademarks of Apple Inc. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC. Windows is a trademark of the Microsoft group of companies.",
- "<span>En Windows, Omlab se compra aparte,</span><span>al mismo precio que en el móvil: 19,99 € una sola vez.</span>": "<span>On Windows, Omlab is a separate purchase,</span><span>at the same price as on your phone: €19.99, just once.</span>"
+ "Próximamente": "Coming soon",
+ "Medita con el amanecer rodeándote. Tú decides cuándo entrar y sales con un botón.": "Meditate with the sunrise all around you. You decide when to step in, and one button takes you out.",
+ "<strong>Funciona sin internet.</strong> Las voces van dentro de la app. No hay nada que descargar antes de meditar.": "<strong>Works without internet.</strong> The voices are built into the app. There’s nothing to download before you meditate.",
+ "<strong>El amanecer llena la ventana.</strong> Al empezar, todo lo demás desaparece. Con F11, ocupa la pantalla entera.": "<strong>The sunrise fills the window.</strong> When you start, everything else disappears. Press F11 and it takes up the whole screen.",
+ "<strong>Se maneja con el teclado.</strong> Espacio pausa, la flecha izquierda vuelve 15 segundos y Escape sale.": "<strong>Made for the keyboard.</strong> Space pauses, the left arrow goes back 15 seconds, and Escape exits.",
+ "Se compra aparte: lo que pagues en el móvil no vale en Windows. Tu progreso se queda en ese ordenador.": "It’s a separate purchase: what you pay on your phone doesn’t carry over to Windows. Your progress stays on that computer.",
+ "Tu ordenador,<br>en calma.": "Your computer,<br>at peace.",
+ "Próximamente en Apple Vision Pro.": "Coming soon to Apple Vision Pro.",
+ "Próximamente en Windows.": "Coming soon to Windows.",
+ "Próximamente, Apple Vision Pro con visionOS 26 o posterior.": "Coming soon: Apple Vision Pro with visionOS 26 or later."
 }

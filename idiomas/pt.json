@@ -1017,5 +1017,14 @@
  "El programa completo en una ventana de Windows, con las mismas sesiones y las mismas voces.": "O programa completo em uma janela do Windows, com as mesmas sessões e as mesmas vozes.",
  "Omlab en una ventana de Windows, con la sesión del día.": "Omlab em uma janela do Windows, com a sessão do dia.",
  "AirPlay, iPhone, iPad, Mac, Apple Watch, Apple TV y Apple Vision Pro son marcas comerciales de Apple Inc. App Store es una marca de servicio de Apple Inc. Google Play y el logotipo de Google Play son marcas comerciales de Google LLC. Windows es una marca comercial del grupo de empresas Microsoft.": "AirPlay, iPhone, iPad, Mac, Apple Watch, Apple TV e Apple Vision Pro são marcas comerciais da Apple Inc. App Store é uma marca de serviço da Apple Inc. Google Play e o logotipo do Google Play são marcas comerciais da Google LLC. Windows é uma marca comercial do grupo de empresas Microsoft.",
- "<span>En Windows, Omlab se compra aparte,</span><span>al mismo precio que en el móvil: 19,99 € una sola vez.</span>": "<span>No Windows, o Omlab é comprado à parte,</span><span>pelo mesmo preço do celular: € 19,99 uma única vez.</span>"
+ "Próximamente": "Em breve",
+ "Medita con el amanecer rodeándote. Tú decides cuándo entrar y sales con un botón.": "Medite com o amanhecer ao seu redor. Você decide quando entrar e sai com um botão.",
+ "<strong>Funciona sin internet.</strong> Las voces van dentro de la app. No hay nada que descargar antes de meditar.": "<strong>Funciona sem internet.</strong> As vozes já vêm no app. Não há nada para baixar antes de meditar.",
+ "<strong>El amanecer llena la ventana.</strong> Al empezar, todo lo demás desaparece. Con F11, ocupa la pantalla entera.": "<strong>O amanhecer preenche a janela.</strong> Quando você começa, todo o resto desaparece. Com F11, ele ocupa a tela inteira.",
+ "<strong>Se maneja con el teclado.</strong> Espacio pausa, la flecha izquierda vuelve 15 segundos y Escape sale.": "<strong>Dá para usar pelo teclado.</strong> Espaço pausa, a seta para a esquerda volta 15 segundos e Esc sai.",
+ "Se compra aparte: lo que pagues en el móvil no vale en Windows. Tu progreso se queda en ese ordenador.": "A compra é separada: o que você paga no celular não vale no Windows. Seu progresso fica nesse computador.",
+ "Tu ordenador,<br>en calma.": "Seu computador,<br>em calma.",
+ "Próximamente en Apple Vision Pro.": "Em breve no Apple Vision Pro.",
+ "Próximamente en Windows.": "Em breve no Windows.",
+ "Próximamente, Apple Vision Pro con visionOS 26 o posterior.": "Em breve: Apple Vision Pro com visionOS 26 ou posterior."
 }
