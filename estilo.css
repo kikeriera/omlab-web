@@ -501,18 +501,19 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 /* «Un solo pago»: los aparatos, enteros y a escala entre sí (Mac 304 mm de ancho, iPad 177, iPhone 72, reloj de 46 mm). La tele va aparte, encima. */
 .familia { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: clamp(28px, 4vw, 48px) 3%; width: min(1060px, 100%); margin: clamp(32px, 4vw, 56px) auto clamp(28px, 4vw, 48px); }
 .familia img { display: block; height: auto; }
-.familia svg.tv { display: block; height: auto; aspect-ratio: 16 / 9; background: #072961; }
-.familia .tv { width: 58%; margin-inline: 20%; border-radius: 6px; border: 5px solid #111; box-sizing: border-box; }
+.familia svg.tv { display: block; height: auto; }
+.familia .tv { width: 58%; margin-inline: 20%; }
 .familia .mac { width: 47%; margin-bottom: -.8%; }
 .familia .ipad { width: 26.3%; }
 .familia .iphone { width: 10.7%; }
 .familia .watch { width: 6.4%; }
-@media (max-width: 720px) { .familia { column-gap: 4%; } .familia .tv { width: 100%; margin-inline: 0; border-width: 4px; } .familia .mac { width: 98%; } .familia .ipad { width: 54.8%; } .familia .iphone { width: 22.3%; } .familia .watch { width: 13.3%; } }
+@media (max-width: 720px) { .familia { column-gap: 4%; } .familia .tv { width: 100%; margin-inline: 0; } .familia .mac { width: 98%; } .familia .ipad { width: 54.8%; } .familia .iphone { width: 22.3%; } .familia .watch { width: 13.3%; } }
 .abanico.tele { --an: min(720px, 72vw); padding-top: clamp(28px, 5vw, 64px); }
 .tele > * { border-radius: clamp(10px, 1.6vw, 20px); box-shadow: 0 12px 40px rgba(0, 0, 0, .18); }
 .tele .centro { transform: translateX(-11%); }
 .tele .der { transform: translate(11%, 0) scale(.8); transform-origin: 100% 0; }
 .tele.sola .centro { transform: none; }
+.tele > .tele-patas { border-radius: 0; box-shadow: none; } /* la tele lleva su marco y sus patas en el dibujo */
 /* El idioma se elige en el pie; la web se abre sola en el del navegador (Kike, 30-12-2026). El menú se abre hacia arriba. */
 .pie .elige { margin-left: auto; }
 .pie .elige summary { display: flex; align-items: center; gap: 8px; width: auto; min-height: 44px; padding: 0 12px; margin-right: -12px; border-radius: 22px; font-size: .75rem; color: #424245; opacity: 1; }
@@ -536,7 +537,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .propia > .cuerpo + .enlace { padding-top: 0; margin-top: -20px; }
 .propia > .cuerpo + .menor { padding-top: 0; margin-top: -20px; font-size: .9375rem; font-weight: 400; letter-spacing: 0; }
 .pareja + .pareja { margin-top: 20px; }
-.ancha.relojes, .ancha.tele-android { display: block; height: auto; margin-inline: auto; }
+.ancha.relojes, .ancha.tele-patas { display: block; height: auto; margin-inline: auto; }
 .visor > .casa { width: 100%; height: auto; }
 .propia .enlace a { display: inline-flex; align-items: center; min-height: 44px; color: #1d1d1f; font-size: 1.0625rem; text-underline-offset: 4px; }
 .propia > img, .propia > .marco, .propia > svg { display: block; height: auto; margin: 0 auto clamp(32px, 4vw, 56px); }
@@ -544,7 +545,6 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .propia > .foto { width: 100%; margin-bottom: 0; aspect-ratio: 1; object-fit: cover; }
 .propia > .alto { width: min(360px, 62%); }
 .propia > .ancha { width: min(480px, 86%); margin-block: auto; padding-bottom: clamp(32px, 4vw, 56px); }
-.propia > .tv { padding-bottom: 0; margin-block: auto; translate: 0 calc(-.5 * clamp(32px, 4vw, 56px)); border: 5px solid #111; border-radius: 6px; box-sizing: content-box; width: calc(min(480px, 86%) - 10px); }
 .dato { flex: 1; min-height: clamp(260px, 30vw, 400px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: clamp(32px, 4vw, 56px); color: #1d1d1f; }
 .dato b { font-size: clamp(7rem, 15vw, 12rem); line-height: .95; font-weight: 600; letter-spacing: -.04em; }
 .dato span { font-size: 2rem; font-weight: 600; }
@@ -554,7 +554,6 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 /* Android: capturas reales con un borde sencillo; los marcos de Apple no se pueden usar aquí. */
 .simple img, img.simple, .simple > svg, svg.simple { border: 6px solid #1d1d1f; border-radius: clamp(18px, 3vw, 34px); box-sizing: border-box; }
 .propia > .simple { width: min(280px, 60%); border-radius: 34px; }
-@media (max-width: 720px) { .propia > .tv { translate: none; margin-bottom: 32px; } }
 
 /* Cada función, de cerca (Kike, 31-12-2026): la app pantalla a pantalla. */
 #funciones { scroll-margin-top: 48px; }
