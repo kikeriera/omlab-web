@@ -28,6 +28,10 @@ LD = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 FAQ = re.compile(r"<!-- datos -->.*?<!-- /datos -->", re.S)
 NOMBRE = {"en": "English", "fr": "Français", "de": "Deutsch", "it": "Italiano", "pt": "Português"}
 ETIQUETA = {"es": "es", "en": "en", "fr": "fr", "de": "de", "it": "it", "pt": "pt-BR"}
+ARTICULO = re.compile(r"<!-- articulo -->.*?<!-- /articulo -->", re.S)
+# Artículos del blog y el día en que se publicó cada uno. Uno nuevo se añade aquí, además de en PAGINAS.
+PUBLICADO = {"blog-meditar-en-el-trabajo.html": "2026-12-31", "blog-mente-en-blanco.html": "2026-12-30",
+             "blog-como-sentarte.html": "2026-12-30", "blog-la-voz-se-calla.html": "2026-12-30"}
 MENU = re.compile(r"<!-- menu -->.*?<!-- /menu -->", re.S)
 
 
@@ -67,6 +71,22 @@ def preguntas(h, idioma):
          "mainEntity": [{"@type": "Question", "name": limpio(q), "acceptedAnswer": {"@type": "Answer", "text": limpio(r)}} for q, r in pares]}
     bloque = '<!-- datos --><script type="application/ld+json">' + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "</script><!-- /datos -->"
     return FAQ.sub(lambda m: bloque, h)
+
+
+def articulo(h, idioma, pagina):
+    """Datos marcados de un artículo del blog: título, entrada, foto, autor y fecha, tal como se leen en la página."""
+    dato = lambda patron: re.search(patron, h, re.S)[1]
+    url = "https://www.omlab.es/" + ("" if idioma == "es" else idioma + "/") + pagina
+    firma = re.search(r'<p class="firma">(.*?)</p>', h, re.S)  # si el artículo no va firmado, el autor es Omlab
+    d = {"@context": "https://schema.org", "@type": "BlogPosting", "@id": url + "#articulo", "url": url, "mainEntityOfPage": url,
+         "headline": limpio(dato(r"<h1[^>]*>(.*?)</h1>")), "description": dato(r'<meta name="description" content="([^"]+)"'),
+         "image": dato(r'<meta property="og:image" content="([^"]+)"'), "datePublished": PUBLICADO[pagina], "inLanguage": ETIQUETA[idioma],
+         "author": {"@type": "Person", "name": limpio(firma[1])} if firma else {"@type": "Organization", "name": "Omlab", "url": "https://www.omlab.es/"},
+         "publisher": {"@type": "Organization", "name": "Omlab", "url": "https://www.omlab.es/", "logo": "https://www.omlab.es/img/icono-512.png"}}
+    bloque = '<!-- articulo --><script type="application/ld+json">' + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "</script><!-- /articulo -->"
+    if ARTICULO.search(h):
+        return ARTICULO.sub(lambda m: bloque, h)
+    return h.replace("</head>", bloque + "\n</head>", 1)
 
 
 def mapa():
@@ -127,10 +147,16 @@ def genera(idioma, pagina, trad):
         d = json.loads(m[2])
         for nodo in d.get("@graph", []):
             if nodo.get("@type") == "WebPage":
-                nodo.update({"@id": f"https://www.omlab.es/{idioma}/#pagina", "url": f"https://www.omlab.es/{idioma}/", "inLanguage": ETIQUETA[idioma],
+                nodo.update({"@id": f"https://www.omlab.es/{idioma}/{nombre}#pagina", "url": f"https://www.omlab.es/{idioma}/{nombre}", "inLanguage": ETIQUETA[idioma],
                              "name": re.search(r"<title>(.*?)</title>", h)[1]})
+            if nodo.get("@type") == "BreadcrumbList":  # las migas, con los nombres y las direcciones de su idioma
+                for paso in nodo["itemListElement"]:
+                    paso["name"] = trad.get(paso["name"], paso["name"])
+                    paso["item"] = paso["item"].replace("https://www.omlab.es/", f"https://www.omlab.es/{idioma}/", 1)
         return m[1] + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + m[3]
     h = LD.sub(datos, h, count=1) if "<!-- datos -->" not in h else preguntas(h, idioma)
+    if pagina in PUBLICADO:
+        h = articulo(h, idioma, pagina)
     if idioma == "fr":
         h = h.replace('width="180" height="60"', 'width="190" height="60"')
 
@@ -160,8 +186,10 @@ if __name__ == "__main__":
         sys.exit("Faltan traducciones, no se ha escrito nada:\n" + "\n".join(faltan))
     for p in ("soporte.html", "preguntas.html"):
         paginas[RAIZ / p] = preguntas(lee(p), "es")
+    for p in PUBLICADO:
+        paginas[RAIZ / p] = articulo(lee(p), "es", p)
     paginas[RAIZ / "sitemap.xml"] = mapa()
     for ruta, h in paginas.items():
         ruta.parent.mkdir(exist_ok=True)
         ruta.write_text(h, encoding="utf-8")
-    print(len(paginas) - 3, "páginas escritas, más los datos de soporte.html y preguntas.html, y sitemap.xml")
+    print(len(paginas) - 3 - len(PUBLICADO), "páginas escritas, más los datos de soporte.html, preguntas.html y los artículos del blog, y sitemap.xml")

@@ -34,6 +34,8 @@ Español (la raíz), inglés, francés, alemán, italiano y portugués de Brasil
 - La app será multiidioma (Kike, 29-12-2026): las páginas traducidas no dicen que esté en español y nombran sus pantallas en cada idioma («Settings», «Réglages»…). Comprobar que coinciden con los nombres de la app cuando esté traducida.
 - Los nombres de pantallas y botones de las páginas traducidas coinciden con los de la app (comprobado el 29-12-2026 con `Localizable.xcstrings`). La bienvenida dura unos cuatro minutos en español y unos seis en inglés; soporte lo dice así. Revisarlo cuando se grabe en los demás idiomas.
 - Datos para buscadores y para compartir, por idioma: los escribe `generar.py` (título, descripción, idioma de la página, datos marcados de la portada, preguntas de soporte como `FAQPage` en los seis idiomas, incluido `soporte.html`, y `sitemap.xml` con las versiones de cada página). `sitemap.xml` y el bloque `<!-- datos -->` de `soporte.html` no se editan a mano.
+- Artículos del blog: `generar.py` les escribe los datos de artículo para buscadores (título, entrada, foto, autor y fecha) en los seis idiomas, en el bloque `<!-- articulo -->`, que no se edita a mano. Un artículo nuevo se añade a `PAGINAS` y a `PUBLICADO`, con su fecha. Al compartirse enseña su propia foto: `img/foto-<nombre>-compartir.jpg`, de 1200 × 630, recortada de la foto de portada. Si no lleva firma, el autor es Omlab.
+- Las páginas con migas (`app.html`) las llevan en cada idioma con sus nombres y direcciones: también lo hace `generar.py`.
 - Imagen de compartir: `img/compartir.jpg` (español) y `img/compartir-<idioma>.jpg`, de 1200 × 630. Salen de `idiomas/compartir.html#<idioma>`, con una captura de Chrome a ese tamaño (`--headless --screenshot --window-size=1200,630`) pasada a JPG. Rehacerlas si cambia la frase de la portada o el cielo.
 - Las insignias de cada idioma son las oficiales de Apple y de Google. Las dos cajas miden lo mismo (Kike, 29-12-2026): la de Apple va tal cual y la de Google se encoge sin deformarse dentro de una caja negra del mismo tamaño.
 
@@ -57,6 +59,7 @@ Lo que se sube a la rama `main` se publica solo en uno o dos minutos.
 ## Pendiente
 
 - Poner el enlace real de la app en el App Store (dos sitios en `index.html` y dos en `app.html`; ahora apunta a la portada).
+- Forzar la versión segura: `http://www.omlab.es` responde sin saltar a `https://`. Se arregla en Cloudflare (SSL/TLS → Edge Certificates → «Always Use HTTPS»); en GitHub Pages no se puede activar mientras Cloudflare esté delante (comprobado el 31-12-2026).
 - Quitar la línea `noindex` de las páginas (y volver a generar los idiomas) cuando la app esté publicada.
 - La portada lleva ya el botón de Google Play, que apunta a la portada de la tienda, y la web presenta las dos apps como ya publicadas (Kike, 29-12-2026). Cuando salga la de Android: poner el enlace real (dos sitios en `index.html` y dos en `app.html`).
 
