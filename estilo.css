@@ -652,7 +652,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
   .blog-lista .primero img { aspect-ratio: 3 / 2; min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .blog-lista img { transition: none; } .blog-lista a:hover img { scale: 1; } }
-.pagina .texto .blog-portada { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px; margin-top: 1.5rem; }
+.pagina .texto .blog-portada { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 20%; border-radius: 22px; margin-top: 1.5rem; }
 .pagina .texto .blog-min { margin-top: .5rem; font-size: .875rem; color: #6e6e73; }
 .pagina .texto .blog-fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 1.25rem; }
 .pagina .texto .blog-fotos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
@@ -691,7 +691,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .carta .carta-hola { margin-top: 0; font-size: 1.6em; font-weight: 700; letter-spacing: -.02em; }
 .carta h2 { margin-top: 2.2em; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; }
 .carta-cita { max-width: 16em; margin: clamp(56px, 9vw, 120px) auto; font-size: clamp(1.875rem, 5vw, 3.75rem); font-weight: 700; line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
-.carta-foto { display: block; width: 100%; max-width: 1160px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 30%; border-radius: 28px; margin: clamp(48px, 7vw, 96px) auto; }
+.carta-foto { display: block; width: 100%; max-width: 1160px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 57% 60%; border-radius: 28px; margin: clamp(48px, 7vw, 96px) auto; }
 .carta .carta-firma { margin-top: 2.6em; }
 @media (max-width: 620px) { .carta-foto { aspect-ratio: 4 / 5; border-radius: 22px; } }
 /* La frase que se enciende sobre el sol, antes de que la cámara se aleje de la tele. Sin movimiento no se enseña. */
