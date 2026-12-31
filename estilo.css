@@ -717,3 +717,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 @media (max-width: 720px) { .propia > .marco.ancha { translate: none; margin-bottom: 32px; } }
 .marco.h-ipad-ancho .vec { left: 4.167%; top: 5.638%; width: 91.667%; height: 88.723%; border-radius: 1.65% / 2.4%; }
 .marco.h-watch .vec { left: 12.857%; top: 21.818%; width: 74.286%; height: 56.364%; }
+/* Apple TV: el marco oficial de Apple, con el aparato y el mando, tal cual y sin nada encima. */
+.marco.h-tv { isolation: isolate; width: min(960px, 100%); margin: clamp(32px, 5vw, 64px) auto 0; }
+.marco.h-tv > img { position: relative; z-index: 1; } /* el marco, siempre por encima; el dibujo entra un pelo por debajo */
+.marco.h-tv .vec { left: 2.25%; top: 4.05%; width: 89.6%; height: 78.17%; }
