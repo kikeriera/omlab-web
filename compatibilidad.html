@@ -38,53 +38,65 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="stylesheet" href="estilo.css?v=58">
+<link rel="stylesheet" href="estilo.css?v=59">
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="letra/inter.woff2" crossorigin>
 </head>
-<body class="pagina">
+<body class="pagina ancha">
 <header class="cabecera">
   <a class="logo" href="./" aria-label="Omlab, volver al inicio"></a>
   <nav aria-label="Secciones"><a href="./">Inicio</a><a href="app.html">App</a><a href="manifiesto.html">Omlab</a><a href="contacto.html">Contactar</a><a class="boton lleno pequeno" href="app.html#descargar">Descargar</a></nav>
   <details class="idioma movil"><summary aria-label="Menú"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8.500h16M4 15.500h16"/></svg></summary><nav aria-label="Menú"><a href="./">Inicio</a><a href="app.html">App</a><a href="manifiesto.html">Omlab</a><a href="contacto.html">Contactar</a><a href="app.html#descargar">Descargar</a></nav></details>
 </header>
-<main class="texto">
-<h1>Compatibilidad</h1>
-<p class="entrada">Omlab solo necesita tu móvil. Si llevas un reloj o un anillo, también puedes ver tu pulso.</p>
+<main>
+<section class="bloque portada-app">
+  <h1>Compatibilidad</h1>
+  <p class="entrada">Omlab solo necesita tu móvil. Si llevas un reloj o un anillo, también puedes ver tu pulso.</p>
+  <div class="emp-rejilla tres">
+    <article><svg class="emp-icono" viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="5" width="18" height="38" rx="4"/><path d="M21.5 38.5h5"/></svg><h3>Móvil</h3><p>iOS 26 o posterior. Funciona en el iPhone 11 y posteriores, y en el iPhone SE de segunda generación y posteriores.</p><p>Android 10 o posterior.</p></article>
+    <article><svg class="emp-icono" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="32" height="38" rx="4"/><path d="M21 38.5h6"/></svg><h3>Tableta</h3><p>iPad con iPadOS 26 o posterior.</p><p>Android 10 o posterior.</p></article>
+    <article><svg class="emp-icono" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="9" width="32" height="22" rx="3"/><path d="M3 38h42"/></svg><h3>Ordenador</h3><p>Mac con macOS 26 o posterior.</p></article>
+    <article><svg class="emp-icono" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="13" width="24" height="22" rx="6"/><path d="M17 13l1.2-7.5h11.6L31 13M17 35l1.2 7.5h11.6L31 35"/></svg><h3>Reloj</h3><p>Apple Watch con watchOS 11 o posterior, enlazado con tu iPhone.</p><p>Relojes con Wear OS.</p></article>
+    <article><svg class="emp-icono" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="9" width="42" height="26" rx="3"/><path d="M16 41h16"/></svg><h3>Televisión</h3><p>Apple TV HD o Apple TV 4K con tvOS 26 o posterior.</p><p>Televisores con Google TV.</p></article>
+  </div>
+</section>
 
-<h2>Tus dispositivos</h2>
-<dl class="ficha con-iconos">
-  <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="5" width="18" height="38" rx="4"/><path d="M21.5 38.5h5"/></svg><p>Móvil</p></dt><dd>iOS 26 o posterior. Funciona en el iPhone 11 y posteriores, y en el iPhone SE de segunda generación y posteriores.</dd><dd>Android 10 o posterior.</dd></div>
-  <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="32" height="38" rx="4"/><path d="M21 38.5h6"/></svg><p>Tableta</p></dt><dd>iPad con iPadOS 26 o posterior.</dd><dd>Android 10 o posterior.</dd></div>
-  <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="9" width="32" height="22" rx="3"/><path d="M3 38h42"/></svg><p>Ordenador</p></dt><dd>Mac con macOS 26 o posterior.</dd></div>
-  <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="13" width="24" height="22" rx="6"/><path d="M17 13l1.2-7.5h11.6L31 13M17 35l1.2 7.5h11.6L31 35"/></svg><p>Reloj</p></dt><dd>Apple Watch con watchOS 11 o posterior, enlazado con tu iPhone.</dd><dd>Relojes con Wear OS.</dd></div>
-  <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="9" width="42" height="26" rx="3"/><path d="M16 41h16"/></svg><p>Televisión</p></dt><dd>Apple TV HD o Apple TV 4K con tvOS 26 o posterior.</dd><dd>Televisores con Google TV.</dd></div>
-</dl>
+<section class="bloque gris" id="compra-universal">
+  <h2>Un solo pago.</h2>
+  <div class="emp-rejilla dos">
+    <article><h3>Apple</h3><p>Con la compra universal de Apple, pagas una vez y tienes Omlab en tu iPhone, tu iPad, tu Mac, tu Apple Watch y tu Apple TV, con la misma cuenta de Apple.</p></article>
+    <article><h3>Android</h3><p>En Android también pagas una vez: la tienes en tu móvil, tu tableta, tu reloj y tu televisión, con la misma cuenta de Google.</p></article>
+  </div>
+  <p class="nota">Las compras no pasan de Apple a Android, ni al revés.</p>
+</section>
 
-<h2 id="compra-universal">Un solo pago</h2>
-<p>Con la compra universal de Apple, pagas una vez y tienes Omlab en tu iPhone, tu iPad, tu Mac, tu Apple Watch y tu Apple TV, con la misma cuenta de Apple.</p>
-<p>En Android también pagas una vez: la tienes en tu móvil, tu tableta, tu reloj y tu televisión, con la misma cuenta de Google.</p>
-<p>Las compras no pasan de Apple a Android, ni al revés.</p>
+<section class="bloque">
+  <h2>Tu reloj o tu anillo.</h2>
+  <p class="emp-claro">Omlab lee el pulso de la app Salud en el iPhone y de Health Connect en Android. Funciona con los aparatos que lo guardan ahí también en reposo. Según sus fabricantes o Google, estos lo hacen:</p>
+  <dl class="emp-lista">
+    <div><dt>Apple Watch</dt><dd>iPhone</dd></div>
+    <div><dt>Samsung Galaxy Watch</dt><dd>Android</dd></div>
+    <div><dt>Garmin</dt><dd>iPhone y Android</dd></div>
+    <div><dt>Oura Ring</dt><dd>iPhone y Android</dd></div>
+    <div><dt>Amazfit</dt><dd>iPhone y Android</dd></div>
+  </dl>
+  <p class="emp-claro">¿El tuyo no está? Mira en su app si comparte el pulso con Salud o con Health Connect. Algunos solo comparten el de los entrenamientos, y ese no sale en Omlab.</p>
+</section>
 
-<h2>Tu reloj o tu anillo</h2>
-<p>Omlab lee el pulso de la app Salud en el iPhone y de Health Connect en Android. Funciona con los aparatos que lo guardan ahí también en reposo. Según sus fabricantes o Google, estos lo hacen:</p>
-<dl class="ficha">
-  <div><dt>Apple Watch</dt><dd>iPhone</dd></div>
-  <div><dt>Samsung Galaxy Watch</dt><dd>Android</dd></div>
-  <div><dt>Garmin</dt><dd>iPhone y Android</dd></div>
-  <div><dt>Oura Ring</dt><dd>iPhone y Android</dd></div>
-  <div><dt>Amazfit</dt><dd>iPhone y Android</dd></div>
-</dl>
-<p>¿El tuyo no está? Mira en su app si comparte el pulso con Salud o con Health Connect. Algunos solo comparten el de los entrenamientos, y ese no sale en Omlab.</p>
+<section class="bloque gris">
+  <h2>Lo que verás.</h2>
+  <div class="emp-rejilla tres">
+    <article><h3>Tu pulso de cada sesión</h3><p>El pulso medio de cada sesión, en Progreso. Omlab también apunta tus minutos de meditación en Salud y, si tu móvil lo admite, en Health Connect.</p></article>
+    <article><h3>A veces, pocas medidas</h3><p>En reposo, algunos relojes miden cada varios minutos. En una sesión corta puede haber una medida, dos o ninguna, y a veces tardan unas horas en llegar.</p></article>
+    <article><h3>No es una nota</h3><p>El pulso cambia por muchos motivos. No dice si has meditado bien o mal, y no es una medida médica.</p></article>
+  </div>
+</section>
 
-<h2>Lo que verás</h2>
-<p>El pulso medio de cada sesión, en Progreso. Omlab también apunta tus minutos de meditación en Salud y, si tu móvil lo admite, en Health Connect.</p>
-<p>En reposo, algunos relojes miden cada varios minutos. En una sesión corta puede haber una medida, dos o ninguna, y a veces tardan unas horas en llegar.</p>
-<p>El pulso cambia por muchos motivos. No dice si has meditado bien o mal, y no es una medida médica.</p>
-
-<h2>Cómo conectarlo</h2>
-<p>En Omlab, abre Ajustes y toca Salud o, en Android, Health Connect. Tú decides qué compartes y puedes cambiarlo cuando quieras.</p>
-<p>Omlab no guarda tu pulso ni lo comparte con nadie. Lo explicamos en la página de <a href="privacidad.html">privacidad</a>.</p>
+<section class="bloque">
+  <h2>Cómo conectarlo.</h2>
+  <p class="emp-claro">En Omlab, abre Ajustes y toca Salud o, en Android, Health Connect. Tú decides qué compartes y puedes cambiarlo cuando quieras.</p>
+  <p class="emp-claro">Omlab no guarda tu pulso ni lo comparte con nadie. Lo explicamos en la página de <a href="privacidad.html">privacidad</a>.</p>
+</section>
 </main>
 <footer class="pie">
   <nav class="pie-grupos" aria-label="Pie de página">

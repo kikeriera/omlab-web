@@ -60,7 +60,8 @@ def limpio(t):
 def preguntas(h, idioma):
     """Datos marcados de las páginas de soporte y de preguntas: cada título con su respuesta, tal como se leen en la página."""
     cuerpo = re.search(r"<main\b.*?</main>", h, re.S)[0]
-    pares = re.findall(r"<h2>(.*?)</h2>(.*?)(?=<h2>|</main>)", cuerpo, re.S)
+    # Preguntas frecuentes va en desplegables; Soporte, en títulos seguidos.
+    pares = re.findall(r"<summary>(.*?)</summary>(.*?)</details>", cuerpo, re.S) or re.findall(r"<h2>(.*?)</h2>(.*?)(?=<h2>|</main>)", cuerpo, re.S)
     d = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": ETIQUETA[idioma],
          "mainEntity": [{"@type": "Question", "name": limpio(q), "acceptedAnswer": {"@type": "Answer", "text": limpio(r)}} for q, r in pares]}
     bloque = '<!-- datos --><script type="application/ld+json">' + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "</script><!-- /datos -->"
