@@ -127,7 +127,10 @@
     // Antes de alejarse, sobre el sol a pantalla completa, una frase se va encendiendo palabra a palabra.
     var linea = gsap.timeline({ scrollTrigger: { trigger: pago, start: "top top", end: frase ? "+=420%" : "+=260%", pin: true, scrub: .6 } });
     if (frase) {
-      linea.to(frase.querySelectorAll("span span"), { color: "#3b2a06", duration: .3, stagger: .1, ease: "none" }).to({}, { duration: .3 });
+      // El sol llega en el gris de la web y se va volviendo amarillo mientras se enciende la frase (Kike, 31-12-2026).
+      // Solo cambia en esta sección: en los demás dibujos de la tele el sol es siempre amarillo.
+      linea.to(frase.querySelectorAll("span span"), { color: "rgba(29, 29, 31, 1)", duration: .3, stagger: .1, ease: "none" });
+      linea.fromTo(pago, { "--sol": "#f5f5f7" }, { "--sol": "#fff8dc", duration: linea.duration(), ease: "power1.in" }, 0).to({}, { duration: .3 });
     }
     linea.to(paso, { t: 1, duration: frase ? 4 : 1, ease: "power1.inOut", onUpdate: pon });
   }

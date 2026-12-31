@@ -39,7 +39,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="stylesheet" href="estilo.css?v=89">
+<link rel="stylesheet" href="estilo.css?v=90">
 <!-- Antes de pintar: con JavaScript, la página App nace ya con el menú y solo el iPhone, para que no salte al cargar. -->
 <script>document.documentElement.className+=" con-js"</script>
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
@@ -542,7 +542,7 @@
       <rect width="1920" height="602" fill="url(#tv-cielo)"/>
       <rect y="602" width="1920" height="478" fill="url(#tv-mar)"/>
       <circle cx="959" cy="385" r="210" fill="url(#tv-halo)"/>
-      <circle cx="959" cy="385" r="104" fill="#fff8dc"/>
+      <circle cx="959" cy="385" r="104" fill="#fff8dc" style="fill:var(--sol,#fff8dc)"/>
       <path d="M922 602h74l150 240H772z" fill="url(#tv-estela)" opacity=".35"/>
       <path d="M936 602h46l110 240H826z" fill="url(#tv-estela)" opacity=".45"/>
       <path d="M948 602h22l64 240H884z" fill="url(#tv-estela)" opacity=".6"/>
@@ -611,7 +611,7 @@
 <script defer src="app.js?v=14"></script>
 <script defer src="lib/gsap.min.js?v=3.15.1"></script>
 <script defer src="lib/ScrollTrigger.min.js?v=3.15.1"></script>
-<script defer src="movimiento.js?v=16"></script>
+<script defer src="movimiento.js?v=17"></script>
 <script defer src="idioma.js?v=3"></script>
 <script defer src="cookies.js?v=8"></script>
 </body>
