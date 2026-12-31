@@ -497,6 +497,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 /* «Un solo pago»: los aparatos, enteros y a escala entre sí (Mac 304 mm de ancho, iPad 177, iPhone 72, reloj de 46 mm). La tele va aparte, encima. */
 .familia { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: clamp(28px, 4vw, 48px) 3%; width: min(1060px, 100%); margin: clamp(32px, 4vw, 56px) auto clamp(28px, 4vw, 48px); }
 .familia img { display: block; height: auto; }
+.familia svg.tv { display: block; height: auto; aspect-ratio: 16 / 9; background: #072961; }
 .familia .tv { width: 58%; margin-inline: 20%; border-radius: 6px; border: 5px solid #111; box-sizing: border-box; }
 .familia .mac { width: 47%; margin-bottom: -.8%; }
 .familia .ipad { width: 26.3%; }
@@ -561,12 +562,6 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 /* Movimiento con GSAP en la página App (Kike, 31-12-2026). Estas clases las pone movimiento.js: sin él, todo queda quieto. */
 .apila .recorrido { position: sticky; box-shadow: 0 -18px 40px -24px rgba(0, 0, 0, .28); will-change: transform; }
 /* El sol que crece: de noche, con una frase; al bajar, el sol llena la pantalla y se vuelve el fondo de la descarga. */
-.sol { position: relative; overflow: hidden; display: grid; place-items: center; align-content: center; gap: clamp(28px, 5vh, 56px); min-height: 70vh; padding: 72px var(--margen); background: linear-gradient(#0b0b16 0%, #17152b 46%, #3a2440 62%, #7a3b3a 70%, #131226 70.2%, #0b0b16 100%); color: #fff; text-align: center; }
-.sol.fijo { min-height: 100vh; min-height: 100svh; }
-.sol .frase { position: relative; margin: 0; font-size: clamp(1.625rem, 5.2vw, 4rem); line-height: 1.08; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
-.sol .disco { position: relative; z-index: 1; width: clamp(72px, 12vmin, 132px); aspect-ratio: 1; border-radius: 50%; background: #ffe7a3; box-shadow: 0 0 60px 12px rgba(255, 214, 130, .35); will-change: transform; }
-.sol .estrellas { position: absolute; inset: 0 0 34%; opacity: .8; background-image: radial-gradient(1.5px 1.5px at 12% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 27% 48%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 44% 14%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 61% 36%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 78% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 90% 52%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 6% 64%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 70% 70%, #fff 50%, transparent 51%); }
-.sol .mar { position: absolute; inset: 70% 0 0; background: linear-gradient(rgba(255, 190, 120, .16), transparent 40%); }
 
 /* Encaja en tu vida: apartados que se abren solos, con su línea de avance y una imagen para cada uno. */
 .panel.gira { position: relative; }
@@ -583,7 +578,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 
 /* Un solo pago: la tele empieza enorme, vista desde dentro de su sol, y se aleja (movimiento.js). */
 #compra-universal.lejos { overflow: hidden; overflow: clip; min-height: 100vh; min-height: 100svh; box-sizing: border-box; }
-.lejos .familia .tv { position: relative; z-index: 2; will-change: transform; }
+.lejos .familia .tv { position: relative; z-index: 2; } /* sin will-change: así el navegador la vuelve a dibujar nítida a cada tamaño */
 
 /* Cierre de la home: el bloque, centrado en el cielo que queda a la vista sobre el pie (web.js mide el pie). */
 .final.centra .contenido { box-sizing: border-box; justify-content: center; min-height: calc(100vh - var(--pie, 0px)); min-height: calc(100svh - var(--pie, 0px)); padding-block: 24px; }
@@ -593,3 +588,10 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 /* Cada función, en móvil: tarjetas del alto de la pantalla que se amontonan; el contenido corre por dentro (movimiento.js). */
 .apila.ventana .recorrido { top: calc(12px + var(--n, 0) * 10px); height: calc(100vh - 76px); height: calc(100svh - 76px); overflow: hidden; align-content: start; }
 .apila.ventana .recorrido ~ .recorrido { margin-top: 0; }
+/* Dos fotografías: del metro al mar. La segunda aparece por un círculo que nace en el centro y crece al bajar (movimiento.js). */
+.sol { position: relative; overflow: hidden; display: grid; place-items: end center; min-height: 70vh; padding: 72px var(--margen) clamp(56px, 12vh, 120px); background: #111; color: #fff; text-align: center; }
+.sol.fijo { min-height: 100vh; min-height: 100svh; }
+.sol img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sol .antes { object-position: 30% 35%; filter: brightness(.6); }
+.sol .despues { object-position: 55% 30%; clip-path: circle(0 at 50% 50%); }
+.sol .frase { position: relative; z-index: 1; margin: 0; font-size: clamp(1.625rem, 5.2vw, 4rem); line-height: 1.08; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }

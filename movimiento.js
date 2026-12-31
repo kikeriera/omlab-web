@@ -96,7 +96,7 @@
   // hasta dejar la tele en su sitio, con el título y los demás aparatos alrededor. Solo se mueve la tele, que es un dibujo propio.
   var pago = document.getElementById("compra-universal"), tele = pago && pago.querySelector(".familia .tv");
   if (tele) {
-    var SOL = { x: .4997, y: .3566, r: .046 }, lejos = 1, paso = { t: 0 };
+    var SOL = { x: .4995, y: .3565, r: .046 }, lejos = 1, paso = { t: 0 };
     pago.classList.add("lejos");
     var mide = function () {
       gsap.set(tele, { scale: 1 });
@@ -114,16 +114,18 @@
       scrollTrigger: { trigger: pago, start: "top top", end: "+=260%", pin: true, scrub: .6 } });
   }
 
-  // 3. El sol: la noche se queda fija y el sol crece desde el centro hasta ser el fondo de lo que viene.
+  // 3. Del metro al mar: la primera fotografía se queda fija y la segunda aparece por un círculo que nace en el centro
+  // (no se ve hasta que empieza a crecer) y crece al bajar hasta llenar la pantalla (Kike, 31-12-2026).
   var sol = document.querySelector(".sol");
   if (sol) {
-    var disco = sol.querySelector(".disco");
+    var despues = sol.querySelector(".despues"), radio = { r: 0 };
     sol.classList.add("fijo");
-    gsap.timeline({ scrollTrigger: { trigger: sol, start: "top top", end: "+=130%", pin: true, scrub: .5, invalidateOnRefresh: true } })
-      .to(disco, { scale: function () { return Math.hypot(window.innerWidth, window.innerHeight) / disco.offsetWidth * 1.08; }, ease: "power2.in", duration: 1 }, 0)
-      .to(sol.querySelector(".frase"), { y: -40, opacity: 0, ease: "none", duration: .45 }, 0)
-      .to(sol.querySelectorAll(".estrellas, .mar"), { opacity: 0, ease: "none", duration: .5 }, 0)
-      .to(disco, { backgroundColor: "#f5f5f7", boxShadow: "0 0 0 0 rgba(255,231,163,0)", ease: "none", duration: .4 }, .6);
+    Array.prototype.forEach.call(sol.querySelectorAll("img"), function (f) { f.loading = "eager"; });
+    gsap.timeline({ scrollTrigger: { trigger: sol, start: "top top", end: "+=150%", pin: true, scrub: .5, invalidateOnRefresh: true } })
+      .to(radio, { r: 1, ease: "power2.in", duration: 1, onUpdate: function () {
+        despues.style.clipPath = "circle(" + (radio.r * Math.hypot(sol.offsetWidth, sol.offsetHeight) / 2 * 1.02).toFixed(1) + "px at 50% 50%)"; } }, 0)
+      .fromTo(despues, { scale: 1.12 }, { scale: 1, ease: "none", duration: 1 }, 0)
+      .to(sol.querySelector(".frase"), { y: -40, opacity: 0, ease: "none", duration: .5 }, .1);
   }
 
   // Al cambiar de aparato cambia el alto de la página: se mide todo otra vez.

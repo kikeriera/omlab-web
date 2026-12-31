@@ -38,7 +38,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="stylesheet" href="estilo.css?v=52">
+<link rel="stylesheet" href="estilo.css?v=54">
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="letra/inter.woff2" crossorigin>
 </head>
@@ -379,7 +379,49 @@
 <section class="bloque" id="compra-universal" data-de="iphone ipad mac watch tv">
   <h2>Un solo pago.<br>Todas tus pantallas.</h2>
   <div class="familia">
-    <img class="tv" src="img/tele-hoy.webp" srcset="img/tele-hoy-m.webp 720w, img/tele-hoy.webp 1360w" sizes="(max-width: 720px) 88vw, 620px" width="1360" height="765" loading="lazy" decoding="async" alt="Omlab en el Apple TV, con la sesión del día.">
+    <svg class="tv" viewBox="0 0 1920 1080" role="img" aria-label="Omlab en el Apple TV, con la sesión del día." xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
+      <defs>
+        <linearGradient id="tv-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fbfe9"/><stop offset=".2" stop-color="#95c9eb"/><stop offset=".5" stop-color="#b3d7ee"/><stop offset=".7" stop-color="#cedbdf"/><stop offset=".9" stop-color="#e6e1ce"/><stop offset="1" stop-color="#f2e4c5"/></linearGradient>
+        <linearGradient id="tv-mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#79a3c5"/><stop offset=".1" stop-color="#5a85ae"/><stop offset=".2" stop-color="#436d9a"/><stop offset=".3" stop-color="#2e5687"/><stop offset=".4" stop-color="#264b7e"/><stop offset=".6" stop-color="#17396e"/><stop offset=".7" stop-color="#0f3269"/><stop offset="1" stop-color="#072961"/></linearGradient>
+        <radialGradient id="tv-halo"><stop offset=".5" stop-color="#fff8dc" stop-opacity=".55"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient>
+        <linearGradient id="tv-estela" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".55" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <radialGradient id="tv-sombra"><stop offset="0" stop-color="#1d3f66" stop-opacity=".28"/><stop offset="1" stop-color="#1d3f66" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1920" height="602" fill="url(#tv-cielo)"/>
+      <rect y="602" width="1920" height="478" fill="url(#tv-mar)"/>
+      <circle cx="959" cy="385" r="210" fill="url(#tv-halo)"/>
+      <circle cx="959" cy="385" r="104" fill="#fff8dc"/>
+      <path d="M922 602h74l150 240H772z" fill="url(#tv-estela)" opacity=".35"/>
+      <path d="M936 602h46l110 240H826z" fill="url(#tv-estela)" opacity=".45"/>
+      <path d="M948 602h22l64 240H884z" fill="url(#tv-estela)" opacity=".6"/>
+      <g fill="#fff" opacity=".55"><rect x="930" y="616" width="9" height="2" rx="1"/><rect x="952" y="628" width="14" height="2" rx="1"/><rect x="968" y="642" width="10" height="2" rx="1"/><rect x="918" y="652" width="8" height="2" rx="1"/><rect x="944" y="668" width="18" height="2.500" rx="1.250"/><rect x="984" y="684" width="16" height="2.500" rx="1.250"/><rect x="906" y="690" width="16" height="2.500" rx="1.250"/><rect x="888" y="700" width="26" height="3" rx="1.500"/><rect x="1012" y="716" width="14" height="3" rx="1.500"/><rect x="852" y="747" width="36" height="3" rx="1.500"/><rect x="1014" y="765" width="18" height="3.500" rx="1.750"/><rect x="1066" y="768" width="44" height="3.500" rx="1.750"/><rect x="890" y="774" width="40" height="3" rx="1.500"/><rect x="944" y="789" width="22" height="3" rx="1.500"/><rect x="960" y="797" width="32" height="3" rx="1.500"/></g>
+      <path d="M653 604c20-3 44-4 70-5 16-1 26-3 40-3 10 0 12-4 20-4 6 0 8-3 14-6h6l3 5c10 0 20 1 30 2 16 2 30 3 44 4 8 1 14 4 20 7z" fill="#c9b99a"/>
+      <path d="M653 604h247v3H653z" fill="#8f8468"/>
+      <path d="M1546 545v52h27z" fill="#f1e2bd"/><path d="M1543 554v43h-21z" fill="#a9a9a6"/><path d="M1518 599h56l-5 10h-46z" fill="#1c2f5c"/>
+      <g fill="none" stroke="#5b7a96" stroke-width="1.500" stroke-linecap="round"><path d="M1580 93q4-4 8 0q4-4 8 0"/><path d="M1234 182q4-4 8 0q4-4 8 0"/></g>
+      <rect x="540" y="47" width="840" height="66" rx="33" fill="#c3ecff" fill-opacity=".9"/>
+      <ellipse cx="630" cy="118" rx="110" ry="26" fill="url(#tv-sombra)"/>
+      <rect x="545" y="51" width="171" height="58" rx="29" fill="#fff"/>
+      <g fill="#111" font-size="26" font-weight="700">
+        <text x="632" y="90">Hoy</text><text x="793" y="90">Programa</text><text x="1029" y="90">Progreso</text><text x="1250" y="90">Ajustes</text>
+        <path d="M580 91h40v3h-40zM588 86a12 12 0 0 1 24 0zM598.500 62h3v10h-3zM593 68l7-7 7 7-2 2-5-5-5 5z"/>
+        <g><circle cx="752" cy="70" r="2.200"/><circle cx="752" cy="80" r="2.200"/><circle cx="752" cy="90" r="2.200"/><rect x="759" y="68.500" width="21" height="3" rx="1.500"/><rect x="759" y="78.500" width="21" height="3" rx="1.500"/><rect x="759" y="88.500" width="21" height="3" rx="1.500"/></g>
+        <g><rect x="981" y="78" width="10" height="15" rx="3"/><rect x="994" y="71" width="10" height="22" rx="3"/><rect x="1007" y="66" width="10" height="27" rx="3"/></g>
+        <g transform="translate(1222 80)"><circle r="6.500" fill="none" stroke="#111" stroke-width="7"/><g id="tv-diente"><rect x="-3.500" y="-15.500" width="7" height="7" rx="1.500"/><rect x="-3.500" y="8.500" width="7" height="7" rx="1.500"/></g><use href="#tv-diente" transform="rotate(45)"/><use href="#tv-diente" transform="rotate(90)"/><use href="#tv-diente" transform="rotate(135)"/></g>
+      </g>
+      <g fill="#fff">
+        <text x="80" y="788" font-size="32">Sesión 13 de 56</text>
+        <text x="80" y="860" font-size="56" font-weight="700" letter-spacing="-1">Ligereza en el tórax</text>
+        <text x="80" y="911" font-size="25">Silencio entre respiraciones</text>
+        <text x="1838" y="869" font-size="32" text-anchor="end">12 sesiones hechas</text>
+        <text x="1838" y="911" font-size="23" text-anchor="end">2 h</text>
+      </g>
+      <rect x="80" y="955" width="182" height="64" rx="32" fill="#1f4790"/><rect x="295" y="955" width="241" height="64" rx="32" fill="#1f4790"/>
+      <g fill="#fff" font-size="26" font-weight="500">
+        <path d="M114 975l22 12-22 12z"/><text x="149" y="996">Seguir</text><text x="376" y="996">Un respiro</text>
+        <g fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round"><path d="M328 981h17a4.500 4.500 0 1 0-4.500-4.500"/><path d="M333 987h21a4.500 4.500 0 1 1-4.500 4.500"/><path d="M328 993h12a4 4 0 1 1-4 4"/></g>
+      </g>
+    </svg>
     <img class="mac" src="img/mac-sesion.webp" srcset="img/mac-sesion-m.webp 800w, img/mac-sesion.webp 1700w" sizes="(max-width: 720px) 88vw, 500px" width="1700" height="1120" loading="lazy" decoding="async" alt="Una sesión en marcha en un MacBook, a pantalla completa.">
     <img class="ipad" src="img/ipad-progreso.webp" srcset="img/ipad-progreso-m.webp 540w, img/ipad-progreso.webp 996w" sizes="(max-width: 720px) 50vw, 280px" width="996" height="1399" loading="lazy" decoding="async" alt="El progreso en un iPad en vertical, con las etapas del camino.">
     <img class="iphone" src="img/hoy.webp?v=2" srcset="img/hoy-m.webp?v=2 420w, img/hoy.webp?v=2 772w" sizes="(max-width: 720px) 20vw, 115px" width="772" height="1579" loading="lazy" decoding="async" alt="Pantalla Hoy, con la sesión del día y el botón Un respiro.">
@@ -390,10 +432,9 @@
 </section>
 
 <section class="sol" aria-label="Un amanecer cada día">
-  <div class="estrellas" aria-hidden="true"></div>
-  <div class="mar" aria-hidden="true"></div>
+  <img class="antes" src="img/sol-antes.webp" srcset="img/sol-antes-m.webp 640w, img/sol-antes.webp 1024w" sizes="100vw" width="1024" height="1024" loading="lazy" decoding="async" alt="">
+  <img class="despues" src="img/sol-despues.webp" srcset="img/sol-despues-m.webp 800w, img/sol-despues.webp 1600w" sizes="100vw" width="1600" height="1600" loading="lazy" decoding="async" alt="">
   <p class="frase">Ocho semanas.<br>Un amanecer cada día.</p>
-  <div class="disco" aria-hidden="true"></div>
 </section>
 
 <section class="bloque gris" id="descargar">
@@ -419,7 +460,7 @@
 <script defer src="app.js?v=6"></script>
 <script defer src="lib/gsap.min.js?v=3.15.1"></script>
 <script defer src="lib/ScrollTrigger.min.js?v=3.15.1"></script>
-<script defer src="movimiento.js?v=4"></script>
+<script defer src="movimiento.js?v=6"></script>
 <script defer src="idioma.js?v=3"></script>
 <script defer src="cookies.js?v=7"></script>
 </body>
