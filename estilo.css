@@ -787,8 +787,10 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .mk-logos { margin-top: clamp(28px, 4vw, 56px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
 .mk-logos figure { margin: 0; min-height: clamp(180px, 22vw, 280px); display: grid; place-items: center; padding: 24px; border-radius: 28px; overflow: hidden; }
 .mk-logos img { display: block; height: auto; }
-.mk-logos .a, .mk-logos .b { background: #c8f7ff; } .mk-logos .a { grid-column: span 4; } .mk-logos .b { grid-column: span 2; } .mk-logos .c, .mk-logos .d { grid-column: span 3; }
-.mk-logos span { background: #fff; } .mk-logos .a img { width: min(560px, 60vw); max-width: 100%; } .mk-logos .b img { width: min(190px, 40vw); }
+.mk-logos .a, .mk-logos .b { background: #fff; } .mk-logos .a { grid-column: span 4; } .mk-logos .b { grid-column: span 2; } .mk-logos .c, .mk-logos .d { grid-column: span 3; }
+/* La línea de puntos marca el espacio libre: media O (el 10,65 % del ancho en el horizontal y el 16,8 % en el vertical). */
+.mk-logos .a { --w: min(440px, 56vw); --o: .1065; } .mk-logos .b { --w: min(136px, 34vw); --o: .168; }
+.mk-logos span { padding: calc(var(--w) * var(--o)); border: 1.5px dashed var(--marca); } .mk-logos span img { width: var(--w); }
 .mk-logos .c { background: #000; } .mk-logos .c img { width: 56%; filter: invert(1); } .mk-logos .d { background: var(--marca); } .mk-logos .d img { width: 56%; }
 .mk-mal { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .mk-mal span { display: grid; place-items: center; height: clamp(110px, 13vw, 160px); border-radius: 22px; background: #fff; overflow: hidden; }
@@ -828,7 +830,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 @media (max-width: 900px) { .mk-indice { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 720px) {
   .mk-indice { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
-  .mk-logos { gap: 14px; } .mk-logos figure { border-radius: 22px; min-height: 170px; } .mk-logos .a, .mk-logos .b { grid-column: 1 / -1; }
+  .mk-logos { gap: 14px; } .mk-logos .c img, .mk-logos .d img { width: 100%; } .mk-logos figure { border-radius: 22px; min-height: 170px; } .mk-logos .a, .mk-logos .b { grid-column: 1 / -1; }
   .mk-mal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
   .mk-color { grid-column: span 3; min-height: 120px; padding: 16px; } .mk-color.gran { min-height: 200px; }
   .mk-fotos { grid-template-columns: minmax(0, 1fr); gap: 14px; } .mk-fotos img { border-radius: 22px; }

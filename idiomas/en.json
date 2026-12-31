@@ -1175,7 +1175,7 @@
  "Logotipo.": "Logo.",
  "Es la palabra Omlab, dibujada. No se escribe con ninguna letra ni se vuelve a trazar.": "It is the word Omlab, drawn. It is never typed in a font or redrawn.",
  "Espacio libre": "Clear space",
- "Alrededor queda libre, como mínimo, media O. Ahí no entra nada.": "Keep at least half an O clear on every side. Nothing goes in it.",
+ "Alrededor queda libre, como mínimo, media O. Ahí no entra nada. Es la línea de puntos.": "Keep at least half an O clear on every side. Nothing goes in it. It’s the dotted line.",
  "Tamaño mínimo": "Minimum size",
  "80 píxeles de ancho en pantalla y 20 milímetros impreso. Si no cabe, la O sola.": "80 pixels wide on screen and 20 millimeters in print. If it doesn’t fit, use the O alone.",
  "Negro o blanco": "Black or white",
