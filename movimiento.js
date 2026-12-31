@@ -132,14 +132,24 @@
   // (no se ve hasta que empieza a crecer) y crece al bajar hasta llenar la pantalla (Kike, 31-12-2026).
   var sol = document.querySelector(".sol");
   if (sol) {
-    var despues = sol.querySelector(".despues"), circulo = { r: 0 }; // nombre propio: «radio» es el del sol de la tele
+    var circulo = { r: 0 }; // nombre propio: «radio» es el del sol de la tele
+    // Cada foto va en su marco: el marco recorta (el círculo no se mueve) y la foto, más alta, se desliza por dentro.
+    var marcos = [".antes", ".despues"].map(function (q) {
+      var f = sol.querySelector(q), m = document.createElement("span");
+      m.className = "capa " + q.slice(1); f.className = ""; f.loading = "eager";
+      f.before(m); m.appendChild(f); return m;
+    }), antes = marcos[0].firstChild, luego = marcos[1].firstChild;
     sol.classList.add("fijo");
-    Array.prototype.forEach.call(sol.querySelectorAll("img"), function (f) { f.loading = "eager"; });
     gsap.timeline({ scrollTrigger: { trigger: sol, start: "top top", end: "+=150%", pin: true, scrub: .5, invalidateOnRefresh: true } })
       .to(circulo, { r: 1, ease: "power2.in", duration: 1, onUpdate: function () {
-        despues.style.clipPath = "circle(" + (circulo.r * Math.hypot(sol.offsetWidth, sol.offsetHeight) / 2 * 1.02).toFixed(1) + "px at 50% 50%)"; } }, 0)
-      .fromTo(despues, { scale: 1.12 }, { scale: 1, ease: "none", duration: 1 }, 0)
+        marcos[1].style.clipPath = "circle(" + (circulo.r * Math.hypot(sol.offsetWidth, sol.offsetHeight) / 2 * 1.02).toFixed(1) + "px at 50% 50%)"; } }, 0)
+      .fromTo(luego, { scale: 1.18 }, { scale: 1, ease: "none", duration: 1 }, 0)
       .to(sol.querySelector(".frase"), { y: -40, opacity: 0, ease: "none", duration: .5 }, .1);
+    // Parallax (Kike, 31-12-2026): desde que la sección asoma hasta que se va, las dos fotos se deslizan en sentidos contrarios.
+    var hueco = function (k) { return function () { return k * sol.offsetHeight; }; };
+    gsap.timeline({ defaults: { ease: "none", duration: 1 }, scrollTrigger: { trigger: sol.parentNode, start: "top bottom", end: "bottom top", scrub: .5, invalidateOnRefresh: true } })
+      .fromTo(antes, { y: hueco(-.13) }, { y: hueco(.13) }, 0)
+      .fromTo(luego, { y: hueco(.13) }, { y: hueco(-.06) }, 0);
   }
 
   // Al cambiar de aparato cambia el alto de la página: se mide todo otra vez.
