@@ -110,8 +110,14 @@
     var pon = function () { gsap.set(tele, { scale: Math.pow(lejos, 1 - paso.t), transformOrigin: SOL.x * 100 + "% " + SOL.y * 100 + "%" }); };
     mide();
     ScrollTrigger.addEventListener("refresh", mide);
-    gsap.to(paso, { t: 1, ease: "power1.inOut", onUpdate: pon,
-      scrollTrigger: { trigger: pago, start: "top top", end: "+=260%", pin: true, scrub: .6 } });
+    // Antes de alejarse, sobre el sol a pantalla completa, una frase se va encendiendo palabra a palabra.
+    var frase = pago.querySelector(".lejos-texto"), linea = gsap.timeline({ scrollTrigger: { trigger: pago, start: "top top", end: frase ? "+=420%" : "+=260%", pin: true, scrub: .6 } });
+    if (frase) {
+      frase.innerHTML = frase.textContent.trim().split(/\s+/).map(function (p) { return "<span>" + p + "</span>"; }).join(" ");
+      linea.to(frase.children, { color: "#3b2a06", duration: .3, stagger: .1, ease: "none" })
+        .to(frase, { opacity: 0, y: -24, duration: .5, ease: "power1.in" }, "+=.4");
+    }
+    linea.to(paso, { t: 1, duration: frase ? 4 : 1, ease: "power1.inOut", onUpdate: pon });
   }
 
   // 3. Del metro al mar: la primera fotografía se queda fija y la segunda aparece por un círculo que nace en el centro

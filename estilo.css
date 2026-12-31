@@ -686,3 +686,9 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .carta-foto { display: block; width: 100%; max-width: 1160px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 30%; border-radius: 28px; margin: clamp(48px, 7vw, 96px) auto; }
 .carta .carta-firma { margin-top: 2.6em; }
 @media (max-width: 620px) { .carta-foto { aspect-ratio: 4 / 5; border-radius: 22px; } }
+/* La frase que se enciende sobre el sol, antes de que la cámara se aleje de la tele. Sin movimiento no se enseña. */
+.lejos-texto { display: none; }
+#compra-universal.lejos { position: relative; }
+.lejos .lejos-texto { display: block; position: absolute; z-index: 3; top: 0; left: 50%; translate: -50% 0; width: min(88vw, 17em); height: 100vh; height: 100svh; align-content: center; margin: 0;
+  font-size: clamp(1.875rem, 5vw, 4rem); font-weight: 700; line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; pointer-events: none; }
+.lejos .lejos-texto span { color: #e6d6a3; }
