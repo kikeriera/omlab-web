@@ -7,6 +7,7 @@
 /* Omlab, web de la app. Letra Inter; el azul petróleo no hace falta aquí: sobre el cielo, la acción principal va en blanco. */
 :root {
   --margen: clamp(24px, 6vw, 120px);
+  --marca: #28c8d8; --marca-linea: #0e8794;
 }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -218,24 +219,26 @@ ul { list-style: none; padding: 0; }
 .idioma ul a[aria-current]::after { content: "✓"; }
 
 /* ---------- Páginas de texto: soporte y privacidad ---------- */
-/* La portada conserva su cielo; el resto de la web es blanca y clara (Kike, 30-12-2026). Enlaces y botones, en el azul de Apple. */
+/* La portada conserva su cielo; el resto de la web es blanca y clara (Kike, 30-12-2026). El color de Omlab es el turquesa «más mar» (Kike, 31-12-2026):
+   --marca solo como relleno y con letra negra encima; --marca-linea para trazos finos sobre blanco. Los enlaces, en negro y subrayados. */
 html:has(body.pagina), body.pagina { background: #fff; }
 body.pagina { --sombra: 0; color: #1d1d1f; }
 .pagina .logo { background: #1d1d1f; }
 .pagina nav a { color: #1d1d1f; }
-.pagina :focus-visible, .pie :focus-visible { outline-color: #0071e3; }
-.pagina .boton.lleno { background: #0071e3; color: #fff; }
+.pagina :focus-visible, .pie :focus-visible { outline-color: var(--marca-linea); }
+:where(.pagina main a:not(.boton)) { color: inherit; text-underline-offset: 3px; }
+.pagina .boton.lleno { background: var(--marca); color: #1d1d1f; }
 .pagina .idioma summary:hover, .pagina .idioma[open] summary { background: #f5f5f7; }
 .pagina .idioma ul, .pagina .movil nav { background: rgba(255, 255, 255, .94); border-color: #d2d2d7; box-shadow: 0 12px 40px rgba(0, 0, 0, .12); }
 .pagina .idioma a { color: #1d1d1f; }
 .pagina .idioma a:hover { background: #f5f5f7; }
 .pagina .ck { background: rgba(255, 255, 255, .94); border-color: #d2d2d7; color: #1d1d1f; box-shadow: 0 12px 40px rgba(0, 0, 0, .16); }
 .pagina .ck p, .pagina .ck .ck-t { color: #1d1d1f; }
-.pagina .ck a { color: #06c; }
+.pagina .ck a { color: #1d1d1f; }
 .pagina .ck .ck-que span { color: #6e6e73; }
 .pagina .ck .ck-ajustes, .pagina .ck .ck-fila { border-color: #d2d2d7; }
 .pagina .ck .ck-fila input:not(:checked) { background: #c7c7cc; }
-.pagina .ck .ck-b { background: #0071e3; color: #fff; }
+.pagina .ck .ck-b { background: var(--marca); color: #1d1d1f; }
 .pagina .cabecera { position: static; padding-bottom: 8px; }
 .pagina nav a:not(.boton) { display: inline; }
 .pagina .texto { max-width: 44rem; margin: 0 auto; padding: clamp(32px, 7vh, 72px) var(--margen) 48px; font-size: 1.0625rem; line-height: 1.6; }
@@ -246,7 +249,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .pagina .texto .fecha { font-size: .875rem; color: #6e6e73; }
 .pagina .texto ul { padding-left: 1.25rem; list-style: disc; }
 .pagina .texto li + li { margin-top: .35rem; }
-.pagina .texto a:not(.boton) { color: #06c; text-underline-offset: 3px; }
+.pagina .texto a:not(.boton) { color: #1d1d1f; text-underline-offset: 3px; }
 /* En móvil, tamaños de lectura: texto de 16 px, entradilla de 17 y titular de 30, como en las páginas de texto de Apple y de Google (Kike, 29-12-2026). */
 @media (max-width: 560px) {
   .pagina .texto { font-size: 1rem; line-height: 1.55; padding-top: 24px; }
@@ -347,7 +350,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .carrusel > li { flex: 0 0 min(300px, 76vw); min-height: 340px; padding: 28px; border-radius: 28px; background: #fff; scroll-snap-align: start; display: flex; flex-direction: column; gap: 8px; }
 .carrusel > li h3 { font-size: 1.5rem; line-height: 1.17; letter-spacing: -.015em; }
 .carrusel > li p { font-size: 1.0625rem; }
-.carrusel > li > svg { width: 96px; height: 96px; margin-top: auto; fill: none; stroke: #0071e3; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.carrusel > li > svg { width: 96px; height: 96px; margin-top: auto; fill: none; stroke: var(--marca-linea); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .flechas { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
 .flechas[hidden] { display: none; }
 .flechas button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #e8e8ed; color: #1d1d1f; cursor: pointer; display: grid; place-items: center; }
@@ -363,7 +366,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .acordeon details[open] summary::after { rotate: 225deg; translate: 0 3px; }
 .acordeon h3 { font-size: clamp(1.25rem, 1.9vw, 1.625rem); }
 .acordeon p { font-size: 1.0625rem; margin-bottom: 14px; }
-.acordeon a { color: #06c; text-underline-offset: 3px; }
+.acordeon a { color: #1d1d1f; text-underline-offset: 3px; }
 @media (max-width: 820px) { .panel { grid-template-columns: 1fr; justify-items: center; } .acordeon { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .acordeon summary::after { transition: none; } }
 /* Menú por dispositivo: una barra redondeada con la opción elegida en negro (Kike, 30-12-2026). */
@@ -427,7 +430,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .valores li svg { display: block; width: 52px; height: 52px; margin-bottom: 20px; }
 .valores li p { font-size: 1.0625rem; line-height: 1.45; }
 .aviso-pc { margin: clamp(32px, 4vw, 48px) 0 0; font-size: 1.0625rem; line-height: 1.45; color: #6e6e73; text-wrap: pretty; }
-.valores li a { display: inline-flex; align-items: center; min-height: 44px; color: #06c; text-decoration: none; }
+.valores li a { display: inline-flex; align-items: center; min-height: 44px; color: #1d1d1f; text-underline-offset: 3px; }
 .valores li a::after { content: ""; width: 6px; height: 6px; margin-left: 7px; border: solid currentColor; border-width: 1.6px 1.6px 0 0; rotate: 45deg; }
 .valores li a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 820px) {
@@ -622,7 +625,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .emp-rejilla p { margin: 0; color: #1d1d1f; font-size: 1.0625rem; line-height: 1.5; }
 .emp-rejilla dd { margin: 0; }
 .emp-rejilla .emp-fuente { margin-top: auto; padding-top: 10px; font-size: .875rem; line-height: 1.4; color: #6e6e73; }
-.emp-fuente a, .emp-fuentes a { color: #06c; text-underline-offset: 3px; }
+.emp-fuente a, .emp-fuentes a { color: #1d1d1f; text-underline-offset: 3px; }
 .emp-claro { max-width: 40rem; margin: clamp(20px, 3vw, 32px) auto 0; font-size: 1.0625rem; line-height: 1.6; color: #1d1d1f; }
 .emp-fuentes { max-width: 44rem; margin: 20px auto 0; padding-left: 1.25rem; text-align: left; font-size: .875rem; line-height: 1.5; color: #6e6e73; }
 .emp-fuentes li + li { margin-top: .5rem; }
@@ -680,7 +683,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .emp-lista div + div { border-top: 1px solid #d2d2d7; }
 .emp-lista dt { font-weight: 600; }
 .emp-lista dd { margin: 0; color: #6e6e73; text-align: right; }
-.emp-claro a { color: #06c; text-underline-offset: 3px; }
+.emp-claro a { color: #1d1d1f; text-underline-offset: 3px; }
 .bloque .botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .boton.borde { background: none; color: #1d1d1f; box-shadow: inset 0 0 0 1.5px #1d1d1f; }
 
@@ -727,3 +730,4 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .lejos .familia > .h-tv .vec { z-index: 2; } /* mientras se aleja, el dibujo va delante; el marco no se mueve */
 .lejos .familia > .h-tv.quieta .vec { z-index: auto; }
 @media (max-width: 720px) { .familia > .marco.h-tv { width: 100%; margin-inline: 0; } }
+@media (prefers-contrast: more) { :root { --marca-linea: #086874; } }
