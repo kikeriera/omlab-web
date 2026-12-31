@@ -336,6 +336,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .bloque .nota { margin-top: 12px; color: #6e6e73; opacity: 1; text-shadow: none; }
 .bloque .tiendas { margin-top: 12px; }
 .bloque .oferta { margin: 0 auto; font-size: 15px; line-height: 1.45; color: #6e6e73; }
+.bloque .entrada ~ .oferta[data-de=windows] { margin-top: 24px; }
 .portada-app { padding-top: clamp(40px, 7vw, 88px); }
 .bloque .riel-fila { margin-top: clamp(32px, 4vw, 56px); }
 .bloque .funciones p { color: #6e6e73; opacity: 1; }

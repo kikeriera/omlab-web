@@ -39,7 +39,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="stylesheet" href="estilo.css?v=70">
+<link rel="stylesheet" href="estilo.css?v=71">
 <!-- Antes de pintar: con JavaScript, la página App nace ya con el menú y solo el iPhone, para que no salte al cargar. -->
 <script>document.documentElement.className+=" con-js"</script>
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
@@ -566,11 +566,12 @@
 <section class="bloque gris" id="descargar">
   <h2>Tu momento es ahora.</h2>
   <p class="entrada">Empieza por diez minutos.</p>
-  <div class="tiendas">
+  <div class="tiendas" data-de="iphone ipad mac watch tv vision android">
       <a class="insignia" href="https://apps.apple.com/es/"><img src="img/app-store-es.svg" width="180" height="60" alt="Descargar en el App Store"></a>
       <a class="insignia google" href="https://play.google.com/store/apps"><img src="img/google-play-es.png" width="646" height="250" alt="Disponible en Google Play"></a>
     </div>
-    <p class="oferta"><span>Gratis para siempre si la descargas hasta el 31 de marzo.</span><span>Después, 19,99 € una sola vez.</span></p>
+    <p class="oferta" data-de="iphone ipad mac watch tv vision android"><span>Gratis para siempre si la descargas hasta el 31 de marzo.</span><span>Después, 19,99 € una sola vez.</span></p>
+    <p class="oferta" data-de="windows"><span>En Windows, Omlab se compra aparte,</span><span>al mismo precio que en el móvil: 19,99 € una sola vez.</span></p>
 </section>
 
 </main>
