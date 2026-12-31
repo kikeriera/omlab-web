@@ -7,7 +7,7 @@
 /* Omlab, web de la app. Letra Inter; el azul petróleo no hace falta aquí: sobre el cielo, la acción principal va en blanco. */
 :root {
   --margen: clamp(24px, 6vw, 120px);
-  --marca: #00ddff; --marca-linea: #00b1cd;
+  --marca: #00ddff; --marca-linea: #00ddff;
 }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -220,7 +220,7 @@ ul { list-style: none; padding: 0; }
 
 /* ---------- Páginas de texto: soporte y privacidad ---------- */
 /* La portada conserva su cielo; el resto de la web es blanca y clara (Kike, 30-12-2026). El color de Omlab es #00DDFF (Kike, 31-12-2026):
-   --marca solo como relleno y con letra negra encima; --marca-linea para trazos finos sobre blanco. Los enlaces, en negro y subrayados. */
+   --marca solo como relleno y con letra negra encima; --marca-linea para trazos finos: el mismo color (Kike, 31-12-2026), más oscuro solo con «Aumentar contraste». Los enlaces, en negro y subrayados. */
 html:has(body.pagina), body.pagina { background: #fff; }
 body.pagina { --sombra: 0; color: #1d1d1f; }
 .pagina .logo { background: #1d1d1f; }
