@@ -749,18 +749,19 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .mk-tapa > img { width: min(100%, 1180px); height: auto; max-height: 62vh; object-fit: contain; object-position: left top; }
 .mk-titulo h1 { font-size: clamp(2rem, 4.4vw, 3.5rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.04; }
 .mk-titulo p { margin: 10px 0 0; font-size: clamp(1.125rem, 1.7vw, 1.5rem); }
-.mk-cielos { display: grid; gap: clamp(28px, 5vh, 56px); padding: clamp(72px, 14vh, 140px) max(24px, 6vw) calc(clamp(72px, 14vh, 140px) + 120px); background: linear-gradient(#5cb0f2, #bfe0fa calc(100% - 120px), #3d86c0 calc(100% - 120px)); text-align: center; }
-.mk-cielos i { display: none; }
-.mk-cielos p { margin: 0 auto; max-width: 14em; font-size: clamp(2rem, 6vw, 5rem); font-weight: 700; line-height: 1.06; letter-spacing: -.03em; text-wrap: balance; }
-/* Con movimiento: el cian se encoge hasta ser el sol y amanece (marca.js). */
+.mk-foto { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 86vh; min-height: 86svh; background: #14101d; }
+.mk-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.mk-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .62), rgba(0, 0, 0, .34) 42%, rgba(0, 0, 0, .04) 70%); }
+.mk-foto p { position: relative; z-index: 1; margin: 0 0 0 max(24px, 5vw); max-width: 8.4em; color: #fff; font-size: clamp(2.25rem, 4.6vw, 5.5rem); font-weight: 700; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+@media (max-aspect-ratio: 4/5) {
+  .mk-foto { align-items: flex-end; } .mk-foto p { margin: 0 24px max(13vh, 72px); max-width: 9em; font-size: clamp(2.25rem, 10.4vw, 5rem); }
+  .mk-foto::after { background: linear-gradient(0deg, rgba(0, 0, 0, .78), rgba(0, 0, 0, .5) 34%, rgba(0, 0, 0, .04) 60%); }
+}
+/* Con movimiento: el cian se cierra y descubre la primera foto; las demás suben por delante, con paralaje (marca.js). */
 .mk-viaje.fijo { height: 100vh; height: 100svh; background: #14101d; }
-.mk-viaje.fijo .mk-tapa { position: absolute; inset: 0; min-height: 0; padding-bottom: calc(84px + clamp(24px, 5vh, 56px)); z-index: 2; will-change: clip-path; }
-.mk-viaje.fijo .mk-cielos { position: absolute; inset: 0; padding: 0; display: block; background: linear-gradient(#1c1a30, #6b2d2a 48%, #c9552a 72%, #1b1320 72%, #0c0b10); }
-.mk-viaje.fijo .mk-cielos i { display: block; position: absolute; inset: 0; opacity: 0; }
-.mk-cielos .alba { background: linear-gradient(#4a4a80, #a3607a 40%, #d08a4a 72%, #35304c 72%, #1a1626); }
-.mk-cielos .dia { background: linear-gradient(#5cb0f2, #bfe0fa 72%, #3d86c0 72%, #2f74ae); }
-.mk-viaje.fijo .mk-cielos p { position: absolute; z-index: 3; left: 6vw; right: 6vw; top: 40%; translate: 0 -50%; opacity: 0; color: #fff; }
-.mk-viaje.fijo .mk-cielos p:last-child { color: #1d1d1f; }
+.mk-viaje.fijo .mk-tapa { position: absolute; inset: 0; min-height: 0; padding-bottom: calc(84px + clamp(24px, 5vh, 56px)); z-index: 5; will-change: clip-path; }
+.mk-viaje.fijo .mk-foto { position: absolute; inset: 0; min-height: 0; will-change: transform; }
+.mk-viaje.fijo .mk-foto img { inset: -9% 0; height: 118%; will-change: transform; }
 
 .mk-indice, .mk-mal, .mk-iconos, .mk-botones, .mk-medidas { list-style: none; margin: 0; padding: 0; }
 .mk-indice { margin-top: clamp(28px, 4vw, 56px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; text-align: left; }
