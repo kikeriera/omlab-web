@@ -534,6 +534,10 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .gris .ficha-app.propia { background: #fff; }
 .propia { min-height: 0; padding-bottom: 0; }
 .propia > .cuerpo + .enlace { padding-top: 0; margin-top: -20px; }
+.propia > .cuerpo + .menor { padding-top: 0; margin-top: -20px; font-size: .9375rem; font-weight: 400; letter-spacing: 0; }
+.pareja + .pareja { margin-top: 20px; }
+.ancha.relojes, .ancha.tele-android { display: block; height: auto; margin-inline: auto; }
+.visor > .casa { width: 100%; height: auto; }
 .propia .enlace a { display: inline-flex; align-items: center; min-height: 44px; color: #1d1d1f; font-size: 1.0625rem; text-underline-offset: 4px; }
 .propia > img, .propia > .marco, .propia > svg { display: block; height: auto; margin: 0 auto clamp(32px, 4vw, 56px); }
 .propia > .foto { width: 100%; margin-bottom: 0; aspect-ratio: 1; object-fit: cover; }
