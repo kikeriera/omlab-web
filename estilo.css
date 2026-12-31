@@ -698,4 +698,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .familia .marco img { width: 100%; }
 .marco .vec { position: absolute; display: block; }
 .marco.mac .vec { left: 12.353%; top: 12.857%; width: 75.294%; height: 74.286%; }
+.marco.iphone .vec { left: 5.333%; top: 2.5%; width: 89.333%; height: 95%; border-radius: 15.4% / 7.1%; }
+.marco.ipad .vec { left: 5.638%; top: 4.167%; width: 88.723%; height: 91.667%; border-radius: 2.4% / 1.65%; }
+.moldes { position: absolute; }
 .marco.watch .vec { left: 12.857%; top: 21.818%; width: 74.286%; height: 56.364%; }

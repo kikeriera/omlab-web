@@ -134,4 +134,27 @@ Array.prototype.forEach.call(document.querySelectorAll(".carrusel"), function (l
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusta);
     document.addEventListener("click", function () { setTimeout(ajusta, 0); });
   }
+
+  // La pantalla del iPad también es un dibujo: sus pestañas y el botón de compartir se centran según el texto.
+  Array.prototype.forEach.call(document.querySelectorAll("svg.vec"), function (d) {
+    var barra = d.querySelector('[data-ip="barra"]');
+    if (!barra) return;
+    var coloca = function () {
+      var tabs = d.querySelectorAll('[data-ip^="tab"]'), anchos = [], total = 0;
+      Array.prototype.forEach.call(tabs, function (t) { var a = t.getComputedTextLength(); anchos.push(a ? a + 32 : NaN); total += anchos[anchos.length - 1]; });
+      if (!total) return; // escondida: aún no se puede medir
+      var x = 417 - total / 2;
+      barra.setAttribute("x", x - 4.5); barra.setAttribute("width", total + 9);
+      Array.prototype.forEach.call(tabs, function (t, i) {
+        t.setAttribute("x", x + anchos[i] / 2);
+        if (t.dataset.ip === "tab1") { var a = d.querySelector('[data-ip="activa"]'); a.setAttribute("x", x); a.setAttribute("width", anchos[i]); }
+        x += anchos[i];
+      });
+      var c = d.querySelector('[data-ip="compartir"]'), largo = c.querySelector("text").getComputedTextLength();
+      if (largo) c.setAttribute("transform", "translate(" + (238 - (23 + largo) / 2 - 137) + " 0)");
+    };
+    coloca();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(coloca);
+    document.addEventListener("click", function () { setTimeout(coloca, 0); });
+  });
 })();
