@@ -21,7 +21,7 @@ function abanico(a) {
       if (i === n) abanico(panel.querySelector(".abanico"));
     });
     var cual = b[n].id.slice(2); // cada aparato enseña lo suyo; lo común va solo donde aporta
-    Array.prototype.forEach.call(document.querySelectorAll("[data-de]"), function (s) { s.hidden = s.getAttribute("data-de").split(" ").indexOf(cual) < 0; });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-de]"), function (s) { s.toggleAttribute("hidden", s.getAttribute("data-de").split(" ").indexOf(cual) < 0); /* los dibujos svg no tienen la propiedad hidden */ });
     window.dispatchEvent(new Event("resize")); // lo que estaba oculto se mide de nuevo
     var p = b[n].parentNode; // en el móvil la barra se desliza: la opción elegida, siempre a la vista
     p.scrollLeft = b[n].offsetLeft - (p.clientWidth - b[n].offsetWidth) / 2;

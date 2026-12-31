@@ -371,7 +371,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .menu-dispositivos[hidden], .dispositivo[hidden] { display: none; }
 /* Hasta que app.js toma el mando, el estado de partida lo pone la hoja de estilos (sin saltos al cargar). */
 .con-js:not(.listo) .menu-dispositivos[hidden] { display: block; }
-.con-js:not(.listo) .dispositivo ~ .dispositivo, .con-js:not(.listo) [data-de]:not([data-de~="iphone"]) { display: none; }
+.con-js:not(.listo) .dispositivo ~ .dispositivo, .con-js:not(.listo) [data-de]:not([data-de~="iphone"]) { display: none !important; }
 .pastilla { position: relative; display: flex; width: fit-content; max-width: 100%; margin: 0 auto; padding: 5px; border-radius: 999px; background: #e8e8ed; overflow-x: auto; scrollbar-width: none; }
 .pastilla::-webkit-scrollbar { display: none; }
 .pastilla button { flex: none; min-height: 44px; padding: 8px 20px; border: 0; border-radius: 999px; background: none; color: #1d1d1f; font: inherit; font-size: 1.0625rem; cursor: pointer; }
@@ -530,7 +530,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .posturas p { margin-top: 4px; padding-inline: 8px; font-size: .9375rem; line-height: 1.4; font-weight: 400; color: #6e6e73; text-wrap: balance; }
 
 /* Contenido propio de cada aparato (Kike, 31-12-2026): antes, debajo de cada portada se repetía lo mismo. */
-[data-de][hidden] { display: none; }
+[data-de][hidden] { display: none !important; }
 .gris .ficha-app.propia { background: #fff; }
 .propia { min-height: 0; padding-bottom: 0; }
 .propia > .cuerpo + .enlace { padding-top: 0; margin-top: -20px; }
