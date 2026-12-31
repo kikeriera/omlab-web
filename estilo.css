@@ -540,10 +540,11 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .visor > .casa { width: 100%; height: auto; }
 .propia .enlace a { display: inline-flex; align-items: center; min-height: 44px; color: #1d1d1f; font-size: 1.0625rem; text-underline-offset: 4px; }
 .propia > img, .propia > .marco, .propia > svg { display: block; height: auto; margin: 0 auto clamp(32px, 4vw, 56px); }
+.propia > .sofa { width: 100%; margin-bottom: 0; }
 .propia > .foto { width: 100%; margin-bottom: 0; aspect-ratio: 1; object-fit: cover; }
 .propia > .alto { width: min(360px, 62%); }
 .propia > .ancha { width: min(480px, 86%); margin-block: auto; padding-bottom: clamp(32px, 4vw, 56px); }
-.propia > .tv { padding-bottom: 0; margin-block: auto; translate: 0 calc(-.5 * clamp(32px, 4vw, 56px)); border: 5px solid #111; border-radius: 6px; box-sizing: border-box; }
+.propia > .tv { padding-bottom: 0; margin-block: auto; translate: 0 calc(-.5 * clamp(32px, 4vw, 56px)); border: 5px solid #111; border-radius: 6px; box-sizing: content-box; width: calc(min(480px, 86%) - 10px); }
 .dato { flex: 1; min-height: clamp(260px, 30vw, 400px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: clamp(32px, 4vw, 56px); color: #1d1d1f; }
 .dato b { font-size: clamp(7rem, 15vw, 12rem); line-height: .95; font-weight: 600; letter-spacing: -.04em; }
 .dato span { font-size: 2rem; font-weight: 600; }
