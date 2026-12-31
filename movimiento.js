@@ -87,7 +87,7 @@
 
   // 2. Titulares y fichas entran con suavidad al asomar, una sola vez.
   var entran = todas(".bloque:not(.portada-app):not(#compra-universal) > h2, .bloque > .fila-titulo, .bloque:not(.portada-app):not(#compra-universal) > .entrada, .bloque > .sobre, .pareja > .ficha-app, .bloque > .lugares, .valores li")
-    .filter(function (e) { return !e.querySelector(".pantalla:not(.simple), .riel, .alto:not(.simple), .ancha:not(.tele-patas):not(.relojes)"); }); // los marcos de Apple no se mueven
+    .filter(function (e) { return !e.querySelector(".pantalla:not(.simple), .riel, .alto:not(.simple), .ancha:not(.tele-patas):not(.relojes), .h-tv, .casa"); }); // los marcos de Apple no se mueven
   gsap.set(entran, { opacity: 0, y: 36 });
   ScrollTrigger.batch(entran, { start: "top 88%", once: true, onEnter: function (v) {
     // Lo de los aparatos que no se están mirando queda listo al momento: en la misma cola, tardaba segundos en verse.
@@ -97,10 +97,10 @@
   } });
 
   // 2b. Un solo pago: se empieza dentro del sol de la tele, a pantalla completa, y al bajar la cámara se aleja
-  // hasta dejar la tele en su sitio, con el título y los demás aparatos alrededor. Solo se mueve la tele, que es un dibujo propio.
-  var pago = document.getElementById("compra-universal"), tele = pago && pago.querySelector(".familia .tv");
+  // hasta dejar la tele en su sitio, con el título y los demás aparatos alrededor. Solo se mueve la pantalla, que es un dibujo propio: el marco oficial de Apple está quieto en su sitio.
+  var pago = document.getElementById("compra-universal"), tele = pago && pago.querySelector(".familia .tv .vec");
   if (tele) {
-    var SOL = { x: .4995, y: .3342, r: .046 }, lejos = 1, paso = { t: 0 };
+    var SOL = { x: .4995, y: .3565, r: .0467 }, lejos = 1, paso = { t: 0 };
     var frase = pago.querySelector(".lejos-texto"), radio = 0, fin = 0;
     pago.classList.add("lejos");
     if (frase) frase.innerHTML = "<span>" + frase.textContent.trim().split(/\s+/).map(function (p) { return "<span>" + p + "</span>"; }).join(" ") + "</span>";
@@ -119,6 +119,7 @@
     var pon = function () {
       var s = Math.pow(lejos, 1 - paso.t);
       gsap.set(tele, { scale: s, transformOrigin: SOL.x * 100 + "% " + SOL.y * 100 + "%" });
+      tele.parentNode.classList.toggle("quieta", paso.t >= 1);
       if (frase) frase.style.opacity = Math.max(0, Math.min(1, (2 * radio * s - fin * .8) / (fin * .2)));
     };
     mide();
