@@ -21,7 +21,7 @@ Este repositorio es público: todo lo que hay aquí se puede ver en internet. No
 - `soporte.html` y `privacidad.html`: las dos páginas que Apple pide al publicar la app. Si la app empieza a tratar algún dato (compras, medición…), hay que cambiar antes la de privacidad.
 - `privacidad.html` vale para iPhone y para Android (29-12-2026) y explica dónde se guarda Amigos en cada uno. No cambiar lo que dice sin comprobarlo en las apps.
 - `app.html`, `manifiesto.html`, `novedades.html`, `preguntas.html`, `compatibilidad.html`, `empresas.html`, `blog.html` y los tres `blog-*.html`: páginas del pie, en los seis idiomas. Las respuestas de `preguntas.html` para buscadores las escribe `generar.py`. Una página nueva se añade a `PAGINAS`, en `idiomas/generar.py`.
-- Oferta de lanzamiento (Kike, 30-12-2026): gratis para siempre si se descarga hasta el 31 de marzo de 2027; después, 19,99 € una sola vez. Está en la portada (arriba y al final), en `app.html` (arriba y al final), `preguntas.html` y `condiciones.html`. El 1 de abril de 2027 hay que quitarla.
+- Oferta de lanzamiento (Kike, 30-12-2026): gratis para siempre si se descarga hasta el 31 de marzo de 2027; después, 19,99 € una sola vez. Está en la portada (arriba y al final), en `app.html` (arriba y al final), `descargar.html`, `empresas.html`, `preguntas.html` y `condiciones.html`. El 1 de abril de 2027 hay que quitarla.
 - `invitacion.html` (iPhone) e `invitacion-android.html` (Android): las páginas que abren las invitaciones de Amigos. Las apps enlazan a ellas: no cambiarles el nombre ni quitar lo que lee el código del enlace.
 - `amigos.omlab.es` no es una página: es el servicio de Amigos de la app de Android. No está en este repositorio.
 
@@ -136,3 +136,7 @@ GitHub Pages enseña `404.html` en cualquier dirección que no existe, también 
 ## Licencias para empresas
 
 `empresas.html` (31-12-2026, Kike) dice que la app es gratis para el equipo hasta el 31-3-2027 y da los precios desde el 1-4-2027, por persona y con IVA: 1 a 9, 19,99 €; 10 a 49, 15,99 €; 50 a 199, 12,99 €; 200 o más, 9,99 €. El 1-4-2027 hay que quitar la sección de la oferta gratis. No explica cómo se activa la app en cada empleado hasta que Apple y Google confirmen la vía.
+
+## Página Descargar
+
+`descargar.html` (31-12-2026, idea de Kike): un enlace por aparato, agrupados en Apple, Android y Windows, y un código QR en vector (`img/qr-descargar.svg`, solo en ordenador) que abre https://www.omlab.es/descargar.html en el móvil. A ella llevan todos los botones «Descargar» del menú y el pie. Los enlaces van a la portada de cada tienda: al publicar cada app hay que poner su ficha (`apps.apple.com/es/`, `play.google.com/store/apps`, `apps.microsoft.com`), aquí, en las demás páginas y en las claves de `idiomas/*.json` que los llevan. No cambiar la dirección de la página: el QR dejaría de funcionar. `cookies.js` apunta los toques, también los de Windows (`microsoft_store`).

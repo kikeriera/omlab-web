@@ -14,7 +14,7 @@ import json, pathlib, re, sys
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 TIRAS = json.loads((RAIZ / "idiomas" / "tiras.json").read_text())  # recorrido y alto de Programa y Progreso en cada idioma
 PAGINAS = ["index.html", "app.html", "soporte.html", "privacidad.html", "condiciones.html", "contacto.html",
-           "manifiesto.html", "novedades.html", "preguntas.html", "compatibilidad.html", "empresas.html",
+           "manifiesto.html", "novedades.html", "preguntas.html", "compatibilidad.html", "empresas.html", "descargar.html",
            "blog.html", "blog-meditar-en-el-trabajo.html", "blog-mente-en-blanco.html", "blog-como-sentarte.html", "blog-la-voz-se-calla.html",
            "404.html"]  # la de «no encontrada»: se traduce, pero no va en el mapa del sitio
 IDIOMAS = {"en": "en_US", "fr": "fr_FR", "de": "de_DE", "it": "it_IT", "pt": "pt_BR"}

@@ -175,9 +175,9 @@
   }
   // Con permiso para medir, se apunta cada toque en una tienda o en «Descargar»: qué botón y en qué página.
   document.addEventListener("click", function (x) {
-    var a = cargado && x.target.closest && x.target.closest(".tiendas a, a[href$='#descargar']");
+    var a = cargado && x.target.closest && x.target.closest(".tiendas a, .descargas .a-tienda a, a[href$='descargar.html']");
     if (!a) return;
-    var t = a.host.indexOf("apple") >= 0 ? "app_store" : a.host.indexOf("google") >= 0 ? "google_play" : "boton_descargar";
+    var t = a.host.indexOf("apple") >= 0 ? "app_store" : a.host.indexOf("google") >= 0 ? "google_play" : a.host.indexOf("microsoft") >= 0 ? "microsoft_store" : "boton_descargar";
     gtag("event", "descarga", { tienda: t, pagina: location.pathname });
   });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", empieza); else empieza();
