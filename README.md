@@ -160,3 +160,4 @@ Al añadir un aparato o cambiar un requisito, revisar a la vez `app.html`, `desc
 - «Los tres miedos» (`#miedos`) son textos de Kike y van sin enlace hasta nueva orden (31-12-2026). La cita del Dr. José Luis Marín la ha validado Kike.
 - `img/icono-tele.svg` es el icono real del Apple TV, con el logotipo entero (1280×768). También va en `omlab-icono.zip`.
 - Los símbolos de Apple (SF Symbols) no se dibujan aquí: su licencia no lo permite.
+- Portadas del blog (Kike, 31-12-2026): dibujos propios en vector, `img/dibujo-{pausa,mente,postura,silencio}.svg`, elegidos por él entre dieciséis. Los hace `generar.py` en `contenido-omlab/portadas-articulos` del repositorio de la app; allí está la nota de estilo. Para compartir, `dibujo-*-compartir.jpg` (1200 × 630), porque las redes no admiten SVG.
