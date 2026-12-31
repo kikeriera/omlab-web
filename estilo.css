@@ -7,7 +7,7 @@
 /* Omlab, web de la app. Letra Inter; el azul petróleo no hace falta aquí: sobre el cielo, la acción principal va en blanco. */
 :root {
   --margen: clamp(24px, 6vw, 120px);
-  --marca: #28c8d8; --marca-linea: #0e8794;
+  --marca: #00ddff; --marca-linea: #007789;
 }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -219,7 +219,7 @@ ul { list-style: none; padding: 0; }
 .idioma ul a[aria-current]::after { content: "✓"; }
 
 /* ---------- Páginas de texto: soporte y privacidad ---------- */
-/* La portada conserva su cielo; el resto de la web es blanca y clara (Kike, 30-12-2026). El color de Omlab es el turquesa «más mar» (Kike, 31-12-2026):
+/* La portada conserva su cielo; el resto de la web es blanca y clara (Kike, 30-12-2026). El color de Omlab es #00DDFF (Kike, 31-12-2026):
    --marca solo como relleno y con letra negra encima; --marca-linea para trazos finos sobre blanco. Los enlaces, en negro y subrayados. */
 html:has(body.pagina), body.pagina { background: #fff; }
 body.pagina { --sombra: 0; color: #1d1d1f; }
@@ -730,4 +730,4 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .lejos .familia > .h-tv .vec { z-index: 2; } /* mientras se aleja, el dibujo va delante; el marco no se mueve */
 .lejos .familia > .h-tv.quieta .vec { z-index: auto; }
 @media (max-width: 720px) { .familia > .marco.h-tv { width: 100%; margin-inline: 0; } }
-@media (prefers-contrast: more) { :root { --marca-linea: #086874; } }
+@media (prefers-contrast: more) { :root { --marca-linea: #006373; } }
