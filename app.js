@@ -168,3 +168,21 @@ Array.prototype.forEach.call(document.querySelectorAll(".carrusel"), function (l
     if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("500 15px Inter"), document.fonts.load("600 15px Inter"), document.fonts.ready]).then(coloca, coloca);
   }
 })();
+
+// Vídeo del Vision Pro: empieza al verse y se para al salir de la vista. Con «Reducir movimiento» solo se pone a mano.
+(function () {
+  var caja = document.querySelector("[data-cine]");
+  if (!caja) return;
+  var video = caja.querySelector("video"), boton = caja.querySelector(".pausa");
+  var quiere = !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window, visible = !("IntersectionObserver" in window);
+  var pon = function () {
+    caja.classList.toggle("parado", !quiere);
+    boton.setAttribute("aria-label", quiere ? boton.dataset.parar : boton.dataset.escuchar);
+    if (quiere && visible) { var p = video.play(); if (p) p.catch(function (e) { if (e.name === "NotAllowedError") { quiere = false; pon(); } }); }
+    else video.pause();
+  };
+  boton.hidden = false;
+  boton.addEventListener("click", function () { quiere = !quiere; pon(); });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (v) { visible = v[v.length - 1].isIntersecting; pon(); }, { threshold: .25 }).observe(caja);
+  pon();
+})();

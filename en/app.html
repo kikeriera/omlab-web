@@ -39,7 +39,7 @@
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
-<link rel="stylesheet" href="../estilo.css?v=87">
+<link rel="stylesheet" href="../estilo.css?v=88">
 <!-- Antes de pintar: con JavaScript, la página App nace ya con el menú y solo el iPhone, para que no salte al cargar. -->
 <script>document.documentElement.className+=" con-js"</script>
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
@@ -217,7 +217,8 @@
   <div class="dispositivo" role="tabpanel" id="d-vision" aria-labelledby="m-vision">
     <h2>The sunrise, all around you.</h2>
     <p class="entrada">Meditate with the sunrise all around you. You decide when to step in, and one button takes you out.</p>
-    <div class="abanico tele sola"><svg class="centro vsolo" viewBox="800 560 2240 1260" role="img" aria-label="A session in a window on Apple Vision Pro, with the sunrise all around." xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif"><image href="../img/vision-amanecer.webp" x="800" y="560" width="2240" height="1260"/><g fill="#fff" fill-opacity=".16"><rect x="1791" y="1504" width="75" height="60" rx="30"/><rect x="1893" y="1504" width="67" height="60" rx="30"/><rect x="1730" y="1583" width="380" height="60" rx="30"/></g><text x="1920" y="1446" font-size="21" fill="#fff" fill-opacity=".65" text-anchor="middle">Session 13 of 56</text><text x="1920" y="1478" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">Lightness in the chest</text><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1828.5 1522a12.5 12.5 0 1 1-9 4"/><path d="M1833 1517l-5 5 5 5"/></g><text x="1828.5" y="1538.5" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">15</text><g fill="#fff"><rect x="1918" y="1523" width="6.5" height="22" rx="1.5"/><rect x="1929" y="1523" width="6.5" height="22" rx="1.5"/></g><text x="2048" y="1542" font-size="23" fill="#fff" text-anchor="end">-0:25</text><g class="vp-salir" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-11-11l8 8M-3-10v7h-7M11 11l-8-8M3 10v-7h7" transform="translate(1920 1613)"/></g><text class="vp-texto" x="1935" y="1621" font-size="23" fill="#fff" text-anchor="middle">Leave the sunrise</text></svg></div>
+    <div class="cine" data-cine><video src="../img/vision.mp4" poster="../img/vision-cartel.webp" width="1440" height="810" muted loop playsinline preload="none" aria-label="Omlab’s Welcome on Apple Vision Pro: first in a window, in a room, and then with the sunrise all around, from night to blue sky."></video><button type="button" class="pausa" aria-label="Pause" data-parar="Pause" data-escuchar="Resume" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="r" d="M9 6.500v11l8.500-5.500z"/></svg></button></div>
+    <p class="pie-cine">Sped-up simulation.</p>
   </div>
   <div class="dispositivo" role="tabpanel" id="d-android" aria-labelledby="m-android">
     <h2>The same sessions, the same voices.</h2>
@@ -607,7 +608,7 @@
   <p>AirPlay, iPhone, iPad, Mac, Apple Watch, Apple TV, and Apple Vision Pro are trademarks of Apple Inc. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC. Windows is a trademark of the Microsoft group of companies. All other trademarks belong to their respective owners.</p>
 </footer>
 <script defer src="../riel.js?v=2"></script>
-<script defer src="../app.js?v=13"></script>
+<script defer src="../app.js?v=14"></script>
 <script defer src="../lib/gsap.min.js?v=3.15.1"></script>
 <script defer src="../lib/ScrollTrigger.min.js?v=3.15.1"></script>
 <script defer src="../movimiento.js?v=16"></script>

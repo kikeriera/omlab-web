@@ -731,3 +731,9 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .lejos .familia > .h-tv.quieta .vec { z-index: auto; }
 @media (max-width: 720px) { .familia > .marco.h-tv { width: 100%; margin-inline: 0; } }
 @media (prefers-contrast: more) { :root { --marca-linea: #006373; } }
+
+/* Vídeo del Vision Pro: sin sonido, con botón de pausa (Kike, 31-12-2026) */
+.cine { position: relative; width: min(960px, 100%); margin: clamp(32px, 4vw, 56px) auto 0; }
+.cine video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: clamp(18px, 2.4vw, 28px); background: #14141c; }
+.cine .pausa { right: 16px; bottom: 16px; }
+.pie-cine { margin: 12px 0 0; font-size: 13px; line-height: 18px; color: #6e6e73; text-align: center; }
