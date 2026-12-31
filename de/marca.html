@@ -38,7 +38,7 @@
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
-<link rel="stylesheet" href="../estilo.css?v=98">
+<link rel="stylesheet" href="../estilo.css?v=99">
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="../letra/inter.woff2" crossorigin>
 </head>
@@ -61,6 +61,7 @@
 <section class="bloque" id="indice">
   <h2>Entdecke die Marke.</h2>
   <ul class="mk-indice">
+    <li><a href="#eslogan"><span class="mk-min m-eslogan" aria-hidden="true"><img src="../img/omlab-vertical.svg" width="250" height="192" alt=""></span><h3>Slogan</h3></a></li>
     <li><a href="#principios"><span class="mk-min m-principios" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><h3>Prinzipien</h3></a></li>
     <li><a href="#voz"><span class="mk-min m-voz" aria-hidden="true"><b>«»</b></span><h3>Wie wir sprechen</h3></a></li>
     <li><a href="#logotipo"><span class="mk-min m-logotipo" aria-hidden="true"><img src="../img/omlab.svg" width="400" height="123" alt=""></span><h3>Logo</h3></a></li>
@@ -68,12 +69,19 @@
     <li><a href="#color"><span class="mk-min m-color" aria-hidden="true"><i></i><i></i><i></i></span><h3>Farbe</h3></a></li>
     <li><a href="#letra"><span class="mk-min m-letra" aria-hidden="true"><b>Aa</b></span><h3>Schrift</h3></a></li>
     <li><a href="#amanecer"><span class="mk-min m-amanecer" aria-hidden="true"><i></i></span><h3>Der Sonnenaufgang</h3></a></li>
+    <li><a href="#medallas"><span class="mk-min m-medallas" aria-hidden="true"><img src="../img/medalla-7-oro.svg" width="200" height="200" alt=""><img src="../img/medalla-7-plata.svg" width="200" height="200" alt=""></span><h3>Medaillen</h3></a></li>
     <li><a href="#fotografia"><span class="mk-min m-fotografia" aria-hidden="true"><img src="../img/foto-reloj-m.webp" width="800" height="800" alt="" loading="lazy"></span><h3>Fotografie</h3></a></li>
     <li><a href="#sonido"><span class="mk-min m-sonido" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><h3>Stimmen und Klang</h3></a></li>
     <li><a href="#accesibilidad"><span class="mk-min m-accesibilidad" aria-hidden="true"><b>A</b><b>A</b><b>A</b></span><h3>Barrierefreiheit</h3></a></li>
     <li><a href="#sistema"><span class="mk-min m-sistema" aria-hidden="true"><i></i><i></i><i></i></span><h3>Designsystem</h3></a></li>
+    <li><a href="#uso"><span class="mk-min m-uso" aria-hidden="true"><img src="../img/uso-camiseta-negra.webp" width="800" height="800" alt="" loading="lazy"></span><h3>Die Marke im Einsatz</h3></a></li>
     <li><a href="#prensa"><span class="mk-min m-prensa" aria-hidden="true"><b>↓</b></span><h3>Presse</h3></a></li>
   </ul>
+</section>
+
+<section class="mk-eslogan" id="eslogan">
+  <h2>Meditieren braucht Mut.</h2>
+  <p>Nach innen zu schauen, braucht Mut. Das ist unser Slogan, und er wird immer gleich geschrieben.</p>
 </section>
 
 <section class="bloque gris" id="principios">
@@ -126,6 +134,8 @@
     <li><span class="x4"><img src="../img/omlab.svg" width="400" height="123" alt="" loading="lazy"></span><p>Es drehen</p></li>
     <li><span class="x5"><b>Omlab</b></span><p>Es mit einer Schrift setzen</p></li>
     <li><span class="x6"><img src="../img/omlab.svg" width="400" height="123" alt="" loading="lazy"></span><p>Es dort platzieren, wo man es nicht lesen kann</p></li>
+    <li><span class="x7"><i aria-hidden="true"></i></span><p>Mit Farbverläufen füllen</p></li>
+    <li><span class="x8"><i aria-hidden="true"></i></span><p>Mit Texturen füllen</p></li>
   </ul>
   <p class="emp-claro">Im Text schreibt man Omlab: großes O, der Rest klein.</p>
   <p><a class="boton tinta" href="../descargas/omlab-logotipos.zip" download>Logos laden</a></p>
@@ -186,7 +196,7 @@
     <article><h3>Dekorativ</h3><p>Er trägt nie Information. Ohne ihn versteht man genauso viel.</p></article>
     <article><h3>Abschaltbar</h3><p>Ist „Bewegung reduzieren“ aktiviert, bleibt alles still.</p></article>
   </div>
-  <h3 class="mk-sub">Die Medaillen von „Der Weg“</h3>
+  <h3 class="mk-sub" id="medallas">Die Medaillen von „Der Weg“</h3>
   <p class="emp-claro">Neun eigene Zeichnungen, eine pro Etappe, in den Farben desselben Sonnenaufgangs. Die ersten acht bekommst du für je sieben Sitzungen: Gold, wenn du sie an sieben Tagen in Folge machst, Silber, wenn ein Tag Pause dabei war.</p>
   <div class="emp-rejilla tres mk-medallas">
     <article><div class="mk-par" aria-hidden="true"><img src="../img/medalla-1-oro.svg" width="200" height="200" alt="" loading="lazy"><img src="../img/medalla-1-plata.svg" width="200" height="200" alt="" loading="lazy"></div><h3>Ausrichten</h3><p>Die Aufmerksamkeit geht zum ersten Mal zum Atem.</p></article>
@@ -275,7 +285,27 @@
   </div>
 </section>
 
-<section class="bloque" id="prensa">
+<section class="bloque" id="uso">
+  <h2>Die Marke im Einsatz.</h2>
+  <p class="entrada">An jedem Ort nur eine Idee, und immer dieselben Elemente.</p>
+  <div class="mk-uso">
+    <figure class="calle"><img src="../img/uso-calle.webp" srcset="../img/uso-calle-m.webp 900w, ../img/uso-calle.webp 1580w" sizes="(max-width: 1200px) 94vw, 1160px" width="1580" height="1333" loading="lazy" decoding="async" alt="Bushaltestelle mit einem Plakat in Cyan: das Omlab Logo und der Slogan auf Spanisch, „Meditar es de valientes“, in Schwarz."></figure>
+    <figure class="ropa"><img src="../img/uso-camiseta-blanca.webp" width="800" height="800" loading="lazy" decoding="async" alt="Weißes T-Shirt mit kleinem schwarzem Omlab Logo auf der Brust."></figure>
+    <figure class="ropa"><img src="../img/uso-camiseta-negra.webp" width="800" height="800" loading="lazy" decoding="async" alt="Schwarzes T-Shirt mit kleinem weißem Omlab Logo auf der Brust."></figure>
+    <figure class="ropa"><img src="../img/uso-sudadera-blanca.webp" width="800" height="800" loading="lazy" decoding="async" alt="Weißer Hoodie mit kleinem schwarzem Omlab Logo auf der Brust."></figure>
+    <figure class="ropa"><img src="../img/uso-sudadera-negra.webp" width="800" height="800" loading="lazy" decoding="async" alt="Schwarzer Hoodie mit kleinem weißem Omlab Logo auf der Brust."></figure>
+    <figure class="medio"><img src="../img/uso-bolsa.webp" width="1100" height="1856" loading="lazy" decoding="async" alt="Naturfarbene Stofftasche mit kleinem schwarzem Omlab Logo."></figure>
+    <figure class="medio mk-pase"><div><img src="../img/omlab.svg" width="400" height="123" alt="" loading="lazy"><p class="nombre">Emma</p><p>Team</p><p class="pie">Omlab Treffen</p></div></figure>
+  </div>
+  <div class="emp-rejilla tres">
+    <article><h3>Auf der Straße</h3><p>Ganzflächig Cyan, das Logo und ein einziger Satz, alles in Schwarz. Keine Screenshots, keine Listen: In zwei Sekunden ist es gelesen.</p></article>
+    <article><h3>Kleidung</h3><p>Einfarbig, in Schwarz oder Weiß, mit kleinem Logo auf der Brust. Ohne Sprüche, ohne Sonnenaufgang und ohne andere Marken.</p></article>
+    <article><h3>Tasche und Namensschild</h3><p>Schlichte, natürliche Materialien. Auf dem Namensschild steht oben das Logo, darunter groß der Name; das Band ist schwarz und unbedruckt.</p></article>
+  </div>
+  <p class="nota">Dies sind Beispielmontagen. Fotos von Straße, Kleidung und Tasche: Mockups-Design.</p>
+</section>
+
+<section class="bloque gris" id="prensa">
   <h2>Presse.</h2>
   <p class="entrada">Was du brauchst, um über Omlab zu schreiben.</p>
   <div class="emp-rejilla dos mk-textos">
@@ -285,6 +315,7 @@
   <h3 class="mk-sub">Wichtige Daten</h3>
   <dl class="emp-lista">
     <div><dt>Was es ist</dt><dd>App zum Meditieren</dd></div>
+    <div><dt>Slogan</dt><dd>Meditieren braucht Mut</dd></div>
     <div><dt>Programm</dt><dd>56 Sitzungen in acht Wochen</dd></div>
     <div><dt>Pro Tag</dt><dd>10 bis 15 Minuten</dd></div>
     <div><dt>Sprachen</dt><dd>Spanisch, Englisch, Französisch, Deutsch, Italienisch und brasilianisches Portugiesisch</dd></div>
