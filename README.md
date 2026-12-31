@@ -21,7 +21,7 @@ Este repositorio es público: todo lo que hay aquí se puede ver en internet. No
 - `soporte.html` y `privacidad.html`: las dos páginas que Apple pide al publicar la app. Si la app empieza a tratar algún dato (compras, medición…), hay que cambiar antes la de privacidad.
 - `privacidad.html` vale para iPhone y para Android (29-12-2026) y explica dónde se guarda Amigos en cada uno. No cambiar lo que dice sin comprobarlo en las apps.
 - `app.html`, `manifiesto.html`, `novedades.html`, `preguntas.html`, `compatibilidad.html`, `empresas.html`, `blog.html` y los tres `blog-*.html`: páginas del pie, en los seis idiomas. Las respuestas de `preguntas.html` para buscadores las escribe `generar.py`. Una página nueva se añade a `PAGINAS`, en `idiomas/generar.py`.
-- Oferta de lanzamiento (Kike, 30-12-2026): gratis para siempre si se descarga hasta el 31 de marzo de 2027; después, 19,99 € una sola vez. Está en la portada (arriba y al final), en `app.html` (arriba y al final), `descargar.html`, `empresas.html`, `preguntas.html` y `condiciones.html`. El 1 de abril de 2027 hay que quitarla.
+- Oferta de lanzamiento (Kike, 30-12-2026): gratis para siempre si se descarga hasta el 31 de marzo de 2027; después, 19,99 € una sola vez. Está en la portada (arriba y al final), en `app.html` (arriba y al final), `descargar.html`, `empresas.html`, `preguntas.html`, `condiciones.html` y `marca.html` (datos clave de Prensa). El 1 de abril de 2027 hay que quitarla.
 - `invitacion.html` (iPhone) e `invitacion-android.html` (Android): las páginas que abren las invitaciones de Amigos. Las apps enlazan a ellas: no cambiarles el nombre ni quitar lo que lee el código del enlace.
 - `amigos.omlab.es` no es una página: es el servicio de Amigos de la app de Android. No está en este repositorio.
 
@@ -142,3 +142,12 @@ GitHub Pages enseña `404.html` en cualquier dirección que no existe, también 
 `descargar.html` (31-12-2026, idea de Kike): un enlace por aparato, agrupados en Apple, Android y Windows. El código QR que la abre no va en la página (Kike, 31-12-2026): está en Drive, «Código QR», para imprimir. A ella llevan todos los botones «Descargar» del menú y el pie. Los enlaces van a la portada de cada tienda: al publicar cada app hay que poner su ficha (`apps.apple.com/es/`, `play.google.com/store/apps`, `apps.microsoft.com`), aquí, en las demás páginas y en las claves de `idiomas/*.json` que los llevan. No cambiar la dirección de la página: el QR dejaría de funcionar. `cookies.js` apunta los toques, también los de Windows (`microsoft_store`).
 
 Al añadir un aparato o cambiar un requisito, revisar a la vez `app.html`, `descargar.html`, `compatibilidad.html` (tarjetas, «Un solo pago», descripción y marcas del pie), `preguntas.html`, `soporte.html`, `novedades.html`, `privacidad.html`, `condiciones.html` y `operatingSystem` en `index.html`. El 31-12-2026 faltaban Windows y Vision Pro en Compatibilidad.
+
+## Página Marca y prensa
+
+`marca.html` (31-12-2026, Kike) lleva a la web el manual de marca de Figma, salvo el merchandising, que se añadirá cuando esté en el manual. Prensa es un apartado suyo (`#prensa`), no una página aparte; los dos enlaces están en el pie. Estilos `.mk-*` en `estilo.css`; `marca.js` lleva la portada animada (el cian se encoge hasta ser el sol), copiar colores y textos y las muestras de voz. Sin GSAP o con «Reducir movimiento», la portada queda quieta y entera.
+
+- Si cambia el manual o un color, una medida o un estilo de la app, cambiarlo también aquí.
+- `descargas/`: `omlab-logotipos.zip`, `omlab-icono.zip` y `omlab-pantallas-<idioma>.zip` (`generar.py` pone el del idioma). Las pantallas son las de la web, dibujadas en vector a partir de la app: no llamarlas «capturas reales». Si cambian las pantallas, rehacer los seis. Las fotografías no se incluyen.
+- `img/medalla-1.svg` a `medalla-9.svg` son las etapas de El camino, simplificadas a partir del manual.
+- Los símbolos de Apple (SF Symbols) no se dibujan aquí: su licencia no lo permite.

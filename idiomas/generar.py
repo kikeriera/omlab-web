@@ -14,7 +14,7 @@ import json, pathlib, re, sys
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 TIRAS = json.loads((RAIZ / "idiomas" / "tiras.json").read_text())  # recorrido y alto de Programa y Progreso en cada idioma
 PAGINAS = ["index.html", "app.html", "soporte.html", "privacidad.html", "condiciones.html", "contacto.html",
-           "manifiesto.html", "novedades.html", "preguntas.html", "compatibilidad.html", "empresas.html", "descargar.html",
+           "manifiesto.html", "novedades.html", "preguntas.html", "compatibilidad.html", "empresas.html", "descargar.html", "marca.html",
            "blog.html", "blog-meditar-en-el-trabajo.html", "blog-mente-en-blanco.html", "blog-como-sentarte.html", "blog-la-voz-se-calla.html",
            "404.html"]  # la de «no encontrada»: se traduce, pero no va en el mapa del sitio
 IDIOMAS = {"en": "en_US", "fr": "fr_FR", "de": "de_DE", "it": "it_IT", "pt": "pt_BR"}
@@ -95,10 +95,11 @@ def genera(idioma, pagina, trad):
     for a in ('rel="canonical" href="', 'property="og:url" content="'):
         h = h.replace(a + "https://www.omlab.es/" + nombre, a + f"https://www.omlab.es/{idioma}/" + nombre)
     # Los archivos comunes están una carpeta más arriba.
-    h = re.sub(r'((?:src|href|poster|data-audio)=")(img/|audio/|letra/|lib/|movimiento\.js|estilo\.css|cielo\.js|web\.js|riel\.js|app\.js|idioma\.js|cookies\.js|contacto\.js|favicon\.ico)', r"\1../\2", h)
+    h = re.sub(r'((?:src|href|poster|data-audio)=")(img/|audio/|letra/|lib/|descargas/|marca\.js|movimiento\.js|estilo\.css|cielo\.js|web\.js|riel\.js|app\.js|idioma\.js|cookies\.js|contacto\.js|favicon\.ico)', r"\1../\2", h)
     h = re.sub(r"(srcset=\")([^\"]+)", lambda m: m[1] + m[2].replace("img/", "../img/"), h)
     h = h.replace("app-store-es.svg", f"app-store-{idioma}.svg").replace("google-play-es.png", f"google-play-{idioma}.png")
     h = h.replace("https://apps.apple.com/es/", "https://apps.apple.com/")
+    h = h.replace("omlab-pantallas-es.zip", f"omlab-pantallas-{idioma}.zip")
     # Muestras de voz: las del idioma si están grabadas; si no, las españolas.
     for voz in ("emma", "martin"):
         if (RAIZ / "audio" / f"muestra-{voz}-{idioma}.mp3").exists():
