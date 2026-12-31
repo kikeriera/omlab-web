@@ -190,10 +190,10 @@
     var midePie = function () {
       // Si el bloque cabe en el cielo que queda sobre el pie, se centra ahí. Si no cabe (móviles), se centra en la
       // sección a pantalla completa y sube con ella cuando llega el pie, para que no quede cortado.
-      cierre.classList.remove("centra", "pantalla");
+      cierre.classList.remove("centra", "cierre-alto");
       var cielo = window.innerHeight - pie.offsetHeight;
       cierre.style.setProperty("--pie", pie.offsetHeight + "px");
-      cierre.classList.add(bloque.offsetHeight + 24 <= cielo ? "centra" : "pantalla");
+      cierre.classList.add(bloque.offsetHeight + 24 <= cielo ? "centra" : "cierre-alto");
     };
     midePie();
     window.addEventListener("resize", midePie); window.addEventListener("load", midePie);

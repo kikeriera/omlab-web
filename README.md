@@ -155,6 +155,7 @@ Al añadir un aparato o cambiar un requisito, revisar a la vez `app.html`, `desc
 - `img/medalla-N-oro.svg` y `medalla-N-plata.svg` son las etapas de El camino, con el mismo dibujo que `IconoEtapa` en la app (`Camino.swift`). La novena es siempre de oro. Si cambia allí, cambiarlo aquí.
 - La calle, la ropa, la bolsa y la acreditación están solo en el manual, no en la web (Kike, 31-12-2026).
 - Portada (Kike, 31-12-2026): `foto-tren-sol`, `foto-pausa` y `foto-playa` son fotos reales de Pexels (9197443, 6648578 y 5844377), de uso libre. En `foto-playa-v` se ha alargado la arena por abajo para dejar sitio a la frase.
+- Frases de apoyo (Kike, 31-12-2026), una por página y siempre por debajo del eslogan: «Si buscas silencio, has llegado al lugar correcto» en Inicio, «Construye tu hábito en 8 semanas y llévalo contigo para siempre» en App y «Meditar a tu ritmo, sin suscripciones ni ataduras» en Descargar.
 - Las traducciones del eslogan que hay en `idiomas/` son las oficiales (Kike, 31-12-2026): no cambiarlas.
 - «Los tres miedos» (`#miedos`) son textos de Kike y van sin enlace hasta nueva orden (31-12-2026). La cita del Dr. José Luis Marín la ha validado Kike.
 - `img/icono-tele.svg` es el icono real del Apple TV, con el logotipo entero (1280×768). También va en `omlab-icono.zip`.
