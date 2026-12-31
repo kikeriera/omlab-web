@@ -651,3 +651,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .emp-rejilla .emp-cifra { font-size: clamp(2.75rem, 5.2vw, 4.5rem); line-height: 1; }
 .emp-foto, .blog-lista img, .pagina .texto .blog-portada, .pagina .texto .blog-fotos img { height: auto; }
 .blog-lista .primero img { height: auto; align-self: stretch; }
+/* Blog: el primero ocupa la fila y los demás van de tres en tres. */
+.blog-lista { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.blog-lista li { grid-column: span 2; }
+@media (max-width: 720px) { .blog-lista { grid-template-columns: minmax(0, 1fr); } .blog-lista li, .blog-lista .primero { grid-column: auto; } }
