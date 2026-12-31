@@ -154,6 +154,7 @@ Al añadir un aparato o cambiar un requisito, revisar a la vez `app.html`, `desc
 - `descargas/`: `omlab-logotipos.zip`, `omlab-icono.zip` y `omlab-pantallas-<idioma>.zip` (`generar.py` pone el del idioma). Las pantallas son las de la web, dibujadas en vector a partir de la app: no llamarlas «capturas reales». Si cambian las pantallas, rehacer los seis. Las fotografías no se incluyen.
 - `img/medalla-N-oro.svg` y `medalla-N-plata.svg` son las etapas de El camino, con el mismo dibujo que `IconoEtapa` en la app (`Camino.swift`). La novena es siempre de oro. Si cambia allí, cambiarlo aquí.
 - La calle, la ropa, la bolsa y la acreditación están solo en el manual, no en la web (Kike, 31-12-2026).
+- Portada (Kike, 31-12-2026): `foto-tren-sol`, `foto-pausa` y `foto-playa` son fotos reales de Pexels (9197443, 6648578 y 5844377), de uso libre. En `foto-playa-v` se ha alargado la arena por abajo para dejar sitio a la frase.
 - Las traducciones del eslogan que hay en `idiomas/` son las oficiales (Kike, 31-12-2026): no cambiarlas.
 - «Los tres miedos» (`#miedos`) son textos de Kike y van sin enlace hasta nueva orden (31-12-2026). La cita del Dr. José Luis Marín la ha validado Kike.
 - `img/icono-tele.svg` es el icono real del Apple TV, con el logotipo entero (1280×768). También va en `omlab-icono.zip`.
