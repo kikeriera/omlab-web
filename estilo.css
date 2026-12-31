@@ -693,3 +693,9 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
   font-size: clamp(1.875rem, 5vw, 4rem); font-weight: 700; line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; pointer-events: none; }
 .lejos .lejos-texto > span { display: inline-block; }
 .lejos .lejos-texto span span { color: #e6d6a3; }
+/* Pantallas en vector (31-12-2026): el marco de Apple sigue siendo la imagen, tal cual; el dibujo ocupa solo el hueco de la pantalla. */
+.familia .marco { display: block; position: relative; }
+.familia .marco img { width: 100%; }
+.marco .vec { position: absolute; display: block; }
+.marco.mac .vec { left: 12.353%; top: 12.857%; width: 75.294%; height: 74.286%; }
+.marco.watch .vec { left: 12.857%; top: 21.818%; width: 74.286%; height: 56.364%; }
