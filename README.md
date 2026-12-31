@@ -14,6 +14,7 @@ Este repositorio es público: todo lo que hay aquí se puede ver en internet. No
 - Desde la última parte, con el cielo ya de día, los textos pasan poco a poco de blanco a casi negro y el mar se aclara a la vez (`tono()` en `web.js`, `verano` en `cielo.js`: van en el mismo tramo).
 - `img/`: capturas reales de la app dentro del marco oficial de Apple (en dos tamaños: las que acaban en `-m` son para pantallas pequeñas), logotipo, iconos, insignia oficial del App Store y `compartir.jpg`, la imagen que sale al compartir el enlace.
 - `robots.txt` y `sitemap.xml`: para los buscadores.
+- La versión segura la fuerza Cloudflare: «Usar siempre HTTPS» está activado en omlab.es (SSL/TLS → Certificados de perímetro) desde el 31-12-2026. En GitHub Pages no se puede activar mientras Cloudflare esté delante, y no hay que activarlo allí: los dos a la vez pueden dejar la web dando vueltas.
 - Al cambiar `estilo.css`, `cielo.js` o `web.js`, subir el número `?v=` en todas las páginas y volver a generar los idiomas: Cloudflare guarda la versión anterior cuatro horas.
 - `audio/`: muestras de las dos voces. Las de otro idioma acaban en su código (`muestra-emma-en.mp3`) y las hay para todos los idiomas de la web. Si a un idioma le faltan, usa las españolas; basta con añadir los archivos y volver a generar las páginas.
 - Con «Reducir movimiento» no hay desplazamientos: el cielo cambia con un fundido.
@@ -59,7 +60,6 @@ Lo que se sube a la rama `main` se publica solo en uno o dos minutos.
 ## Pendiente
 
 - Poner el enlace real de la app en el App Store (dos sitios en `index.html` y dos en `app.html`; ahora apunta a la portada).
-- Forzar la versión segura: `http://www.omlab.es` responde sin saltar a `https://`. Se arregla en Cloudflare (SSL/TLS → Edge Certificates → «Always Use HTTPS»); en GitHub Pages no se puede activar mientras Cloudflare esté delante (comprobado el 31-12-2026).
 - Quitar la línea `noindex` de las páginas (y volver a generar los idiomas) cuando la app esté publicada.
 - La portada lleva ya el botón de Google Play, que apunta a la portada de la tienda, y la web presenta las dos apps como ya publicadas (Kike, 29-12-2026). Cuando salga la de Android: poner el enlace real (dos sitios en `index.html` y dos en `app.html`).
 
