@@ -38,7 +38,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="stylesheet" href="estilo.css?v=46">
+<link rel="stylesheet" href="estilo.css?v=47">
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="letra/inter.woff2" crossorigin>
 </head>
@@ -383,6 +383,13 @@
   <p class="nota">En Android, igual, con la misma cuenta de Google.</p>
 </section>
 
+<section class="sol" aria-label="Un amanecer cada día">
+  <div class="estrellas" aria-hidden="true"></div>
+  <div class="mar" aria-hidden="true"></div>
+  <p class="frase">Ocho semanas.<br>Un amanecer cada día.</p>
+  <div class="disco" aria-hidden="true"></div>
+</section>
+
 <section class="bloque gris" id="descargar">
   <h2>Tu momento es ahora.</h2>
   <p class="entrada">Empieza por diez minutos.</p>
@@ -404,6 +411,9 @@
 </footer>
 <script defer src="riel.js?v=2"></script>
 <script defer src="app.js?v=6"></script>
+<script defer src="lib/gsap.min.js?v=3.15.1"></script>
+<script defer src="lib/ScrollTrigger.min.js?v=3.15.1"></script>
+<script defer src="movimiento.js?v=1"></script>
 <script defer src="idioma.js?v=3"></script>
 <script defer src="cookies.js?v=7"></script>
 </body>
