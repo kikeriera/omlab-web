@@ -155,6 +155,6 @@ Al añadir un aparato o cambiar un requisito, revisar a la vez `app.html`, `desc
 - `img/medalla-N-oro.svg` y `medalla-N-plata.svg` son las etapas de El camino, con el mismo dibujo que `IconoEtapa` en la app (`Camino.swift`). La novena es siempre de oro. Si cambia allí, cambiarlo aquí.
 - La calle, la ropa, la bolsa y la acreditación están solo en el manual, no en la web (Kike, 31-12-2026).
 - Las traducciones del eslogan que hay en `idiomas/` son las oficiales (Kike, 31-12-2026): no cambiarlas.
-- «Los tres miedos» (`#miedos`) son textos de Kike y van sin enlace hasta nueva orden (31-12-2026). La cita que los acompaña en el manual no va en la web hasta confirmarla.
+- «Los tres miedos» (`#miedos`) son textos de Kike y van sin enlace hasta nueva orden (31-12-2026). La cita del Dr. José Luis Marín la ha validado Kike.
 - `img/icono-tele.svg` es el icono real del Apple TV, con el logotipo entero (1280×768). También va en `omlab-icono.zip`.
 - Los símbolos de Apple (SF Symbols) no se dibujan aquí: su licencia no lo permite.
