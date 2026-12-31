@@ -1002,5 +1002,9 @@
  "Semana 6 · 4 días seguidos": "Week 6 · 4 days in a row",
  "Invitar a un amigo": "Invite a friend",
  "Solo os veis si los dos aceptáis": "You only see each other if you both agree",
- "<tspan x=\"20\" dy=\"0\">Tus amigos solo ven tu nombre, tu semana, tus etapas del</tspan><tspan x=\"20\" dy=\"16\">camino, tus días seguidos y el último día que practicaste.</tspan><tspan x=\"20\" dy=\"16\">Puedes dejar de compartir cuando quieras en Ajustes.</tspan>": "<tspan x=\"20\" dy=\"0\">Your friends only see your name, your week, your stages of</tspan><tspan x=\"20\" dy=\"16\">the path, your days in a row, and the last day you</tspan><tspan x=\"20\" dy=\"16\">practiced. You can stop sharing at any time in Settings.</tspan>"
+ "<tspan x=\"20\" dy=\"0\">Tus amigos solo ven tu nombre, tu semana, tus etapas del</tspan><tspan x=\"20\" dy=\"16\">camino, tus días seguidos y el último día que practicaste.</tspan><tspan x=\"20\" dy=\"16\">Puedes dejar de compartir cuando quieras en Ajustes.</tspan>": "<tspan x=\"20\" dy=\"0\">Your friends only see your name, your week, your stages of</tspan><tspan x=\"20\" dy=\"16\">the path, your days in a row, and the last day you</tspan><tspan x=\"20\" dy=\"16\">practiced. You can stop sharing at any time in Settings.</tspan>",
+ "AirPlay, iPhone, iPad, Mac, Apple Watch, Apple TV y Apple Vision Pro son marcas comerciales de Apple Inc. Las demás marcas son de sus propietarios.": "AirPlay, iPhone, iPad, Mac, Apple Watch, Apple TV, and Apple Vision Pro are trademarks of Apple Inc. All other trademarks belong to their respective owners.",
+ "Visor": "Headset",
+ "Apple Vision Pro con visionOS 26 o posterior.": "Apple Vision Pro with visionOS 26 or later.",
+ "La app se abre en una ventana y, si lo pides, el amanecer te rodea mientras meditas.": "The app opens in a window and, if you ask, the sunrise surrounds you while you meditate."
 }
