@@ -3,7 +3,7 @@
 (function () {
   var panel = document.querySelector(".panel.gira");
   if (!panel) return;
-  var items = Array.prototype.slice.call(panel.querySelectorAll("details")), fotos = panel.querySelectorAll(".visor img");
+  var items = Array.prototype.slice.call(panel.querySelectorAll("details")), fotos = panel.querySelectorAll(".visor > *");
   function foto(n) { Array.prototype.forEach.call(fotos, function (f, k) { f.classList.toggle("ve", k === n); }); }
   if (!window.gsap || !window.ScrollTrigger || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     items.forEach(function (d, n) { d.addEventListener("toggle", function () { if (d.open) foto(n); }); });
@@ -86,7 +86,7 @@
 
   // 2. Titulares y fichas entran con suavidad al asomar, una sola vez.
   var entran = todas(".bloque:not(.portada-app):not(#compra-universal) > h2, .bloque > .fila-titulo, .bloque:not(.portada-app):not(#compra-universal) > .entrada, .bloque > .sobre, .pareja > .ficha-app, .bloque > .lugares, .valores li")
-    .filter(function (e) { return !e.querySelector(".pantalla:not(.simple), .riel, img.alto:not(.simple), img.ancha:not(.tv)"); }); // los marcos de Apple no se mueven
+    .filter(function (e) { return !e.querySelector(".pantalla:not(.simple), .riel, .alto:not(.simple), .ancha:not(.tv)"); }); // los marcos de Apple no se mueven
   gsap.set(entran, { opacity: 0, y: 36 });
   ScrollTrigger.batch(entran, { start: "top 88%", once: true, onEnter: function (v) {
     gsap.to(v, { opacity: 1, y: 0, duration: .9, ease: "power3.out", stagger: .12, overwrite: true, clearProps: "transform" });

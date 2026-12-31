@@ -111,12 +111,17 @@ Array.prototype.forEach.call(document.querySelectorAll(".carrusel"), function (l
   });
 
   // La tele es un dibujo: sus pestañas y botones se ajustan al largo del texto de cada idioma.
-  var tele = document.querySelector("svg.tv");
+  var tele = document.getElementById("tv-hoy");
+  var medida = document.createElement("canvas").getContext("2d");
   var ajusta = function () {
     var x = 0, anchos = [], pest = tele.querySelectorAll("[data-pest]"), bot = tele.querySelectorAll("[data-boton]");
-    var ancho = function (g, margen) { var t = g.querySelector("text"); if (!t.getComputedTextLength()) x = NaN; return +t.getAttribute("x") - +g.dataset[margen === 35 ? "pest" : "boton"] + t.getComputedTextLength() + margen; };
+    // Se mide con un lienzo y no con el texto pintado: así vale aunque la tele esté escondida o se enseñe una copia.
+    var ancho = function (g, margen) {
+      var t = g.querySelector("text"), c = g.closest("[font-size]");
+      medida.font = (c.getAttribute("font-weight") || 400) + " " + c.getAttribute("font-size") + "px Inter, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif";
+      return +t.getAttribute("x") - +g.dataset[margen === 35 ? "pest" : "boton"] + medida.measureText(t.textContent).width + margen;
+    };
     Array.prototype.forEach.call(pest, function (g) { anchos.push(ancho(g, 35)); x += anchos[anchos.length - 1]; });
-    if (!x) return; // escondida: aún no se puede medir
     var ini = 960 - x / 2, pon = function (q, a) { var e = tele.querySelector('[data-tv="' + q + '"]'); for (var k in a) e.setAttribute(k, a[k]); };
     pon("barra", { x: ini - 5, width: x + 10 }); pon("activa", { x: ini, width: anchos[0] }); pon("sombra", { cx: ini + anchos[0] / 2 });
     Array.prototype.forEach.call(pest, function (g, i) { g.setAttribute("transform", "translate(" + (ini - g.dataset.pest) + " 0)"); ini += anchos[i]; });
@@ -131,7 +136,10 @@ Array.prototype.forEach.call(document.querySelectorAll(".carrusel"), function (l
   };
   if (tele && tele.querySelector("[data-pest]")) {
     ajusta();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusta);
+    if (document.fonts && document.fonts.load) {
+      // El lienzo no pide la letra por sí solo: se pide aquí y se vuelve a medir cuando llega.
+      Promise.all([document.fonts.load("700 26px Inter"), document.fonts.load("500 26px Inter"), document.fonts.ready]).then(ajusta, ajusta);
+    }
     document.addEventListener("click", function () { setTimeout(ajusta, 0); });
   }
 
@@ -157,6 +165,6 @@ Array.prototype.forEach.call(document.querySelectorAll(".carrusel"), function (l
   };
   if (ipad && lienzo) {
     coloca();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(coloca);
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("500 15px Inter"), document.fonts.load("600 15px Inter"), document.fonts.ready]).then(coloca, coloca);
   }
 })();
