@@ -186,8 +186,16 @@
   // Cierre: el bloque queda en el centro de lo que se ve del cielo cuando el pie ya ha subido (Kike, 31-12-2026).
   var cierre = document.querySelector(".escena.final"), pie = document.querySelector(".pie");
   if (cierre && pie) {
-    var midePie = function () { cierre.style.setProperty("--pie", pie.offsetHeight + "px"); };
-    cierre.classList.add("centra"); midePie();
+    var bloque = cierre.querySelector(".contenido");
+    var midePie = function () {
+      // Si el bloque cabe en el cielo que queda sobre el pie, se centra ahí. Si no cabe (móviles), se centra en la
+      // sección a pantalla completa y sube con ella cuando llega el pie, para que no quede cortado.
+      cierre.classList.remove("centra", "pantalla");
+      var cielo = window.innerHeight - pie.offsetHeight;
+      cierre.style.setProperty("--pie", pie.offsetHeight + "px");
+      cierre.classList.add(bloque.offsetHeight + 24 <= cielo ? "centra" : "pantalla");
+    };
+    midePie();
     window.addEventListener("resize", midePie); window.addEventListener("load", midePie);
   }
 })();
