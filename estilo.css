@@ -799,7 +799,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .mk-mal .x6 { background: linear-gradient(90deg, #14101d, #6b2d2a 60%, #e0602a); }
 .mk-iconos { margin-top: clamp(28px, 4vw, 56px); display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: clamp(28px, 6vw, 80px); }
 .mk-iconos img { display: block; width: clamp(120px, 16vw, 200px); height: auto; margin: 0 auto; } .mk-iconos .cuadro { border-radius: 22.5%; } .mk-iconos .circulo { border-radius: 50%; }
-.mk-iconos .tele { display: grid; place-items: center; width: clamp(200px, 26vw, 334px); height: clamp(120px, 16vw, 200px); border-radius: 22px; overflow: hidden; background: linear-gradient(#2c2c2e, #111113); } .mk-iconos .tele img { width: clamp(120px, 16vw, 200px); height: clamp(120px, 16vw, 200px); }
+.mk-iconos .tele { width: clamp(200px, 26.67vw, 333px); border-radius: 22px; }
 .mk-iconos p { margin: 14px 0 0; color: #6e6e73; font-size: .9375rem; }
 
 .mk-colores { margin-top: clamp(28px, 4vw, 56px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-radius: 28px; overflow: hidden; text-align: left; }
@@ -814,7 +814,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .mk-tramos { margin-top: clamp(28px, 4vw, 56px); display: grid; grid-template-columns: repeat(5, 1fr); height: clamp(240px, 38vw, 460px); border-radius: 28px; overflow: hidden; }
 .mk-tramos i { background: radial-gradient(circle at 50% var(--y), #fff4d0 0 var(--r, 14px), transparent calc(var(--r, 14px) + 1px)), var(--f); } @media (max-width: 720px) { .mk-tramos i { --r: 9px; } }
 .t1 { --y: -20%; --f: linear-gradient(#0c0b10, #1a1a2c 72%, #060608 72%); } .t2 { --y: 66%; --f: linear-gradient(#1c1a30, #b9502a 72%, #17101c 72%, #060608); } .t3 { --y: 52%; --f: linear-gradient(#6b5a90, #d0955a 72%, #35304c 72%, #0c0b10); } .t4 { --y: 36%; --f: linear-gradient(#8cc0ea, #e2e6cc 72%, #3d86c0 72%, #2f74ae); } .t5 { --y: 18%; --f: linear-gradient(#5cb0f2, #a6d3f7 72%, #3d86c0 72%, #2f74ae); }
-.mk-medallas { margin: 28px auto 0; max-width: 860px; display: grid; grid-template-columns: repeat(9, 1fr); gap: clamp(8px, 1.4vw, 18px); } .mk-medallas img { width: 100%; height: auto; }
+.mk-par { display: flex; gap: 14px; margin-bottom: 8px; } .mk-par img { width: 88px; height: 88px; }
 .mk-fotos { margin-top: clamp(28px, 4vw, 56px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } .mk-fotos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px; }
 .mk-voces .mk-cara { width: 88px; height: 88px; border-radius: 50%; } .mk-voces .boton { margin-top: 6px; }
 .mk-sistema { margin: clamp(28px, 4vw, 56px) auto 0; max-width: 1000px; padding: 4px clamp(20px, 3vw, 36px); border-radius: 28px; background: #fff; text-align: left; }
@@ -834,6 +834,6 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
   .mk-mal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
   .mk-color { grid-column: span 3; min-height: 120px; padding: 16px; } .mk-color.gran { min-height: 200px; }
   .mk-fotos { grid-template-columns: minmax(0, 1fr); gap: 14px; } .mk-fotos img { border-radius: 22px; }
-  .mk-medallas { grid-template-columns: repeat(3, 1fr); max-width: 280px; }
+  .mk-par img { width: 72px; height: 72px; }
   #prensa .emp-lista div { flex-direction: column; gap: 4px; } #prensa .emp-lista dd { text-align: left; }
 }
