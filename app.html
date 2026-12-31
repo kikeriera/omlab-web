@@ -38,7 +38,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="stylesheet" href="estilo.css?v=47">
+<link rel="stylesheet" href="estilo.css?v=48">
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="letra/inter.woff2" crossorigin>
 </head>
@@ -323,19 +323,25 @@
 
 <section class="bloque" id="en-tu-vida" data-de="iphone">
   <h2>Encaja en tu vida.</h2>
-  <div class="panel">
+  <div class="panel gira">
     <div class="acordeon">
       <details name="encaja" open><summary><h3>Omlab y tu reloj</h3></summary>
-        <p>Omlab apunta tus minutos en la app Salud y te enseña el pulso medido en cada sesión. En Android, con Health Connect.</p>
-        <p><a href="compatibilidad.html">Ver los dispositivos compatibles</a></p></details>
+        <div class="dentro"><p>Omlab apunta tus minutos en la app Salud y te enseña el pulso medido en cada sesión. En Android, con Health Connect.</p>
+        <p><a href="compatibilidad.html">Ver los dispositivos compatibles</a></p></div><i class="avance" aria-hidden="true"></i></details>
       <details name="encaja"><summary><h3>Omlab y tu casa</h3></summary>
-        <p>Con AirPlay, escucha la sesión de tu iPhone en un altavoz o en la televisión.</p></details>
+        <div class="dentro"><p>Con AirPlay, escucha la sesión de tu iPhone en un altavoz o en la televisión.</p></div><i class="avance" aria-hidden="true"></i></details>
       <details name="encaja"><summary><h3>Omlab y tus amigos</h3></summary>
-        <p>Invita a quien quieras. Veréis el uno del otro el nombre, la semana del programa, las etapas del camino, los días seguidos y el último día de práctica. Nada más.</p></details>
+        <div class="dentro"><p>Invita a quien quieras. Veréis el uno del otro el nombre, la semana del programa, las etapas del camino, los días seguidos y el último día de práctica. Nada más.</p></div><i class="avance" aria-hidden="true"></i></details>
       <details name="encaja"><summary><h3>Omlab y tu familia</h3></summary>
-        <p>En iPhone, un solo pago vale para ti y hasta cinco personas de tu grupo de En Familia, cada una con su cuenta y su progreso.</p></details>
+        <div class="dentro"><p>En iPhone, un solo pago vale para ti y hasta cinco personas de tu grupo de En Familia, cada una con su cuenta y su progreso.</p></div><i class="avance" aria-hidden="true"></i></details>
     </div>
-    <img class="pantalla" src="img/programa.webp?v=3" srcset="img/programa-m.webp?v=3 420w, img/programa.webp?v=3 772w" sizes="(max-width: 720px) 60vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Pantalla del programa, con la lista de sesiones hechas.">
+    <div class="visor">
+      <img class="reloj ve" src="img/reloj-resumen.webp" srcset="img/reloj-resumen-m.webp 320w, img/reloj-resumen.webp 560w" sizes="(max-width: 720px) 62vw, 280px" width="560" height="880" loading="lazy" decoding="async" alt="El pulso medio de la sesión en el Apple Watch.">
+      <img class="foto" src="img/tele-salon.webp?v=2" srcset="img/tele-salon-m.webp?v=2 420w, img/tele-salon.webp?v=2 800w" sizes="(max-width: 720px) 62vw, 280px" width="800" height="800" loading="lazy" decoding="async" alt="Una mujer medita en el sofá del salón, con una sesión de Omlab en la tele.">
+      <img class="pantalla" src="img/camino.webp" srcset="img/camino-m.webp 420w, img/camino.webp 772w" sizes="(max-width: 720px) 62vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Pantalla de progreso, con las medallas del camino.">
+      <img class="pantalla" src="img/hoy.webp?v=2" srcset="img/hoy-m.webp?v=2 420w, img/hoy.webp?v=2 772w" sizes="(max-width: 720px) 62vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Pantalla Hoy, con la sesión del día y el botón Un respiro.">
+    </div>
+    <button type="button" class="pausa" aria-label="Pausar" data-parar="Pausar" data-escuchar="Reanudar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="r" d="M9 6.500v11l8.500-5.500z"/></svg></button>
   </div>
 </section>
 
@@ -413,7 +419,7 @@
 <script defer src="app.js?v=6"></script>
 <script defer src="lib/gsap.min.js?v=3.15.1"></script>
 <script defer src="lib/ScrollTrigger.min.js?v=3.15.1"></script>
-<script defer src="movimiento.js?v=1"></script>
+<script defer src="movimiento.js?v=3"></script>
 <script defer src="idioma.js?v=3"></script>
 <script defer src="cookies.js?v=7"></script>
 </body>

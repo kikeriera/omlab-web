@@ -1,3 +1,47 @@
+// Encaja en tu vida: los apartados se abren solos, uno tras otro, y la imagen cambia con ellos (Kike, 31-12-2026).
+// Lleva botón de pausa y se para fuera de la vista. Sin GSAP o con «Reducir movimiento» no avanza solo: se abre a mano.
+(function () {
+  var panel = document.querySelector(".panel.gira");
+  if (!panel) return;
+  var items = Array.prototype.slice.call(panel.querySelectorAll("details")), fotos = panel.querySelectorAll(".visor img");
+  function foto(n) { Array.prototype.forEach.call(fotos, function (f, k) { f.classList.toggle("ve", k === n); }); }
+  if (!window.gsap || !window.ScrollTrigger || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    items.forEach(function (d, n) { d.addEventListener("toggle", function () { if (d.open) foto(n); }); });
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+  Array.prototype.forEach.call(fotos, function (f) { f.loading = "eager"; });
+  var actual = 0, barra = null, parado = false, fuera = true, boton = panel.querySelector(".pausa");
+  items.forEach(function (d) { d.removeAttribute("name"); }); // lo de abrir uno y cerrar el otro lo lleva este código, para poder animarlo
+  function corre() {
+    if (barra) barra.kill();
+    items.forEach(function (d) { gsap.set(d.querySelector(".avance"), { scaleX: 0 }); });
+    barra = gsap.to(items[actual].querySelector(".avance"), { scaleX: 1, duration: 7, ease: "none", paused: parado || fuera,
+      onComplete: function () { abre((actual + 1) % items.length); } });
+  }
+  function abre(n) {
+    var sale = items[actual], entra = items[n];
+    if (sale !== entra) {
+      var c = sale.querySelector(".dentro");
+      gsap.to(c, { height: 0, opacity: 0, duration: .45, ease: "power2.inOut", overwrite: true, onComplete: function () { sale.open = false; gsap.set(c, { clearProps: "all" }); } });
+      entra.open = true;
+      gsap.fromTo(entra.querySelector(".dentro"), { height: 0, opacity: 0 }, { height: "auto", opacity: 1, duration: .55, ease: "power2.inOut", overwrite: true, clearProps: "height" });
+    }
+    actual = n; foto(n); corre();
+  }
+  items.forEach(function (d, n) {
+    d.querySelector("summary").addEventListener("click", function (e) { e.preventDefault(); abre(n); });
+  });
+  boton.hidden = false;
+  boton.addEventListener("click", function () {
+    parado = panel.classList.toggle("parado");
+    boton.setAttribute("aria-label", parado ? boton.dataset.escuchar : boton.dataset.parar);
+    if (barra) barra.paused(parado || fuera);
+  });
+  ScrollTrigger.create({ trigger: panel, start: "top 85%", end: "bottom 15%", onToggle: function (t) { fuera = !t.isActive; if (barra) barra.paused(parado || fuera); } });
+  corre();
+})();
+
 // Página App: movimiento al bajar, con GSAP (Kike, 31-12-2026). Sin GSAP, o con «Reducir movimiento», la página se queda quieta y entera.
 (function () {
   if (!window.gsap || !window.ScrollTrigger || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -18,19 +62,38 @@
     document.getElementById("funciones").classList.add("apila");
     coloca();
     ScrollTrigger.addEventListener("refreshInit", coloca);
-    pila.forEach(function (c, n) {
-      if (!pila[n + 1]) return;
-      gsap.to(c, { scale: .94, opacity: .5, transformOrigin: "50% 0%", ease: "none",
-        scrollTrigger: { trigger: pila[n + 1], start: "top 90%", end: "top 20%", scrub: true } });
-    });
+    // Los marcos de iPhone no se encogen ni se apagan (normas de Apple): la tarjeta de debajo se queda como está.
   }
 
   // 2. Titulares y fichas entran con suavidad al asomar, una sola vez.
-  var entran = todas(".bloque:not(.portada-app) > h2, .bloque > .fila-titulo, .bloque:not(.portada-app) > .entrada, .bloque > .sobre, .pareja > .ficha-app, .bloque > .lugares, .bloque > .panel:not(.recorrido), .valores li, .familia");
+  var entran = todas(".bloque:not(.portada-app):not(#compra-universal) > h2, .bloque > .fila-titulo, .bloque:not(.portada-app):not(#compra-universal) > .entrada, .bloque > .sobre, .pareja > .ficha-app, .bloque > .lugares, .valores li")
+    .filter(function (e) { return !e.querySelector(".pantalla:not(.simple), .riel, img.alto:not(.simple), img.ancha:not(.tv)"); }); // los marcos de Apple no se mueven
   gsap.set(entran, { opacity: 0, y: 36 });
   ScrollTrigger.batch(entran, { start: "top 88%", once: true, onEnter: function (v) {
     gsap.to(v, { opacity: 1, y: 0, duration: .9, ease: "power3.out", stagger: .12, overwrite: true, clearProps: "transform" });
   } });
+
+  // 2b. Un solo pago: se empieza dentro del sol de la tele, a pantalla completa, y al bajar la cámara se aleja
+  // hasta dejar la tele en su sitio, con el título y los demás aparatos alrededor. Solo se mueve la tele, que es un dibujo propio.
+  var pago = document.getElementById("compra-universal"), tele = pago && pago.querySelector(".familia .tv");
+  if (tele) {
+    var SOL = { x: .4997, y: .3566, r: .046 }, lejos = 1, paso = { t: 0 };
+    pago.classList.add("lejos");
+    var mide = function () {
+      gsap.set(tele, { scale: 1 });
+      var r = tele.getBoundingClientRect(), p = pago.getBoundingClientRect();
+      // Donde queda el sol en la ventana cuando la sección está fija arriba, y cuánto hay hasta la esquina más lejana.
+      var sx = r.left + r.width * SOL.x, sy = r.top - p.top + r.height * SOL.y;
+      var d = Math.hypot(Math.max(sx, window.innerWidth - sx), Math.max(sy, window.innerHeight - sy));
+      lejos = Math.max(1, d / (r.width * SOL.r));
+      pon();
+    };
+    var pon = function () { gsap.set(tele, { scale: Math.pow(lejos, 1 - paso.t), transformOrigin: SOL.x * 100 + "% " + SOL.y * 100 + "%" }); };
+    mide();
+    ScrollTrigger.addEventListener("refresh", mide);
+    gsap.to(paso, { t: 1, ease: "power1.inOut", onUpdate: pon,
+      scrollTrigger: { trigger: pago, start: "top top", end: "+=260%", pin: true, scrub: .6 } });
+  }
 
   // 3. El sol: la noche se queda fija y el sol crece desde el centro hasta ser el fondo de lo que viene.
   var sol = document.querySelector(".sol");

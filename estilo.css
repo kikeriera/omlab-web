@@ -567,3 +567,20 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .sol .disco { position: relative; z-index: 1; width: clamp(72px, 12vmin, 132px); aspect-ratio: 1; border-radius: 50%; background: #ffe7a3; box-shadow: 0 0 60px 12px rgba(255, 214, 130, .35); will-change: transform; }
 .sol .estrellas { position: absolute; inset: 0 0 34%; opacity: .8; background-image: radial-gradient(1.5px 1.5px at 12% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 27% 48%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 44% 14%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 61% 36%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 78% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 90% 52%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 6% 64%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 70% 70%, #fff 50%, transparent 51%); }
 .sol .mar { position: absolute; inset: 70% 0 0; background: linear-gradient(rgba(255, 190, 120, .16), transparent 40%); }
+
+/* Encaja en tu vida: apartados que se abren solos, con su línea de avance y una imagen para cada uno. */
+.panel.gira { position: relative; }
+.gira details { position: relative; }
+.gira .dentro { overflow: hidden; }
+.gira .avance { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #1d1d1f; transform: scaleX(0); transform-origin: 0 50%; }
+.visor { position: relative; width: min(280px, 62vw); aspect-ratio: 772 / 1579; }
+.visor img { position: absolute; inset: 0; margin: auto; width: 100%; height: auto; opacity: 0; transition: opacity .6s ease; }
+.visor img.ve { opacity: 1; }
+.visor .reloj { width: 60%; }
+.visor .foto { border-radius: 24px; }
+@media (max-width: 820px) { .panel.gira { padding-bottom: 84px; } }
+@media (prefers-reduced-motion: reduce) { .visor img { transition: none; } }
+
+/* Un solo pago: la tele empieza enorme, vista desde dentro de su sol, y se aleja (movimiento.js). */
+#compra-universal.lejos { overflow: hidden; overflow: clip; min-height: 100vh; min-height: 100svh; box-sizing: border-box; }
+.lejos .familia .tv { position: relative; z-index: 2; will-change: transform; }

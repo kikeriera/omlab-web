@@ -147,6 +147,21 @@
       gsap.from(piezas, { opacity: 0, y: 36, duration: 0.9, ease: "power3.out", stagger: 0.07, delay: 0.35, scrollTrigger: disparo });
     });
 
+    // Las cifras del método cuentan hasta su número al asomar.
+    document.querySelectorAll(".cifras dt").forEach(function (dt) {
+      var fin = parseInt(dt.textContent, 10), o = { v: 0 };
+      if (!fin) return;
+      dt.style.fontVariantNumeric = "tabular-nums";
+      gsap.to(o, { v: fin, duration: 1.8, ease: "power2.out", delay: 0.5, scrollTrigger: { trigger: dt, start: "top 85%", once: true },
+        onStart: function () { dt.textContent = "0"; }, onUpdate: function () { dt.textContent = Math.round(o.v); } });
+    });
+
+    // Al seguir bajando, el texto de cada escena se deshace en el cielo. Las escenas con teléfono y el cierre se quedan como están.
+    escenas.forEach(function (esc) {
+      if (esc.classList.contains("larga") || esc.classList.contains("final") || esc.querySelector(".pantalla")) return;
+      gsap.to(esc.querySelector(".contenido"), { opacity: 0, y: -56, ease: "none", scrollTrigger: { trigger: esc, start: "center 36%", end: "center 6%", scrub: true } });
+    });
+
     gsap.to(".baja span", { y: 6, duration: 1.1, ease: "sine.inOut", repeat: -1, yoyo: true });
     gsap.to(".baja", { opacity: 0, scrollTrigger: { trigger: "#inicio", start: "top top", end: "30% top", scrub: true } });
   }
