@@ -132,3 +132,7 @@ Sexta tanda (31-12-2026): lo que se mueve también es vector. El amanecer del te
 ## Página no encontrada
 
 GitHub Pages enseña `404.html` en cualquier dirección que no existe, también dentro de `/en/`, `/fr/`… Lleva `<base href="/">` para que todo cargue desde cualquier profundidad y, si toca otro idioma, pasa a `/en/404.html`, `/fr/404.html`… Se traduce con `generar.py` como las demás, pero no va en el mapa del sitio y su `noindex` se queda también al lanzar.
+
+## Licencias para empresas
+
+`empresas.html` (31-12-2026, Kike) dice que la app es gratis para el equipo hasta el 31-3-2027 y da los precios desde el 1-4-2027, por persona y con IVA: 1 a 9, 19,99 €; 10 a 49, 15,99 €; 50 a 199, 12,99 €; 200 o más, 9,99 €. El 1-4-2027 hay que quitar la sección de la oferta gratis. No explica cómo se activa la app en cada empleado hasta que Apple y Google confirmen la vía.

@@ -1051,5 +1051,20 @@
  "No encontramos esta página.": "Non troviamo questa pagina.",
  "Puede que haya cambiado de sitio. Vuelve al inicio, como se vuelve a la respiración.": "Forse ha cambiato indirizzo. Torna all’inizio, come si torna al respiro.",
  "<a class=\"boton lleno\" href=\"./\">Volver al inicio</a>": "<a class=\"boton lleno\" href=\"./\">Torna all’inizio</a>",
- "<a href=\"app.html\">Conocer la app</a>": "<a href=\"app.html\">Scopri l’app</a>"
+ "<a href=\"app.html\">Conocer la app</a>": "<a href=\"app.html\">Scopri l’app</a>",
+ "Gratis para tu equipo hasta el 31 de marzo.": "Gratis per il tuo team fino al 31 marzo.",
+ "Quien descargue Omlab hasta ese día de 2027 tiene el programa completo gratis para siempre. No importa cuántas personas seáis. En Android hay que abrir la app al menos una vez en ese plazo.": "Chi scarica Omlab entro quel giorno del 2027 ha il programma completo gratis per sempre, in quanti siate non importa. Su Android bisogna aprire l’app almeno una volta entro quella data.",
+ "<a class=\"boton lleno\" href=\"app.html#descargar\">Descargar la app</a>": "<a class=\"boton lleno\" href=\"app.html#descargar\">Scarica l’app</a>",
+ "Después, cuantos más seáis, menos cuesta.": "Poi, più siete, meno costa.",
+ "Desde el 1 de abril de 2027. Un solo pago por persona, sin suscripción y con factura.": "Dal 1º aprile 2027. Un solo pagamento a persona, senza abbonamento e con fattura.",
+ "1 a 9 personas": "Da 1 a 9 persone",
+ "10 a 49 personas": "Da 10 a 49 persone",
+ "50 a 199 personas": "Da 50 a 199 persone",
+ "200 personas o más": "200 persone o più",
+ "19,99 € cada una": "19,99 € a persona",
+ "15,99 € cada una": "15,99 € a persona",
+ "12,99 € cada una": "12,99 € a persona",
+ "9,99 € cada una": "9,99 € a persona",
+ "Precios con IVA incluido. Si alguien se va de la empresa, se queda con la app.": "Prezzi IVA inclusa. Chi lascia l’azienda tiene l’app.",
+ "Dinos cuántas personas sois y te preparamos un presupuesto.": "Dicci in quanti siete e ti prepariamo un preventivo."
 }

@@ -1051,5 +1051,20 @@
  "No encontramos esta página.": "Não encontramos esta página.",
  "Puede que haya cambiado de sitio. Vuelve al inicio, como se vuelve a la respiración.": "Talvez ela tenha mudado de lugar. Volte ao início, como se volta à respiração.",
  "<a class=\"boton lleno\" href=\"./\">Volver al inicio</a>": "<a class=\"boton lleno\" href=\"./\">Voltar ao início</a>",
- "<a href=\"app.html\">Conocer la app</a>": "<a href=\"app.html\">Conhecer o app</a>"
+ "<a href=\"app.html\">Conocer la app</a>": "<a href=\"app.html\">Conhecer o app</a>",
+ "Gratis para tu equipo hasta el 31 de marzo.": "Grátis para a sua equipe até 31 de março.",
+ "Quien descargue Omlab hasta ese día de 2027 tiene el programa completo gratis para siempre. No importa cuántas personas seáis. En Android hay que abrir la app al menos una vez en ese plazo.": "Quem baixar o Omlab até esse dia de 2027 tem o programa completo grátis para sempre, não importa quantas pessoas sejam. No Android, é preciso abrir o app pelo menos uma vez nesse prazo.",
+ "<a class=\"boton lleno\" href=\"app.html#descargar\">Descargar la app</a>": "<a class=\"boton lleno\" href=\"app.html#descargar\">Baixar o app</a>",
+ "Después, cuantos más seáis, menos cuesta.": "Depois, quanto mais pessoas, menos custa.",
+ "Desde el 1 de abril de 2027. Un solo pago por persona, sin suscripción y con factura.": "A partir de 1º de abril de 2027. Um único pagamento por pessoa, sem assinatura e com nota fiscal.",
+ "1 a 9 personas": "1 a 9 pessoas",
+ "10 a 49 personas": "10 a 49 pessoas",
+ "50 a 199 personas": "50 a 199 pessoas",
+ "200 personas o más": "200 pessoas ou mais",
+ "19,99 € cada una": "€ 19,99 cada",
+ "15,99 € cada una": "€ 15,99 cada",
+ "12,99 € cada una": "€ 12,99 cada",
+ "9,99 € cada una": "€ 9,99 cada",
+ "Precios con IVA incluido. Si alguien se va de la empresa, se queda con la app.": "Preços com IVA incluído. Quem sai da empresa fica com o app.",
+ "Dinos cuántas personas sois y te preparamos un presupuesto.": "Diga quantas pessoas são e preparamos um orçamento."
 }

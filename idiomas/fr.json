@@ -1051,5 +1051,20 @@
  "No encontramos esta página.": "Cette page est introuvable.",
  "Puede que haya cambiado de sitio. Vuelve al inicio, como se vuelve a la respiración.": "Elle a peut-être changé d’adresse. Revenez à l’accueil, comme on revient à la respiration.",
  "<a class=\"boton lleno\" href=\"./\">Volver al inicio</a>": "<a class=\"boton lleno\" href=\"./\">Retour à l’accueil</a>",
- "<a href=\"app.html\">Conocer la app</a>": "<a href=\"app.html\">Découvrir l’app</a>"
+ "<a href=\"app.html\">Conocer la app</a>": "<a href=\"app.html\">Découvrir l’app</a>",
+ "Gratis para tu equipo hasta el 31 de marzo.": "Gratuit pour votre équipe jusqu’au 31 mars.",
+ "Quien descargue Omlab hasta ese día de 2027 tiene el programa completo gratis para siempre. No importa cuántas personas seáis. En Android hay que abrir la app al menos una vez en ese plazo.": "Toute personne qui télécharge Omlab jusqu’à cette date en 2027 dispose du programme complet gratuitement pour toujours, quel que soit votre nombre. Sur Android, il faut ouvrir l’app au moins une fois pendant cette période.",
+ "<a class=\"boton lleno\" href=\"app.html#descargar\">Descargar la app</a>": "<a class=\"boton lleno\" href=\"app.html#descargar\">Télécharger l’app</a>",
+ "Después, cuantos más seáis, menos cuesta.": "Ensuite, plus vous êtes nombreux, moins c’est cher.",
+ "Desde el 1 de abril de 2027. Un solo pago por persona, sin suscripción y con factura.": "À partir du 1er avril 2027. Un seul paiement par personne, sans abonnement et avec facture.",
+ "1 a 9 personas": "1 à 9 personnes",
+ "10 a 49 personas": "10 à 49 personnes",
+ "50 a 199 personas": "50 à 199 personnes",
+ "200 personas o más": "200 personnes ou plus",
+ "19,99 € cada una": "19,99 € par personne",
+ "15,99 € cada una": "15,99 € par personne",
+ "12,99 € cada una": "12,99 € par personne",
+ "9,99 € cada una": "9,99 € par personne",
+ "Precios con IVA incluido. Si alguien se va de la empresa, se queda con la app.": "Prix TVA comprise. Si quelqu’un quitte l’entreprise, il garde l’app.",
+ "Dinos cuántas personas sois y te preparamos un presupuesto.": "Dites-nous combien vous êtes et nous vous préparons un devis."
 }
