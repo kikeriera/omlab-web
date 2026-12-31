@@ -173,5 +173,12 @@
     var e = lee();
     if (e) carga(e); else abre(false);
   }
+  // Con permiso para medir, se apunta cada toque en una tienda o en «Descargar»: qué botón y en qué página.
+  document.addEventListener("click", function (x) {
+    var a = cargado && x.target.closest && x.target.closest(".tiendas a, a[href$='#descargar']");
+    if (!a) return;
+    var t = a.host.indexOf("apple") >= 0 ? "app_store" : a.host.indexOf("google") >= 0 ? "google_play" : "boton_descargar";
+    gtag("event", "descarga", { tienda: t, pagina: location.pathname });
+  });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", empieza); else empieza();
 })();

@@ -40,6 +40,7 @@ function abanico(a) {
   });
   menu.hidden = false;
   elige(0);
+  document.documentElement.classList.add("listo"); // desde aquí manda el atributo hidden
 })();
 // Las flechas de cada carrusel. Sin ellas se desliza igual, con el dedo o con el teclado.
 Array.prototype.forEach.call(document.querySelectorAll(".carrusel"), function (lista) {

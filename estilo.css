@@ -369,6 +369,9 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 /* Menú por dispositivo: una barra redondeada con la opción elegida en negro (Kike, 30-12-2026). */
 .menu-dispositivos { padding: 16px 12px; background: #f5f5f7; }
 .menu-dispositivos[hidden], .dispositivo[hidden] { display: none; }
+/* Hasta que app.js toma el mando, el estado de partida lo pone la hoja de estilos (sin saltos al cargar). */
+.con-js:not(.listo) .menu-dispositivos[hidden] { display: block; }
+.con-js:not(.listo) .dispositivo ~ .dispositivo, .con-js:not(.listo) [data-de]:not([data-de~="iphone"]) { display: none; }
 .pastilla { position: relative; display: flex; width: fit-content; max-width: 100%; margin: 0 auto; padding: 5px; border-radius: 999px; background: #e8e8ed; overflow-x: auto; scrollbar-width: none; }
 .pastilla::-webkit-scrollbar { display: none; }
 .pastilla button { flex: none; min-height: 44px; padding: 8px 20px; border: 0; border-radius: 999px; background: none; color: #1d1d1f; font: inherit; font-size: 1.0625rem; cursor: pointer; }

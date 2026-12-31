@@ -38,7 +38,9 @@
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
-<link rel="stylesheet" href="../estilo.css?v=55">
+<link rel="stylesheet" href="../estilo.css?v=56">
+<!-- Antes de pintar: con JavaScript, la página App nace ya con el menú y solo el iPhone, para que no salte al cargar. -->
+<script>document.documentElement.className+=" con-js"</script>
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="../letra/inter.woff2" crossorigin>
 </head>
@@ -68,7 +70,7 @@
   <div class="abanico">
     <img class="pantalla izq" src="../img/programa-pt.webp?v=3" srcset="../img/programa-pt-m.webp?v=3 420w, ../img/programa-pt.webp?v=3 772w" sizes="(max-width: 720px) 34vw, 300px" width="772" height="1579" decoding="async" alt="A tela do programa, com a lista de sessões concluídas.">
     <img class="pantalla der" src="../img/progreso-pt.webp?v=3" srcset="../img/progreso-pt-m.webp?v=3 420w, ../img/progreso-pt.webp?v=3 772w" sizes="(max-width: 720px) 34vw, 300px" width="772" height="1579" decoding="async" alt="A tela de progresso, com as etapas do caminho conquistadas.">
-    <img class="pantalla centro" src="../img/hoy-pt.webp?v=2" srcset="../img/hoy-pt-m.webp?v=2 420w, ../img/hoy-pt.webp?v=2 772w" sizes="(max-width: 720px) 34vw, 300px" width="772" height="1579" decoding="async" alt="A tela Hoje, com a sessão do dia e o botão Um respiro.">
+    <img class="pantalla centro" fetchpriority="high" src="../img/hoy-pt.webp?v=2" srcset="../img/hoy-pt-m.webp?v=2 420w, ../img/hoy-pt.webp?v=2 772w" sizes="(max-width: 720px) 34vw, 300px" width="772" height="1579" decoding="async" alt="A tela Hoje, com a sessão do dia e o botão Um respiro.">
   </div>
   </div>
   <div class="dispositivo" role="tabpanel" id="d-ipad" aria-labelledby="m-ipad">
@@ -254,8 +256,8 @@
   <p>AirPlay, iPhone, iPad, Mac, Apple Watch e Apple TV são marcas comerciais da Apple Inc. App Store é uma marca de serviço da Apple Inc. Google Play e o logotipo do Google Play são marcas comerciais da Google LLC.</p>
 </footer>
 <script defer src="../riel.js?v=2"></script>
-<script defer src="../app.js?v=4"></script>
+<script defer src="../app.js?v=7"></script>
 <script defer src="../idioma.js?v=3"></script>
-<script defer src="../cookies.js?v=7"></script>
+<script defer src="../cookies.js?v=8"></script>
 </body>
 </html>

@@ -38,7 +38,9 @@
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
-<link rel="stylesheet" href="../estilo.css?v=55">
+<link rel="stylesheet" href="../estilo.css?v=56">
+<!-- Antes de pintar: con JavaScript, la página App nace ya con el menú y solo el iPhone, para que no salte al cargar. -->
+<script>document.documentElement.className+=" con-js"</script>
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="../letra/inter.woff2" crossorigin>
 </head>
@@ -68,7 +70,7 @@
   <div class="abanico">
     <img class="pantalla izq" src="../img/programa-en.webp?v=3" srcset="../img/programa-en-m.webp?v=3 420w, ../img/programa-en.webp?v=3 772w" sizes="(max-width: 720px) 34vw, 300px" width="772" height="1579" decoding="async" alt="The program screen, with a list of completed sessions.">
     <img class="pantalla der" src="../img/progreso-en.webp?v=3" srcset="../img/progreso-en-m.webp?v=3 420w, ../img/progreso-en.webp?v=3 772w" sizes="(max-width: 720px) 34vw, 300px" width="772" height="1579" decoding="async" alt="The progress screen, with the stages of the path achieved so far.">
-    <img class="pantalla centro" src="../img/hoy-en.webp?v=2" srcset="../img/hoy-en-m.webp?v=2 420w, ../img/hoy-en.webp?v=2 772w" sizes="(max-width: 720px) 34vw, 300px" width="772" height="1579" decoding="async" alt="The Today screen, with the session of the day and the “A breather” button.">
+    <img class="pantalla centro" fetchpriority="high" src="../img/hoy-en.webp?v=2" srcset="../img/hoy-en-m.webp?v=2 420w, ../img/hoy-en.webp?v=2 772w" sizes="(max-width: 720px) 34vw, 300px" width="772" height="1579" decoding="async" alt="The Today screen, with the session of the day and the “A breather” button.">
   </div>
   </div>
   <div class="dispositivo" role="tabpanel" id="d-ipad" aria-labelledby="m-ipad">
@@ -254,8 +256,8 @@
   <p>AirPlay, iPhone, iPad, Mac, Apple Watch, and Apple TV are trademarks of Apple Inc. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </footer>
 <script defer src="../riel.js?v=2"></script>
-<script defer src="../app.js?v=4"></script>
+<script defer src="../app.js?v=7"></script>
 <script defer src="../idioma.js?v=3"></script>
-<script defer src="../cookies.js?v=7"></script>
+<script defer src="../cookies.js?v=8"></script>
 </body>
 </html>
