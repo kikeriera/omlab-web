@@ -589,8 +589,9 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .apila.ventana .recorrido { top: calc(12px + var(--n, 0) * 10px); height: calc(100vh - 76px); height: calc(100svh - 76px); overflow: hidden; align-content: start; }
 .apila.ventana .recorrido ~ .recorrido { margin-top: 0; }
 /* Dos fotografías: del metro al mar. La segunda aparece por un círculo que nace en el centro y crece al bajar (movimiento.js). */
-.sol { position: relative; overflow: hidden; display: grid; place-items: end center; min-height: 70vh; padding: 72px var(--margen) clamp(56px, 12vh, 120px); background: #111; color: #fff; text-align: center; }
-.sol.fijo { min-height: 100vh; min-height: 100svh; }
+.sol { position: relative; overflow: hidden; display: grid; place-items: end center; min-height: 70vh; padding: 72px var(--margen) clamp(72px, 16vh, 140px); background: #111; color: #fff; text-align: center; }
+/* El alto grande del móvil (con las barras del navegador escondidas): con el pequeño quedaba una franja blanca debajo. */
+.sol.fijo { min-height: 100vh; min-height: 100lvh; }
 .sol img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .sol .antes { object-position: 30% 35%; filter: brightness(.6); }
 .sol .despues { object-position: 55% 30%; clip-path: circle(0 at 50% 50%); }
