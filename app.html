@@ -38,7 +38,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="stylesheet" href="estilo.css?v=45">
+<link rel="stylesheet" href="estilo.css?v=46">
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="letra/inter.woff2" crossorigin>
 </head>
@@ -115,6 +115,7 @@
       <img class="ancha" src="img/ipad-ancho.webp" srcset="img/ipad-ancho-m.webp 760w, img/ipad-ancho.webp 1400w" sizes="(max-width: 720px) 80vw, 480px" width="1400" height="997" loading="lazy" decoding="async" alt="El progreso en un iPad en horizontal.">
     </div>
   </div>
+  <p class="ver-mas"><a href="#funciones" data-ir="iphone">Ver cada función en el iPhone</a></p>
 </section>
 
 <section class="bloque gris" data-de="mac">
@@ -129,6 +130,7 @@
       <div class="dato" aria-hidden="true"><b>3</b><span>MIN</span></div>
     </div>
   </div>
+  <p class="ver-mas"><a href="#funciones" data-ir="iphone">Ver cada función en el iPhone</a></p>
 </section>
 
 <section class="bloque gris" data-de="watch">
@@ -144,6 +146,7 @@
       <img class="foto" src="img/foto-mar.webp?v=4" srcset="img/foto-mar-m.webp?v=4 420w, img/foto-mar.webp?v=4 800w" sizes="(max-width: 720px) 90vw, 560px" width="800" height="800" loading="lazy" decoding="async" alt="Una mujer medita con auriculares frente al mar, con la ciudad al fondo.">
     </div>
   </div>
+  <p class="ver-mas"><a href="#funciones" data-ir="iphone">Ver cada función en el iPhone</a></p>
 </section>
 
 <section class="bloque gris" data-de="tv">
@@ -158,6 +161,7 @@
       <img class="ancha tv" src="img/tele-sesion.webp" srcset="img/tele-sesion-m.webp 720w, img/tele-sesion.webp 1360w" sizes="(max-width: 720px) 80vw, 480px" width="1360" height="765" loading="lazy" decoding="async" alt="Una sesión en marcha en el Apple TV.">
     </div>
   </div>
+  <p class="ver-mas"><a href="#funciones" data-ir="iphone">Ver cada función en el iPhone</a></p>
 </section>
 
 <section class="bloque gris" data-de="android">
@@ -188,6 +192,79 @@
       <li><img src="img/foto-movil.webp" srcset="img/foto-movil-m.webp 420w, img/foto-movil.webp 800w" sizes="(max-width: 720px) 280px, 440px" width="800" height="800" loading="lazy" decoding="async" alt="Una mano sostiene un móvil con una sesión de Omlab en marcha."></li>
     </ul>
     <button type="button" class="pausa" aria-label="Pausar" data-parar="Pausar" data-escuchar="Reanudar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="r" d="M9 6.500v11l8.500-5.500z"/></svg></button>
+  </div>
+</section>
+
+<section class="bloque" id="funciones" data-de="iphone android">
+  <h2>Cada función, de cerca.</h2>
+  <p class="entrada">Cuatro pestañas y un reproductor. Esto es todo lo que hay.</p>
+  <div class="panel recorrido">
+    <div>
+      <h3>Hoy</h3>
+      <ul>
+        <li><h4>La sesión del día</h4><p>Abres Omlab y ahí está. Tocas Empezar y no hay nada más que decidir.</p></li>
+        <li><h4>Seguir</h4><p>Si cierras una sesión a medias, continúa donde la dejaste.</p></li>
+        <li><h4>Un respiro</h4><p>Tres minutos guiados para un momento de agobio. Está siempre a mano.</p></li>
+        <li><h4>Tu avance</h4><p>Cuántas sesiones llevas y cómo va tu próxima medalla, de un vistazo.</p></li>
+      </ul>
+    </div>
+    <div class="vista"><img class="pantalla" data-de="iphone" src="img/hoy.webp?v=2" srcset="img/hoy-m.webp?v=2 420w, img/hoy.webp?v=2 772w" sizes="(max-width: 820px) 62vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Pantalla Hoy, con la sesión del día y el botón Un respiro."><img class="pantalla simple" data-de="android" src="img/android-hoy.webp" srcset="img/android-hoy-m.webp 420w, img/android-hoy.webp 720w" sizes="(max-width: 820px) 62vw, 280px" width="720" height="1515" loading="lazy" decoding="async" alt="Pantalla Hoy en Android, con la sesión del día."></div>
+  </div>
+  <div class="panel recorrido">
+    <div>
+      <h3>Sesión</h3>
+      <ul>
+        <li><h4>Una voz que se va callando</h4><p>Te dice dónde poner la atención. Semana a semana habla menos.</p></li>
+        <li><h4>Pausar y retroceder</h4><p>Vuelve quince segundos atrás si algo se te ha escapado. No se puede adelantar: el silencio es parte de la sesión.</p></li>
+        <li><h4>Con la pantalla apagada</h4><p>Bloquea el móvil y cierra los ojos. La sesión sigue sonando.</p></li>
+        <li data-de="iphone"><h4>Dónde suena</h4><p>En tus auriculares o, con AirPlay, en un altavoz o en la televisión.</p></li>
+        <li data-de="android"><h4>Dónde suena</h4><p>En tus auriculares o en un altavoz. Lo eliges sin salir de la sesión o en los controles del móvil.</p></li>
+        <li><h4>Quédate un momento</h4><p>Al terminar puedes apuntar lo que has notado. O nada.</p></li>
+      </ul>
+    </div>
+    <div class="vista"><img class="pantalla" data-de="iphone" src="img/sesion.webp" srcset="img/sesion-m.webp 420w, img/sesion.webp 772w" sizes="(max-width: 820px) 62vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Una sesión en marcha, con el amanecer de fondo."><img class="pantalla simple" data-de="android" src="img/android-reproductor.webp" srcset="img/android-reproductor-m.webp 420w, img/android-reproductor.webp 720w" sizes="(max-width: 820px) 62vw, 280px" width="720" height="1515" loading="lazy" decoding="async" alt="Una sesión en marcha en Android, con el amanecer de fondo."></div>
+  </div>
+  <div class="panel recorrido">
+    <div>
+      <h3>Programa</h3>
+      <ul>
+        <li><h4>Bienvenida</h4><p>Cuatro minutos para saber cómo sentarte y qué hacer cuando te distraes.</p></li>
+        <li><h4>56 sesiones</h4><p>Ocho semanas. Se abre una nueva cada día y puedes repetir las que ya has hecho.</p></li>
+        <li><h4>Silencios</h4><p>Al terminar el programa, 10, 15, 20 o 30 minutos sin guía.</p></li>
+        <li><h4>Temporizador</h4><p>También al terminar. Elige entre 5 minutos y 3 horas.</p></li>
+        <li><h4>Sin conexión</h4><p>Las voces se guardan en tu móvil. Después, no necesitas internet para meditar.</p></li>
+      </ul>
+    </div>
+    <div class="vista"><img class="pantalla" data-de="iphone" src="img/programa.webp?v=3" srcset="img/programa-m.webp?v=3 420w, img/programa.webp?v=3 772w" sizes="(max-width: 820px) 62vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Pantalla del programa, con la lista de sesiones hechas."><img class="pantalla simple" data-de="android" src="img/android-programa.webp" srcset="img/android-programa-m.webp 420w, img/android-programa.webp 720w" sizes="(max-width: 820px) 62vw, 280px" width="720" height="1515" loading="lazy" decoding="async" alt="Pantalla del programa en Android, con la lista de sesiones hechas."></div>
+  </div>
+  <div class="panel recorrido">
+    <div>
+      <h3>Progreso</h3>
+      <ul>
+        <li><h4>Tu tiempo</h4><p>El tiempo que has meditado, el calendario del mes y tus días seguidos.</p></li>
+        <li><h4>El camino</h4><p>Una medalla cada siete sesiones, con el nombre de una etapa de la meditación. Toca una y te la explica.</p></li>
+        <li><h4>Diario</h4><p>Todas tus notas, juntas. Solo las ves tú.</p></li>
+        <li><h4>Tu cambio</h4><p>Cinco preguntas antes de empezar y al terminar, para ver qué ha cambiado. Son voluntarias.</p></li>
+        <li data-de="iphone"><h4>Pulso</h4><p>El que mide tu reloj o tu anillo mientras meditas, a través de la app Salud.</p></li>
+        <li data-de="android"><h4>Pulso</h4><p>El que mide tu reloj o tu anillo mientras meditas, a través de Health Connect.</p></li>
+        <li><h4>Amigos</h4><p>Invita a quien quieras. Veis la semana, las etapas y los días que lleváis. Nunca vuestras notas.</p></li>
+      </ul>
+    </div>
+    <div class="vista"><img class="pantalla" data-de="iphone" src="img/camino.webp" srcset="img/camino-m.webp 420w, img/camino.webp 772w" sizes="(max-width: 820px) 62vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Pantalla de progreso, con las medallas del camino."><img class="pantalla simple" data-de="android" src="img/android-camino.webp" srcset="img/android-camino-m.webp 420w, img/android-camino.webp 720w" sizes="(max-width: 820px) 62vw, 280px" width="720" height="1515" loading="lazy" decoding="async" alt="Pantalla de progreso en Android, con las medallas del camino."></div>
+  </div>
+  <div class="panel recorrido">
+    <div>
+      <h3>Ajustes</h3>
+      <ul>
+        <li><h4>Voz</h4><p>Emma o Martín. Escúchalas y cambia cuando quieras.</p></li>
+        <li><h4>Idioma</h4><p>Español, inglés, francés, alemán, italiano y portugués.</p></li>
+        <li><h4>Recordatorio</h4><p>Un aviso al día, a la hora que elijas. Si no lo activas, no hay avisos.</p></li>
+        <li data-de="iphone"><h4>Copia en iCloud</h4><p>Tu progreso se guarda solo y vuelve si cambias de iPhone.</p></li>
+        <li><h4>Volver a empezar</h4><p>Las sesiones empiezan de cero. Tus notas, tus medallas y tu tiempo se quedan.</p></li>
+        <li data-de="iphone"><h4>Borrar mi progreso</h4><p>Lo borra todo, también de tu iCloud. Tú decides.</p></li>
+      </ul>
+    </div>
+    <div class="vista"><img class="pantalla" data-de="iphone" src="img/voces.webp" srcset="img/voces-m.webp 420w, img/voces.webp 772w" sizes="(max-width: 820px) 62vw, 280px" width="772" height="1579" loading="lazy" decoding="async" alt="Elección de voz, con Emma y Martín."><img class="pantalla simple" data-de="android" src="img/android-voces.webp" srcset="img/android-voces-m.webp 420w, img/android-voces.webp 720w" sizes="(max-width: 820px) 62vw, 280px" width="720" height="1515" loading="lazy" decoding="async" alt="Elección de voz en Android, con Emma y Martín."></div>
   </div>
 </section>
 
@@ -254,7 +331,7 @@
       <details name="encaja"><summary><h3>Omlab y tu casa</h3></summary>
         <p>Con AirPlay, escucha la sesión de tu iPhone en un altavoz o en la televisión.</p></details>
       <details name="encaja"><summary><h3>Omlab y tus amigos</h3></summary>
-        <p>Invita a quien quieras. Veréis el uno del otro el nombre, la semana del programa, las etapas del camino y los días seguidos. Nada más.</p></details>
+        <p>Invita a quien quieras. Veréis el uno del otro el nombre, la semana del programa, las etapas del camino, los días seguidos y el último día de práctica. Nada más.</p></details>
       <details name="encaja"><summary><h3>Omlab y tu familia</h3></summary>
         <p>En iPhone, un solo pago vale para ti y hasta cinco personas de tu grupo de En Familia, cada una con su cuenta y su progreso.</p></details>
     </div>
@@ -326,7 +403,7 @@
   <p>AirPlay, iPhone, iPad, Mac, Apple Watch y Apple TV son marcas comerciales de Apple Inc. App Store es una marca de servicio de Apple Inc. Google Play y el logotipo de Google Play son marcas comerciales de Google LLC.</p>
 </footer>
 <script defer src="riel.js?v=2"></script>
-<script defer src="app.js?v=5"></script>
+<script defer src="app.js?v=6"></script>
 <script defer src="idioma.js?v=3"></script>
 <script defer src="cookies.js?v=7"></script>
 </body>

@@ -34,6 +34,10 @@ function abanico(a) {
       if (n !== undefined) { e.preventDefault(); elige(n, true); }
     });
   });
+  // «Ver cada función en el iPhone»: cambia de aparato y lleva a la sección.
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ir]"), function (x) {
+    x.addEventListener("click", function () { b.forEach(function (y, i) { if (y.id === "m-" + x.dataset.ir) elige(i); }); });
+  });
   menu.hidden = false;
   elige(0);
 })();
