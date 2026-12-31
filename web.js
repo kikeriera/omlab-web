@@ -182,4 +182,12 @@
       audio.play().then(function () { activo = b; rotula(b, true); }).catch(function () {});
     });
   });
+
+  // Cierre: el bloque queda en el centro de lo que se ve del cielo cuando el pie ya ha subido (Kike, 31-12-2026).
+  var cierre = document.querySelector(".escena.final"), pie = document.querySelector(".pie");
+  if (cierre && pie) {
+    var midePie = function () { cierre.style.setProperty("--pie", pie.offsetHeight + "px"); };
+    cierre.classList.add("centra"); midePie();
+    window.addEventListener("resize", midePie); window.addEventListener("load", midePie);
+  }
 })();

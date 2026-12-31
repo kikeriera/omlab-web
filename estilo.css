@@ -584,3 +584,6 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 /* Un solo pago: la tele empieza enorme, vista desde dentro de su sol, y se aleja (movimiento.js). */
 #compra-universal.lejos { overflow: hidden; overflow: clip; min-height: 100vh; min-height: 100svh; box-sizing: border-box; }
 .lejos .familia .tv { position: relative; z-index: 2; will-change: transform; }
+
+/* Cierre de la home: el bloque, centrado en el cielo que queda a la vista sobre el pie (web.js mide el pie). */
+.final.centra .contenido { box-sizing: border-box; justify-content: center; min-height: calc(100vh - var(--pie, 0px)); min-height: calc(100svh - var(--pie, 0px)); padding-block: 24px; }
