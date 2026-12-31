@@ -350,7 +350,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .carrusel > li { flex: 0 0 min(300px, 76vw); min-height: 340px; padding: 28px; border-radius: 28px; background: #fff; scroll-snap-align: start; display: flex; flex-direction: column; gap: 8px; }
 .carrusel > li h3 { font-size: 1.5rem; line-height: 1.17; letter-spacing: -.015em; }
 .carrusel > li p { font-size: 1.0625rem; }
-.carrusel > li > svg { width: 96px; height: 96px; margin-top: auto; fill: none; stroke: var(--marca-linea); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.carrusel > li > svg { width: 96px; height: 96px; margin-top: auto; fill: none; stroke: var(--marca); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .flechas { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
 .flechas[hidden] { display: none; }
 .flechas button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #e8e8ed; color: #1d1d1f; cursor: pointer; display: grid; place-items: center; }
@@ -730,7 +730,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .lejos .familia > .h-tv .vec { z-index: 2; } /* mientras se aleja, el dibujo va delante; el marco no se mueve */
 .lejos .familia > .h-tv.quieta .vec { z-index: auto; }
 @media (max-width: 720px) { .familia > .marco.h-tv { width: 100%; margin-inline: 0; } }
-@media (prefers-contrast: more) { :root { --marca-linea: #006373; } }
+@media (prefers-contrast: more) { :root { --marca-linea: #006373; } .carrusel > li > svg, .valores svg g { stroke: var(--marca-linea); } .valores svg > path { fill: var(--marca-linea); } }
 
 /* Vídeo del Vision Pro: sin sonido, con botón de pausa (Kike, 31-12-2026) */
 .cine { position: relative; width: min(960px, 100%); margin: clamp(32px, 4vw, 56px) auto 0; }
