@@ -51,9 +51,8 @@
 
   // 1. Cada función, de cerca: cada tarjeta se queda fija y la siguiente sube y la cubre.
   var pila = todas("#funciones .recorrido");
-  // Si alguna tarjeta no cabe en la pantalla (móvil), todas pasan a ser ventanas del alto de la pantalla: se quedan fijas
-  // arriba, cada una un poco más abajo que la anterior para que se vea el montón, su contenido corre por dentro al
-  // bajar y, al acabar la última, suben todas juntas (Kike, 31-12-2026).
+  // Si alguna tarjeta no cabe en la pantalla (móvil), cada una baja entera y se queda fija al verse su final;
+  // la siguiente la cubre y, al acabar la última, suben todas juntas (Kike, 31-12-2026).
   var zona = document.getElementById("funciones");
   function coloca() {
     zona.classList.remove("ventana");
@@ -63,9 +62,11 @@
     pila.forEach(function (c, n) {
       c.style.setProperty("--n", n);
       if (justa) {
+        // En móvil la tarjeta baja entera con el dedo, sin moverla por código (temblaba), y se queda fija cuando
+        // se ve su final; la siguiente sube y la cubre (Kike, 31-12-2026).
         c.style.top = "";
-        c._resto = Math.max(0, c.scrollHeight - c.clientHeight);
-        c._hueco.style.height = c._resto + (n < pila.length - 1 ? 20 : 0) + "px"; // el recorrido va en un hueco aparte: con margen, cada tarjeta se soltaría a destiempo
+        c._resto = 0;
+        c.style.setProperty("--alto", c.offsetHeight + "px");
       } else {
         c._resto = 0;
         c.style.top = Math.max(24, (window.innerHeight - c.offsetHeight) / 2 - 24) + n * 12 + "px"; // centrada, cada una un poco más abajo
