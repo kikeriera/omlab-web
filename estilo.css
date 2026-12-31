@@ -452,14 +452,14 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 @media (max-width: 560px) { .lamina { height: 450px; } .lamina .pantalla { width: 196px; } .saludos { font-size: 2.125rem; } }
 /* Tres teléfonos: salen apilados y, al asomar, los de los lados se abren (Kike, 30-12-2026). Acaban en abanico, los de los lados medio tapados, como en la web de Apple. */
 .abanico { --an: min(320px, 42vw); position: relative; width: var(--an); margin: clamp(32px, 4vw, 56px) auto 0; }
-.abanico img { display: block; width: 100%; height: auto; margin: 0; }
+.abanico > * { display: block; width: 100%; height: auto; margin: 0; }
 .abanico .centro { position: relative; z-index: 1; }
 .abanico .izq, .abanico .der { position: absolute; inset: 0 auto auto 0; height: auto; transform: translateX(var(--x)) scale(.889); }
 .abanico .izq { --x: -65%; }
 .abanico .der { --x: 65%; }
 @media (prefers-reduced-motion: no-preference) {
-  .abanico img { transition: transform 1.2s cubic-bezier(.3, .1, .15, 1); }
-  .abanico.junto img { transform: translateY(40px) scale(1.12); transition: none; }
+  .abanico > * { transition: transform 1.2s cubic-bezier(.3, .1, .15, 1); }
+  .abanico.junto > * { transform: translateY(40px) scale(1.12); transition: none; }
 }
 /* El cielo de la sesión, de la noche al azul, dentro del teléfono. */
 .amanece { position: relative; }
@@ -490,13 +490,13 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 /* La televisión: dos pantallas, sin marco. Se abren como los teléfonos. */
 /* iPad, Mac y reloj en su marco oficial: enteros, sin taparse ni inclinarse. */
 .equipos { display: flex; justify-content: center; align-items: flex-end; gap: clamp(20px, 3vw, 40px); margin-top: clamp(32px, 4vw, 56px); }
-.equipos img { display: block; height: auto; }
-.equipos.ipad img:first-child { width: min(590px, 50vw); }
-.equipos.ipad img:last-child { width: min(420px, 35.6vw); }
-.equipos.mac img { width: min(540px, 48%); }
+.equipos > * { display: block; height: auto; }
+.equipos.ipad > :first-child { width: min(590px, 50vw); }
+.equipos.ipad > :last-child { width: min(420px, 35.6vw); }
+.equipos.mac > * { width: min(540px, 48%); }
 .equipos.reloj { gap: clamp(10px, 4vw, 56px); }
-.equipos.reloj img { width: min(230px, 29%); }
-@media (max-width: 720px) { .equipos.ipad img:first-child { width: 100%; } .equipos.ipad img:last-child { display: none; } .equipos.mac img { width: 100%; } .equipos.mac img:first-child { display: none; } }
+.equipos.reloj > * { width: min(230px, 29%); }
+@media (max-width: 720px) { .equipos.ipad > :first-child { width: 100%; } .equipos.ipad > :last-child { display: none; } .equipos.mac > * { width: 100%; } .equipos.mac > :first-child { display: none; } }
 /* «Un solo pago»: los aparatos, enteros y a escala entre sí (Mac 304 mm de ancho, iPad 177, iPhone 72, reloj de 46 mm). La tele va aparte, encima. */
 .familia { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: clamp(28px, 4vw, 48px) 3%; width: min(1060px, 100%); margin: clamp(32px, 4vw, 56px) auto clamp(28px, 4vw, 48px); }
 .familia img { display: block; height: auto; }
@@ -694,11 +694,12 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .lejos .lejos-texto > span { display: inline-block; }
 .lejos .lejos-texto span span { color: #e6d6a3; }
 /* Pantallas en vector (31-12-2026): el marco de Apple sigue siendo la imagen, tal cual; el dibujo ocupa solo el hueco de la pantalla. */
-.familia .marco { display: block; position: relative; }
-.familia .marco img { width: 100%; }
+.marco { display: block; position: relative; }
+.marco > img { display: block; width: 100%; height: auto; margin: 0; }
 .marco .vec { position: absolute; display: block; }
-.marco.mac .vec { left: 12.353%; top: 12.857%; width: 75.294%; height: 74.286%; }
-.marco.iphone .vec { left: 5.333%; top: 2.5%; width: 89.333%; height: 95%; border-radius: 15.4% / 7.1%; }
-.marco.ipad .vec { left: 5.638%; top: 4.167%; width: 88.723%; height: 91.667%; border-radius: 2.4% / 1.65%; }
+.marco.h-mac .vec { left: 12.353%; top: 12.857%; width: 75.294%; height: 74.286%; }
+.marco.h-iphone .vec { left: 5.333%; top: 2.5%; width: 89.333%; height: 95%; border-radius: 15.4% / 7.1%; }
+.marco.h-ipad .vec { left: 5.638%; top: 4.167%; width: 88.723%; height: 91.667%; border-radius: 2.4% / 1.65%; }
 .moldes { position: absolute; }
-.marco.watch .vec { left: 12.857%; top: 21.818%; width: 74.286%; height: 56.364%; }
+.marco.h-ipad-ancho .vec { left: 4.167%; top: 5.638%; width: 91.667%; height: 88.723%; border-radius: 1.65% / 2.4%; }
+.marco.h-watch .vec { left: 12.857%; top: 21.818%; width: 74.286%; height: 56.364%; }
