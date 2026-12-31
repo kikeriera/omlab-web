@@ -15,7 +15,8 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 TIRAS = json.loads((RAIZ / "idiomas" / "tiras.json").read_text())  # recorrido y alto de Programa y Progreso en cada idioma
 PAGINAS = ["index.html", "app.html", "soporte.html", "privacidad.html", "condiciones.html", "contacto.html",
            "manifiesto.html", "novedades.html", "preguntas.html", "compatibilidad.html", "empresas.html",
-           "blog.html", "blog-meditar-en-el-trabajo.html", "blog-mente-en-blanco.html", "blog-como-sentarte.html", "blog-la-voz-se-calla.html"]
+           "blog.html", "blog-meditar-en-el-trabajo.html", "blog-mente-en-blanco.html", "blog-como-sentarte.html", "blog-la-voz-se-calla.html",
+           "404.html"]  # la de «no encontrada»: se traduce, pero no va en el mapa del sitio
 IDIOMAS = {"en": "en_US", "fr": "fr_FR", "de": "de_DE", "it": "it_IT", "pt": "pt_BR"}
 BLOQUE = r"<(?:p|h[1-3]|li|ul|div|img|article|button|a class=\"insignia|span class=\"v-)"
 TEXTO = re.compile(r"(<(title|h1|h2|h3|h4|p|li|dt|dd|button|blockquote|small|text)\b[^>]*>)((?:(?!" + BLOQUE + r").)*?)(</\2>)", re.S)
@@ -75,6 +76,8 @@ def mapa():
     filas = []
     for i in ETIQUETA:
         for p in PAGINAS:
+            if p == "404.html":
+                continue
             otras = "".join(f'<xhtml:link rel="alternate" hreflang="{j}" href="{url(j, p)}"/>' for j in ETIQUETA)
             otras += f'<xhtml:link rel="alternate" hreflang="x-default" href="{url("es", p)}"/>'
             filas.append(f"  <url><loc>{url(i, p)}</loc>{otras}</url>")
@@ -87,6 +90,7 @@ def genera(idioma, pagina, trad):
     # Solo las páginas españolas miran el idioma del navegador: a las demás se llega ya elegido.
     h = re.sub(r"<!-- auto -->.*?<!-- /auto -->\n", "", h, flags=re.S)
     h = h.replace('<html lang="es">', f'<html lang="{"pt-BR" if idioma == "pt" else idioma}">').replace('content="es_ES"', f'content="{IDIOMAS[idioma]}"')
+    h = h.replace('<base href="/">', f'<base href="/{idioma}/">')
     nombre = "" if pagina == "index.html" else pagina
     for a in ('rel="canonical" href="', 'property="og:url" content="'):
         h = h.replace(a + "https://www.omlab.es/" + nombre, a + f"https://www.omlab.es/{idioma}/" + nombre)

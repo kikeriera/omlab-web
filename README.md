@@ -42,7 +42,7 @@ Español (la raíz), inglés, francés, alemán, italiano y portugués de Brasil
 - `img/<pantalla>.webp` es la captura en español y `img/<pantalla>-<idioma>.webp`, la de cada idioma (con `-m` al final, el tamaño pequeño). Las pone `generar.py`. Las de la sesión que amanece siguen en español.
 - Programa y Progreso siguen más abajo de lo que cabe: el teléfono se queda fijo y su contenido sube con el scroll (`subidas()` en `riel.js`, `.riel` en `estilo.css`). `tira-` es el contenido entero, unido de varias capturas reales; `barras-` y `titulo-` son la hora, el menú y el título pequeño, que no se mueven.
 - Las dos se ven enteras, hasta el final (Kike, 30-12-2026). Cada idioma tiene su largo: está en `idiomas/tiras.json` y en el `--rec` de `index.html` y `app.html`. `--vel`, en `estilo.css`, dice cuánto corre el contenido respecto a la página. Los amigos del final de Progreso son de ejemplo.
-- Si a un idioma le falta la `tira-<pantalla>-<idioma>.webp`, su captura se queda quieta. Al añadirla (con sus `barras-` y `titulo-`) y volver a generar, se activa sola.
+- **Repaso final (31-12-2026):** con las pantallas ya en vector se quitaron 169 imágenes que ninguna página pedía (`android-*`, `tira-*`, `barras-*`, `titulo-*`, `sesion-N*`, `tele-hoy/salon/sesion*`, `foto-mar*`, `foto-tren*` y `vision-amanecer`). Lo que se cuente de ellas más abajo es historia; se recuperan del historial de git.
 
 ## Verla en este ordenador
 
@@ -128,3 +128,7 @@ Cuarta tanda (31-12-2026): Hoy, Programa y Progreso del iPad (horizontal y verti
 Quinta tanda (31-12-2026): las cinco pantallas de Android (Hoy, Programa, El camino, Voz y reproductor) son `<svg class="vmovil">` con el borde sencillo de siempre, sin marco. Dentro de una tarjeta `.propia`, los marcos y los dibujos se centran igual que antes las imágenes.
 
 Sexta tanda (31-12-2026): lo que se mueve también es vector. El amanecer del teléfono son 15 cielos `#pant-cielo-N` (colores sacados de las capturas) con los textos una sola vez encima (`.v-encima`); las listas de Programa y Progreso son `#pant-tira-…`, con `--rec` igual en todos los idiomas. Las imágenes `sesion-N`, `tira-…`, `titulo-…` y `barras-…` ya no se usan.
+
+## Página no encontrada
+
+GitHub Pages enseña `404.html` en cualquier dirección que no existe, también dentro de `/en/`, `/fr/`… Lleva `<base href="/">` para que todo cargue desde cualquier profundidad y, si toca otro idioma, pasa a `/en/404.html`, `/fr/404.html`… Se traduce con `generar.py` como las demás, pero no va en el mapa del sitio y su `noindex` se queda también al lanzar.
