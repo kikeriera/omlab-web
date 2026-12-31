@@ -51,17 +51,36 @@
 
   // 1. Cada función, de cerca: cada tarjeta se queda fija y la siguiente sube y la cubre.
   var pila = todas("#funciones .recorrido");
+  // Si alguna tarjeta no cabe en la pantalla (móvil), todas pasan a ser ventanas del alto de la pantalla: se quedan fijas
+  // arriba, cada una un poco más abajo que la anterior para que se vea el montón, su contenido corre por dentro al
+  // bajar y, al acabar la última, suben todas juntas (Kike, 31-12-2026).
+  var zona = document.getElementById("funciones");
   function coloca() {
+    zona.classList.remove("ventana");
+    pila.forEach(function (c) { c._hueco.style.height = "0px"; gsap.set(c.children, { y: 0 }); });
+    var justa = pila.some(function (c) { return window.innerHeight - c.offsetHeight <= 96; });
+    zona.classList.toggle("ventana", justa);
     pila.forEach(function (c, n) {
-      var alto = c.offsetHeight, hueco = window.innerHeight - alto;
-      // Si cabe, se para centrada (cada una un poco más abajo); si no cabe, cuando se ha visto entera.
-      c.style.top = (hueco > 96 ? Math.max(24, hueco / 2 - 24) + n * 12 : hueco - 16) + "px";
+      c.style.setProperty("--n", n);
+      if (justa) {
+        c.style.top = "";
+        c._resto = Math.max(0, c.scrollHeight - c.clientHeight);
+        c._hueco.style.height = c._resto + (n < pila.length - 1 ? 20 : 0) + "px"; // el recorrido va en un hueco aparte: con margen, cada tarjeta se soltaría a destiempo
+      } else {
+        c._resto = 0;
+        c.style.top = Math.max(24, (window.innerHeight - c.offsetHeight) / 2 - 24) + n * 12 + "px"; // centrada, cada una un poco más abajo
+      }
     });
   }
   if (pila.length) {
-    document.getElementById("funciones").classList.add("apila");
+    zona.classList.add("apila");
+    pila.forEach(function (c) { c._hueco = document.createElement("div"); c._hueco.setAttribute("aria-hidden", "true"); c.after(c._hueco); });
     coloca();
     ScrollTrigger.addEventListener("refreshInit", coloca);
+    pila.forEach(function (c, n) {
+      gsap.to(c.children, { y: function () { return -c._resto; }, ease: "none",
+        scrollTrigger: { trigger: c, start: function () { return "top " + (12 + n * 10); }, end: function () { return "+=" + Math.max(1, c._resto); }, scrub: true, invalidateOnRefresh: true } });
+    });
     // Los marcos de iPhone no se encogen ni se apagan (normas de Apple): la tarjeta de debajo se queda como está.
   }
 
