@@ -42,49 +42,61 @@
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="../letra/inter.woff2" crossorigin>
 </head>
-<body class="pagina">
+<body class="pagina ancha">
 <header class="cabecera">
   <a class="logo" href="./" aria-label="Omlab, retour à l’accueil"></a>
   <nav aria-label="Rubriques"><a href="./">Accueil</a><a href="app.html">App</a><a href="manifiesto.html">Omlab</a><a href="contacto.html">Contact</a><a class="boton lleno pequeno" href="app.html#descargar">Télécharger</a></nav>
   <details class="idioma movil"><summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8.500h16M4 15.500h16"/></svg></summary><nav aria-label="Menu"><a href="./">Accueil</a><a href="app.html">App</a><a href="manifiesto.html">Omlab</a><a href="contacto.html">Contact</a><a href="app.html#descargar">Télécharger</a></nav></details>
 </header>
-<main class="texto">
-<h1>Compatibilité</h1>
-<p class="entrada">Omlab n’a besoin que de votre téléphone. Si vous portez une montre ou une bague, vous pouvez aussi voir votre fréquence cardiaque.</p>
+<main>
+<section class="bloque portada-app">
+  <h1>Compatibilité</h1>
+  <p class="entrada">Omlab n’a besoin que de votre téléphone. Si vous portez une montre ou une bague, vous pouvez aussi voir votre fréquence cardiaque.</p>
+  <div class="emp-rejilla tres">
+    <article><svg class="emp-icono" viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="5" width="18" height="38" rx="4"/><path d="M21.5 38.5h5"/></svg><h3>Téléphone</h3><p>iOS 26 ou version ultérieure. Fonctionne sur l’iPhone 11 et les modèles ultérieurs, et sur l’iPhone SE de 2e génération et les modèles ultérieurs.</p><p>Android 10 ou version ultérieure.</p></article>
+    <article><svg class="emp-icono" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="32" height="38" rx="4"/><path d="M21 38.5h6"/></svg><h3>Tablette</h3><p>iPad avec iPadOS 26 ou version ultérieure.</p><p>Android 10 ou version ultérieure.</p></article>
+    <article><svg class="emp-icono" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="9" width="32" height="22" rx="3"/><path d="M3 38h42"/></svg><h3>Ordinateur</h3><p>Mac avec macOS 26 ou version ultérieure.</p></article>
+    <article><svg class="emp-icono" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="13" width="24" height="22" rx="6"/><path d="M17 13l1.2-7.5h11.6L31 13M17 35l1.2 7.5h11.6L31 35"/></svg><h3>Montre</h3><p>Apple Watch avec watchOS 11 ou version ultérieure, jumelée à votre iPhone.</p><p>Montres avec Wear OS.</p></article>
+    <article><svg class="emp-icono" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="9" width="42" height="26" rx="3"/><path d="M16 41h16"/></svg><h3>Télévision</h3><p>Apple TV HD ou Apple TV 4K avec tvOS 26 ou version ultérieure.</p><p>Téléviseurs avec Google TV.</p></article>
+  </div>
+</section>
 
-<h2>Vos appareils</h2>
-<dl class="ficha con-iconos">
-  <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="5" width="18" height="38" rx="4"/><path d="M21.5 38.5h5"/></svg><p>Téléphone</p></dt><dd>iOS 26 ou version ultérieure. Fonctionne sur l’iPhone 11 et les modèles ultérieurs, et sur l’iPhone SE de 2e génération et les modèles ultérieurs.</dd><dd>Android 10 ou version ultérieure.</dd></div>
-  <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="32" height="38" rx="4"/><path d="M21 38.5h6"/></svg><p>Tablette</p></dt><dd>iPad avec iPadOS 26 ou version ultérieure.</dd><dd>Android 10 ou version ultérieure.</dd></div>
-  <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="9" width="32" height="22" rx="3"/><path d="M3 38h42"/></svg><p>Ordinateur</p></dt><dd>Mac avec macOS 26 ou version ultérieure.</dd></div>
-  <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="13" width="24" height="22" rx="6"/><path d="M17 13l1.2-7.5h11.6L31 13M17 35l1.2 7.5h11.6L31 35"/></svg><p>Montre</p></dt><dd>Apple Watch avec watchOS 11 ou version ultérieure, jumelée à votre iPhone.</dd><dd>Montres avec Wear OS.</dd></div>
-  <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="9" width="42" height="26" rx="3"/><path d="M16 41h16"/></svg><p>Télévision</p></dt><dd>Apple TV HD ou Apple TV 4K avec tvOS 26 ou version ultérieure.</dd><dd>Téléviseurs avec Google TV.</dd></div>
-</dl>
+<section class="bloque gris" id="compra-universal">
+  <h2>Un seul paiement.</h2>
+  <div class="emp-rejilla dos">
+    <article><h3>Apple</h3><p>Avec l’achat universel d’Apple, vous payez une fois et vous avez Omlab sur votre iPhone, votre iPad, votre Mac, votre Apple Watch et votre Apple TV, avec le même compte Apple.</p></article>
+    <article><h3>Android</h3><p>Sur Android aussi, vous payez une fois : vous l’avez sur votre téléphone, votre tablette, votre montre et votre télévision, avec le même compte Google.</p></article>
+  </div>
+  <p class="nota">Les achats ne passent pas d’Apple à Android, ni l’inverse.</p>
+</section>
 
-<h2 id="compra-universal">Un seul paiement</h2>
-<p>Avec l’achat universel d’Apple, vous payez une fois et vous avez Omlab sur votre iPhone, votre iPad, votre Mac, votre Apple Watch et votre Apple TV, avec le même compte Apple.</p>
-<p>Sur Android aussi, vous payez une fois : vous l’avez sur votre téléphone, votre tablette, votre montre et votre télévision, avec le même compte Google.</p>
-<p>Les achats ne passent pas d’Apple à Android, ni l’inverse.</p>
+<section class="bloque">
+  <h2>Votre montre ou votre bague.</h2>
+  <p class="emp-claro">Omlab lit la fréquence cardiaque dans l’app Santé sur iPhone et dans Health Connect sur Android. L’app fonctionne avec les appareils qui l’y enregistrent aussi au repos. Selon leurs fabricants ou Google, c’est le cas de ceux-ci :</p>
+  <dl class="emp-lista">
+    <div><dt>Apple Watch</dt><dd>iPhone</dd></div>
+    <div><dt>Samsung Galaxy Watch</dt><dd>Android</dd></div>
+    <div><dt>Garmin</dt><dd>iPhone et Android</dd></div>
+    <div><dt>Oura Ring</dt><dd>iPhone et Android</dd></div>
+    <div><dt>Amazfit</dt><dd>iPhone et Android</dd></div>
+  </dl>
+  <p class="emp-claro">Le vôtre n’y est pas ? Vérifiez dans son app s’il partage la fréquence cardiaque avec Santé ou Health Connect. Certains ne partagent que celle des entraînements, et elle n’apparaît pas dans Omlab.</p>
+</section>
 
-<h2>Votre montre ou votre bague</h2>
-<p>Omlab lit la fréquence cardiaque dans l’app Santé sur iPhone et dans Health Connect sur Android. L’app fonctionne avec les appareils qui l’y enregistrent aussi au repos. Selon leurs fabricants ou Google, c’est le cas de ceux-ci :</p>
-<dl class="ficha">
-  <div><dt>Apple Watch</dt><dd>iPhone</dd></div>
-  <div><dt>Samsung Galaxy Watch</dt><dd>Android</dd></div>
-  <div><dt>Garmin</dt><dd>iPhone et Android</dd></div>
-  <div><dt>Oura Ring</dt><dd>iPhone et Android</dd></div>
-  <div><dt>Amazfit</dt><dd>iPhone et Android</dd></div>
-</dl>
-<p>Le vôtre n’y est pas ? Vérifiez dans son app s’il partage la fréquence cardiaque avec Santé ou Health Connect. Certains ne partagent que celle des entraînements, et elle n’apparaît pas dans Omlab.</p>
+<section class="bloque gris">
+  <h2>Ce que vous verrez.</h2>
+  <div class="emp-rejilla tres">
+    <article><h3>Votre fréquence cardiaque à chaque séance</h3><p>La fréquence cardiaque moyenne de chaque séance, dans Progression. Omlab enregistre aussi vos minutes de méditation dans Santé et, si votre téléphone le permet, dans Health Connect.</p></article>
+    <article><h3>Parfois, peu de mesures</h3><p>Au repos, certaines montres ne mesurent que toutes les quelques minutes. Pendant une séance courte, il peut y avoir une mesure, deux ou aucune, et elles mettent parfois quelques heures à arriver.</p></article>
+    <article><h3>Ce n’est pas une note</h3><p>La fréquence cardiaque varie pour de nombreuses raisons. Elle ne dit pas si vous avez bien ou mal médité, et ce n’est pas une mesure médicale.</p></article>
+  </div>
+</section>
 
-<h2>Ce que vous verrez</h2>
-<p>La fréquence cardiaque moyenne de chaque séance, dans Progression. Omlab enregistre aussi vos minutes de méditation dans Santé et, si votre téléphone le permet, dans Health Connect.</p>
-<p>Au repos, certaines montres ne mesurent que toutes les quelques minutes. Pendant une séance courte, il peut y avoir une mesure, deux ou aucune, et elles mettent parfois quelques heures à arriver.</p>
-<p>La fréquence cardiaque varie pour de nombreuses raisons. Elle ne dit pas si vous avez bien ou mal médité, et ce n’est pas une mesure médicale.</p>
-
-<h2>Comment la connecter</h2>
-<p>Dans Omlab, ouvrez Réglages et touchez Santé ou, sur Android, Health Connect. Vous décidez de ce que vous partagez et pouvez le modifier quand vous voulez.</p>
-<p>Omlab n’enregistre pas votre fréquence cardiaque et ne la partage avec personne. Nous l’expliquons sur la page <a href="privacidad.html">confidentialité</a>.</p>
+<section class="bloque">
+  <h2>Comment la connecter.</h2>
+  <p class="emp-claro">Dans Omlab, ouvrez Réglages et touchez Santé ou, sur Android, Health Connect. Vous décidez de ce que vous partagez et pouvez le modifier quand vous voulez.</p>
+  <p class="emp-claro">Omlab n’enregistre pas votre fréquence cardiaque et ne la partage avec personne. Nous l’expliquons sur la page <a href="privacidad.html">confidentialité</a>.</p>
+</section>
 </main>
 <footer class="pie">
   <nav class="pie-grupos" aria-label="Pied de page">

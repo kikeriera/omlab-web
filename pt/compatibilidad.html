@@ -42,49 +42,61 @@
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="../letra/inter.woff2" crossorigin>
 </head>
-<body class="pagina">
+<body class="pagina ancha">
 <header class="cabecera">
   <a class="logo" href="./" aria-label="Omlab, voltar ao início"></a>
   <nav aria-label="Seções"><a href="./">Início</a><a href="app.html">App</a><a href="manifiesto.html">Omlab</a><a href="contacto.html">Contato</a><a class="boton lleno pequeno" href="app.html#descargar">Baixar</a></nav>
   <details class="idioma movil"><summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8.500h16M4 15.500h16"/></svg></summary><nav aria-label="Menu"><a href="./">Início</a><a href="app.html">App</a><a href="manifiesto.html">Omlab</a><a href="contacto.html">Contato</a><a href="app.html#descargar">Baixar</a></nav></details>
 </header>
-<main class="texto">
-<h1>Compatibilidade</h1>
-<p class="entrada">O Omlab só precisa do seu celular. Se você usa um relógio ou um anel, também pode ver seus batimentos.</p>
+<main>
+<section class="bloque portada-app">
+  <h1>Compatibilidade</h1>
+  <p class="entrada">O Omlab só precisa do seu celular. Se você usa um relógio ou um anel, também pode ver seus batimentos.</p>
+  <div class="emp-rejilla tres">
+    <article><svg class="emp-icono" viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="5" width="18" height="38" rx="4"/><path d="M21.5 38.5h5"/></svg><h3>Celular</h3><p>iOS 26 ou posterior. Funciona no iPhone 11 e posteriores, e no iPhone SE de 2ª geração e posteriores.</p><p>Android 10 ou posterior.</p></article>
+    <article><svg class="emp-icono" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="32" height="38" rx="4"/><path d="M21 38.5h6"/></svg><h3>Tablet</h3><p>iPad com iPadOS 26 ou posterior.</p><p>Android 10 ou posterior.</p></article>
+    <article><svg class="emp-icono" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="9" width="32" height="22" rx="3"/><path d="M3 38h42"/></svg><h3>Computador</h3><p>Mac com macOS 26 ou posterior.</p></article>
+    <article><svg class="emp-icono" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="13" width="24" height="22" rx="6"/><path d="M17 13l1.2-7.5h11.6L31 13M17 35l1.2 7.5h11.6L31 35"/></svg><h3>Relógio</h3><p>Apple Watch com watchOS 11 ou posterior, emparelhado com o seu iPhone.</p><p>Relógios com Wear OS.</p></article>
+    <article><svg class="emp-icono" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="9" width="42" height="26" rx="3"/><path d="M16 41h16"/></svg><h3>TV</h3><p>Apple TV HD ou Apple TV 4K com tvOS 26 ou posterior.</p><p>TVs com Google TV.</p></article>
+  </div>
+</section>
 
-<h2>Seus dispositivos</h2>
-<dl class="ficha con-iconos">
-  <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="5" width="18" height="38" rx="4"/><path d="M21.5 38.5h5"/></svg><p>Celular</p></dt><dd>iOS 26 ou posterior. Funciona no iPhone 11 e posteriores, e no iPhone SE de 2ª geração e posteriores.</dd><dd>Android 10 ou posterior.</dd></div>
-  <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="32" height="38" rx="4"/><path d="M21 38.5h6"/></svg><p>Tablet</p></dt><dd>iPad com iPadOS 26 ou posterior.</dd><dd>Android 10 ou posterior.</dd></div>
-  <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="9" width="32" height="22" rx="3"/><path d="M3 38h42"/></svg><p>Computador</p></dt><dd>Mac com macOS 26 ou posterior.</dd></div>
-  <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="13" width="24" height="22" rx="6"/><path d="M17 13l1.2-7.5h11.6L31 13M17 35l1.2 7.5h11.6L31 35"/></svg><p>Relógio</p></dt><dd>Apple Watch com watchOS 11 ou posterior, emparelhado com o seu iPhone.</dd><dd>Relógios com Wear OS.</dd></div>
-  <div><dt><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="9" width="42" height="26" rx="3"/><path d="M16 41h16"/></svg><p>TV</p></dt><dd>Apple TV HD ou Apple TV 4K com tvOS 26 ou posterior.</dd><dd>TVs com Google TV.</dd></div>
-</dl>
+<section class="bloque gris" id="compra-universal">
+  <h2>Um único pagamento.</h2>
+  <div class="emp-rejilla dos">
+    <article><h3>Apple</h3><p>Com a compra universal da Apple, você paga uma vez e tem o Omlab no iPhone, no iPad, no Mac, no Apple Watch e na Apple TV, com a mesma conta Apple.</p></article>
+    <article><h3>Android</h3><p>No Android você também paga uma vez: tem o app no celular, no tablet, no relógio e na TV, com a mesma conta do Google.</p></article>
+  </div>
+  <p class="nota">As compras não passam da Apple para o Android, nem o contrário.</p>
+</section>
 
-<h2 id="compra-universal">Um único pagamento</h2>
-<p>Com a compra universal da Apple, você paga uma vez e tem o Omlab no iPhone, no iPad, no Mac, no Apple Watch e na Apple TV, com a mesma conta Apple.</p>
-<p>No Android você também paga uma vez: tem o app no celular, no tablet, no relógio e na TV, com a mesma conta do Google.</p>
-<p>As compras não passam da Apple para o Android, nem o contrário.</p>
+<section class="bloque">
+  <h2>Seu relógio ou seu anel.</h2>
+  <p class="emp-claro">O Omlab lê os batimentos do app Saúde no iPhone e do Health Connect no Android. Funciona com os aparelhos que também os guardam ali em repouso. Segundo os fabricantes ou o Google, estes fazem isso:</p>
+  <dl class="emp-lista">
+    <div><dt>Apple Watch</dt><dd>iPhone</dd></div>
+    <div><dt>Samsung Galaxy Watch</dt><dd>Android</dd></div>
+    <div><dt>Garmin</dt><dd>iPhone e Android</dd></div>
+    <div><dt>Oura Ring</dt><dd>iPhone e Android</dd></div>
+    <div><dt>Amazfit</dt><dd>iPhone e Android</dd></div>
+  </dl>
+  <p class="emp-claro">O seu não está aqui? Veja no app dele se ele compartilha os batimentos com o Saúde ou com o Health Connect. Alguns só compartilham os dos treinos, e esses não aparecem no Omlab.</p>
+</section>
 
-<h2>Seu relógio ou seu anel</h2>
-<p>O Omlab lê os batimentos do app Saúde no iPhone e do Health Connect no Android. Funciona com os aparelhos que também os guardam ali em repouso. Segundo os fabricantes ou o Google, estes fazem isso:</p>
-<dl class="ficha">
-  <div><dt>Apple Watch</dt><dd>iPhone</dd></div>
-  <div><dt>Samsung Galaxy Watch</dt><dd>Android</dd></div>
-  <div><dt>Garmin</dt><dd>iPhone e Android</dd></div>
-  <div><dt>Oura Ring</dt><dd>iPhone e Android</dd></div>
-  <div><dt>Amazfit</dt><dd>iPhone e Android</dd></div>
-</dl>
-<p>O seu não está aqui? Veja no app dele se ele compartilha os batimentos com o Saúde ou com o Health Connect. Alguns só compartilham os dos treinos, e esses não aparecem no Omlab.</p>
+<section class="bloque gris">
+  <h2>O que você vai ver.</h2>
+  <div class="emp-rejilla tres">
+    <article><h3>Seus batimentos em cada sessão</h3><p>A média dos batimentos de cada sessão, em Progresso. O Omlab também registra seus minutos de meditação no Saúde e, se o seu celular permitir, no Health Connect.</p></article>
+    <article><h3>Às vezes, poucas medições</h3><p>Em repouso, alguns relógios medem só a cada vários minutos. Em uma sessão curta pode haver uma medição, duas ou nenhuma, e às vezes elas demoram algumas horas para chegar.</p></article>
+    <article><h3>Não é uma nota</h3><p>Os batimentos mudam por muitos motivos. Não dizem se você meditou bem ou mal e não são uma medida médica.</p></article>
+  </div>
+</section>
 
-<h2>O que você vai ver</h2>
-<p>A média dos batimentos de cada sessão, em Progresso. O Omlab também registra seus minutos de meditação no Saúde e, se o seu celular permitir, no Health Connect.</p>
-<p>Em repouso, alguns relógios medem só a cada vários minutos. Em uma sessão curta pode haver uma medição, duas ou nenhuma, e às vezes elas demoram algumas horas para chegar.</p>
-<p>Os batimentos mudam por muitos motivos. Não dizem se você meditou bem ou mal e não são uma medida médica.</p>
-
-<h2>Como conectar</h2>
-<p>No Omlab, abra Ajustes e toque em Saúde ou, no Android, em Health Connect. Você decide o que compartilhar e pode mudar quando quiser.</p>
-<p>O Omlab não guarda seus batimentos nem os compartilha com ninguém. Explicamos isso na página de <a href="privacidad.html">privacidade</a>.</p>
+<section class="bloque">
+  <h2>Como conectar.</h2>
+  <p class="emp-claro">No Omlab, abra Ajustes e toque em Saúde ou, no Android, em Health Connect. Você decide o que compartilhar e pode mudar quando quiser.</p>
+  <p class="emp-claro">O Omlab não guarda seus batimentos nem os compartilha com ninguém. Explicamos isso na página de <a href="privacidad.html">privacidade</a>.</p>
+</section>
 </main>
 <footer class="pie">
   <nav class="pie-grupos" aria-label="Rodapé">

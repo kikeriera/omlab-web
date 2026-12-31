@@ -15,10 +15,10 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 TIRAS = json.loads((RAIZ / "idiomas" / "tiras.json").read_text())  # recorrido y alto de Programa y Progreso en cada idioma
 PAGINAS = ["index.html", "app.html", "soporte.html", "privacidad.html", "condiciones.html", "contacto.html",
            "manifiesto.html", "novedades.html", "preguntas.html", "compatibilidad.html", "empresas.html",
-           "blog.html", "blog-mente-en-blanco.html", "blog-como-sentarte.html", "blog-la-voz-se-calla.html"]
+           "blog.html", "blog-meditar-en-el-trabajo.html", "blog-mente-en-blanco.html", "blog-como-sentarte.html", "blog-la-voz-se-calla.html"]
 IDIOMAS = {"en": "en_US", "fr": "fr_FR", "de": "de_DE", "it": "it_IT", "pt": "pt_BR"}
 BLOQUE = r"<(?:p|h[1-3]|li|ul|div|img|article|button|a class=\"insignia|span class=\"v-)"
-TEXTO = re.compile(r"(<(title|h1|h2|h3|p|li|dd|button)\b[^>]*>)((?:(?!" + BLOQUE + r").)*?)(</\2>)", re.S)
+TEXTO = re.compile(r"(<(title|h1|h2|h3|h4|p|li|dt|dd|button|blockquote|small|text)\b[^>]*>)((?:(?!" + BLOQUE + r").)*?)(</\2>)", re.S)
 ENLACE = re.compile(r"(<nav\b.*?</nav>)", re.S)
 ATRIBUTO = re.compile(r'((?:\balt|aria-label|data-escuchar|data-parar)=")([^"]+)(")')
 META = re.compile(r'(<meta (?:name|property)="(?:description|og:title|og:description|og:image:alt)" content=")([^"]+)(")')
@@ -91,7 +91,7 @@ def genera(idioma, pagina, trad):
     for a in ('rel="canonical" href="', 'property="og:url" content="'):
         h = h.replace(a + "https://www.omlab.es/" + nombre, a + f"https://www.omlab.es/{idioma}/" + nombre)
     # Los archivos comunes están una carpeta más arriba.
-    h = re.sub(r'((?:src|href|data-audio)=")(img/|audio/|letra/|estilo\.css|cielo\.js|web\.js|riel\.js|app\.js|idioma\.js|cookies\.js|contacto\.js|favicon\.ico)', r"\1../\2", h)
+    h = re.sub(r'((?:src|href|data-audio)=")(img/|audio/|letra/|lib/|movimiento\.js|estilo\.css|cielo\.js|web\.js|riel\.js|app\.js|idioma\.js|cookies\.js|contacto\.js|favicon\.ico)', r"\1../\2", h)
     h = re.sub(r"(srcset=\")([^\"]+)", lambda m: m[1] + m[2].replace("img/", "../img/"), h)
     h = h.replace("app-store-es.svg", f"app-store-{idioma}.svg").replace("google-play-es.png", f"google-play-{idioma}.png")
     h = h.replace("https://apps.apple.com/es/", "https://apps.apple.com/")

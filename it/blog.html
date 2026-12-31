@@ -42,20 +42,23 @@
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="../letra/inter.woff2" crossorigin>
 </head>
-<body class="pagina">
+<body class="pagina ancha">
 <header class="cabecera">
   <a class="logo" href="./" aria-label="Omlab, torna all’inizio"></a>
   <nav aria-label="Sezioni"><a href="./">Home</a><a href="app.html">App</a><a href="manifiesto.html">Omlab</a><a href="contacto.html">Contatti</a><a class="boton lleno pequeno" href="app.html#descargar">Scarica</a></nav>
   <details class="idioma movil"><summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8.500h16M4 15.500h16"/></svg></summary><nav aria-label="Menu"><a href="./">Home</a><a href="app.html">App</a><a href="manifiesto.html">Omlab</a><a href="contacto.html">Contatti</a><a href="app.html#descargar">Scarica</a></nav></details>
 </header>
-<main class="texto">
-<h1>Blog</h1>
-<p class="entrada">Testi brevi sulla meditazione.</p>
-<ul class="articulos">
-  <li><a href="blog-mente-en-blanco.html"><h2>Meditare non è svuotare la mente</h2><p>La mente pensa. Non bisogna fermarla, ma imparare a tornare.</p></a></li>
-  <li><a href="blog-como-sentarte.html"><h2>Come sedersi per meditare</h2><p>Non serve incrociare le gambe. Basta stare comodi e svegli.</p></a></li>
-  <li><a href="blog-la-voz-se-calla.html"><h2>Perché la voce tace a poco a poco</h2><p>In Omlab il silenzio cresce di settimana in settimana. È voluto.</p></a></li>
-</ul>
+<main>
+<section class="bloque portada-app">
+  <h1>Blog</h1>
+  <p class="entrada">Testi brevi sulla meditazione.</p>
+  <ul class="blog-lista">
+    <li class="primero"><a href="blog-meditar-en-el-trabajo.html"><img src="../img/sol-antes.webp" srcset="../img/sol-antes-m.webp 640w, ../img/sol-antes.webp 1024w" sizes="(max-width: 720px) 90vw, 560px" width="1024" height="1024" fetchpriority="high" decoding="async" alt=""><div><p class="blog-min">Lettura di 2 minuti</p><h2>Meditare al lavoro: che cosa dice la scienza</h2><p>Che cosa hanno misurato gli studi sui dipendenti che meditano, e che cosa la meditazione non può aggiustare.</p></div></a></li>
+    <li><a href="blog-mente-en-blanco.html"><img src="../img/foto-parque.webp" srcset="../img/foto-parque-m.webp 420w, ../img/foto-parque.webp 800w" sizes="(max-width: 720px) 90vw, 560px" width="800" height="800" loading="lazy" decoding="async" alt=""><div><p class="blog-min">Lettura di 2 minuti</p><h2>Meditare non è svuotare la mente</h2><p>La mente pensa. Non bisogna fermarla, ma imparare a tornare.</p></div></a></li>
+    <li><a href="blog-como-sentarte.html"><img src="../img/postura-silla.webp" srcset="../img/postura-silla-m.webp 420w, ../img/postura-silla.webp 800w" sizes="(max-width: 720px) 90vw, 560px" width="800" height="800" loading="lazy" decoding="async" alt=""><div><p class="blog-min">Lettura di 2 minuti</p><h2>Come sedersi per meditare</h2><p>Non serve incrociare le gambe. Basta stare comodi e svegli.</p></div></a></li>
+    <li><a href="blog-la-voz-se-calla.html"><img src="../img/foto-mar.webp" srcset="../img/foto-mar-m.webp 420w, ../img/foto-mar.webp 800w" sizes="(max-width: 720px) 90vw, 560px" width="800" height="800" loading="lazy" decoding="async" alt=""><div><p class="blog-min">Lettura di 2 minuti</p><h2>Perché la voce tace a poco a poco</h2><p>In Omlab il silenzio cresce di settimana in settimana. È voluto.</p></div></a></li>
+  </ul>
+</section>
 </main>
 <footer class="pie">
   <nav class="pie-grupos" aria-label="Piè di pagina">

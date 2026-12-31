@@ -403,15 +403,14 @@
       <path d="M653 604h247v3H653z" fill="#8f8468"/>
       <path d="M1546 545v52h27z" fill="#f1e2bd"/><path d="M1543 554v43h-21z" fill="#a9a9a6"/><path d="M1518 599h56l-5 10h-46z" fill="#1c2f5c"/>
       <g fill="none" stroke="#5b7a96" stroke-width="1.500" stroke-linecap="round"><path d="M1580 93q4-4 8 0q4-4 8 0"/><path d="M1234 182q4-4 8 0q4-4 8 0"/></g>
-      <rect x="540" y="47" width="840" height="66" rx="33" fill="#c3ecff" fill-opacity=".9"/>
-      <ellipse cx="630" cy="118" rx="110" ry="26" fill="url(#tv-sombra)"/>
-      <rect x="545" y="51" width="171" height="58" rx="29" fill="#fff"/>
+      <rect data-tv="barra" x="540" y="47" width="840" height="66" rx="33" fill="#c3ecff" fill-opacity=".9"/>
+      <ellipse data-tv="sombra" cx="630" cy="118" rx="110" ry="26" fill="url(#tv-sombra)"/>
+      <rect data-tv="activa" x="545" y="51" width="171" height="58" rx="29" fill="#fff"/>
       <g fill="#111" font-size="26" font-weight="700">
-        <text x="632" y="90">Hoy</text><text x="793" y="90">Programa</text><text x="1029" y="90">Progreso</text><text x="1250" y="90">Ajustes</text>
-        <path d="M580 91h40v3h-40zM588 86a12 12 0 0 1 24 0zM598.500 62h3v10h-3zM593 68l7-7 7 7-2 2-5-5-5 5z"/>
-        <g><circle cx="752" cy="70" r="2.200"/><circle cx="752" cy="80" r="2.200"/><circle cx="752" cy="90" r="2.200"/><rect x="759" y="68.500" width="21" height="3" rx="1.500"/><rect x="759" y="78.500" width="21" height="3" rx="1.500"/><rect x="759" y="88.500" width="21" height="3" rx="1.500"/></g>
-        <g><rect x="981" y="78" width="10" height="15" rx="3"/><rect x="994" y="71" width="10" height="22" rx="3"/><rect x="1007" y="66" width="10" height="27" rx="3"/></g>
-        <g transform="translate(1222 80)"><circle r="6.500" fill="none" stroke="#111" stroke-width="7"/><g id="tv-diente"><rect x="-3.500" y="-15.500" width="7" height="7" rx="1.500"/><rect x="-3.500" y="8.500" width="7" height="7" rx="1.500"/></g><use href="#tv-diente" transform="rotate(45)"/><use href="#tv-diente" transform="rotate(90)"/><use href="#tv-diente" transform="rotate(135)"/></g>
+        <g data-pest="545"><text x="632" y="90">Hoy</text><path d="M580 91h40v3h-40zM588 86a12 12 0 0 1 24 0zM598.500 62h3v10h-3zM593 68l7-7 7 7-2 2-5-5-5 5z"/></g>
+        <g data-pest="716"><text x="793" y="90">Programa</text><circle cx="752" cy="70" r="2.200"/><circle cx="752" cy="80" r="2.200"/><circle cx="752" cy="90" r="2.200"/><rect x="759" y="68.500" width="21" height="3" rx="1.500"/><rect x="759" y="78.500" width="21" height="3" rx="1.500"/><rect x="759" y="88.500" width="21" height="3" rx="1.500"/></g>
+        <g data-pest="946"><text x="1029" y="90">Progreso</text><rect x="981" y="78" width="10" height="15" rx="3"/><rect x="994" y="71" width="10" height="22" rx="3"/><rect x="1007" y="66" width="10" height="27" rx="3"/></g>
+        <g data-pest="1171"><text x="1250" y="90">Ajustes</text><g transform="translate(1222 80)"><circle r="6.500" fill="none" stroke="#111" stroke-width="7"/><g id="tv-diente"><rect x="-3.500" y="-15.500" width="7" height="7" rx="1.500"/><rect x="-3.500" y="8.500" width="7" height="7" rx="1.500"/></g><use href="#tv-diente" transform="rotate(45)"/><use href="#tv-diente" transform="rotate(90)"/><use href="#tv-diente" transform="rotate(135)"/></g></g>
       </g>
       <g fill="#fff">
         <text x="80" y="788" font-size="32">Sesión 13 de 56</text>
@@ -420,10 +419,10 @@
         <text x="1838" y="869" font-size="32" text-anchor="end">12 sesiones hechas</text>
         <text x="1838" y="911" font-size="23" text-anchor="end">2 h</text>
       </g>
-      <rect x="80" y="955" width="182" height="64" rx="32" fill="#1f4790"/><rect x="295" y="955" width="241" height="64" rx="32" fill="#1f4790"/>
       <g fill="#fff" font-size="26" font-weight="500">
-        <path d="M114 975l22 12-22 12z"/><text x="149" y="996">Seguir</text><text x="376" y="996">Un respiro</text>
-        <g fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round"><path d="M328 981h17a4.500 4.500 0 1 0-4.500-4.500"/><path d="M333 987h21a4.500 4.500 0 1 1-4.500 4.500"/><path d="M328 993h12a4 4 0 1 1-4 4"/></g>
+        <g data-boton="80"><rect x="80" y="955" width="182" height="64" rx="32" fill="#1f4790"/><path d="M114 975l22 12-22 12z"/><text x="149" y="996">Seguir</text></g>
+        <g data-boton="295"><rect x="295" y="955" width="241" height="64" rx="32" fill="#1f4790"/><text x="376" y="996">Un respiro</text>
+        <g fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round"><path d="M328 981h17a4.500 4.500 0 1 0-4.500-4.500"/><path d="M333 987h21a4.500 4.500 0 1 1-4.500 4.500"/><path d="M328 993h12a4 4 0 1 1-4 4"/></g></g>
       </g>
     </svg>
     <span class="mac marco"><img src="img/mac-sesion.webp" srcset="img/mac-sesion-m.webp 800w, img/mac-sesion.webp 1700w" sizes="(max-width: 720px) 88vw, 500px" width="1700" height="1120" loading="lazy" decoding="async" alt="Una sesión en marcha en un MacBook, a pantalla completa.">
@@ -510,7 +509,7 @@
   <p>AirPlay, iPhone, iPad, Mac, Apple Watch y Apple TV son marcas comerciales de Apple Inc. App Store es una marca de servicio de Apple Inc. Google Play y el logotipo de Google Play son marcas comerciales de Google LLC.</p>
 </footer>
 <script defer src="riel.js?v=2"></script>
-<script defer src="app.js?v=7"></script>
+<script defer src="app.js?v=8"></script>
 <script defer src="lib/gsap.min.js?v=3.15.1"></script>
 <script defer src="lib/ScrollTrigger.min.js?v=3.15.1"></script>
 <script defer src="movimiento.js?v=8"></script>

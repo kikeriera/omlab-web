@@ -109,4 +109,29 @@ Array.prototype.forEach.call(document.querySelectorAll(".carrusel"), function (l
     });
     ojo.observe(caja);
   });
+
+  // La tele es un dibujo: sus pestañas y botones se ajustan al largo del texto de cada idioma.
+  var tele = document.querySelector("svg.tv");
+  var ajusta = function () {
+    var x = 0, anchos = [], pest = tele.querySelectorAll("[data-pest]"), bot = tele.querySelectorAll("[data-boton]");
+    var ancho = function (g, margen) { var t = g.querySelector("text"); if (!t.getComputedTextLength()) x = NaN; return +t.getAttribute("x") - +g.dataset[margen === 35 ? "pest" : "boton"] + t.getComputedTextLength() + margen; };
+    Array.prototype.forEach.call(pest, function (g) { anchos.push(ancho(g, 35)); x += anchos[anchos.length - 1]; });
+    if (!x) return; // escondida: aún no se puede medir
+    var ini = 960 - x / 2, pon = function (q, a) { var e = tele.querySelector('[data-tv="' + q + '"]'); for (var k in a) e.setAttribute(k, a[k]); };
+    pon("barra", { x: ini - 5, width: x + 10 }); pon("activa", { x: ini, width: anchos[0] }); pon("sombra", { cx: ini + anchos[0] / 2 });
+    Array.prototype.forEach.call(pest, function (g, i) { g.setAttribute("transform", "translate(" + (ini - g.dataset.pest) + " 0)"); ini += anchos[i]; });
+    var izq = 80;
+    Array.prototype.forEach.call(bot, function (g) {
+      var a = ancho(g, 36);
+      if (!(a > 0)) return;
+      g.querySelector("rect").setAttribute("width", a);
+      g.setAttribute("transform", "translate(" + (izq - g.dataset.boton) + " 0)");
+      izq += a + 33;
+    });
+  };
+  if (tele && tele.querySelector("[data-pest]")) {
+    ajusta();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusta);
+    document.addEventListener("click", function () { setTimeout(ajusta, 0); });
+  }
 })();

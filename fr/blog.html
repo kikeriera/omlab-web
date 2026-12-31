@@ -42,20 +42,23 @@
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
 <link rel="preload" as="font" type="font/woff2" href="../letra/inter.woff2" crossorigin>
 </head>
-<body class="pagina">
+<body class="pagina ancha">
 <header class="cabecera">
   <a class="logo" href="./" aria-label="Omlab, retour à l’accueil"></a>
   <nav aria-label="Rubriques"><a href="./">Accueil</a><a href="app.html">App</a><a href="manifiesto.html">Omlab</a><a href="contacto.html">Contact</a><a class="boton lleno pequeno" href="app.html#descargar">Télécharger</a></nav>
   <details class="idioma movil"><summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8.500h16M4 15.500h16"/></svg></summary><nav aria-label="Menu"><a href="./">Accueil</a><a href="app.html">App</a><a href="manifiesto.html">Omlab</a><a href="contacto.html">Contact</a><a href="app.html#descargar">Télécharger</a></nav></details>
 </header>
-<main class="texto">
-<h1>Blog</h1>
-<p class="entrada">De courts textes sur la méditation.</p>
-<ul class="articulos">
-  <li><a href="blog-mente-en-blanco.html"><h2>Méditer, ce n’est pas faire le vide</h2><p>L’esprit pense. Il ne s’agit pas de l’arrêter, mais d’apprendre à revenir.</p></a></li>
-  <li><a href="blog-como-sentarte.html"><h2>Comment s’asseoir pour méditer</h2><p>Inutile de croiser les jambes. Il suffit d’être à l’aise et éveillé.</p></a></li>
-  <li><a href="blog-la-voz-se-calla.html"><h2>Pourquoi la voix se tait peu à peu</h2><p>Dans Omlab, le silence grandit semaine après semaine. C’est voulu.</p></a></li>
-</ul>
+<main>
+<section class="bloque portada-app">
+  <h1>Blog</h1>
+  <p class="entrada">De courts textes sur la méditation.</p>
+  <ul class="blog-lista">
+    <li class="primero"><a href="blog-meditar-en-el-trabajo.html"><img src="../img/sol-antes.webp" srcset="../img/sol-antes-m.webp 640w, ../img/sol-antes.webp 1024w" sizes="(max-width: 720px) 90vw, 560px" width="1024" height="1024" fetchpriority="high" decoding="async" alt=""><div><p class="blog-min">Lecture de 2 minutes</p><h2>Méditer au travail : ce que dit la science</h2><p>Ce que les études ont mesuré chez les salariés qui méditent, et ce que la méditation ne peut pas réparer.</p></div></a></li>
+    <li><a href="blog-mente-en-blanco.html"><img src="../img/foto-parque.webp" srcset="../img/foto-parque-m.webp 420w, ../img/foto-parque.webp 800w" sizes="(max-width: 720px) 90vw, 560px" width="800" height="800" loading="lazy" decoding="async" alt=""><div><p class="blog-min">Lecture de 2 minutes</p><h2>Méditer, ce n’est pas faire le vide</h2><p>L’esprit pense. Il ne s’agit pas de l’arrêter, mais d’apprendre à revenir.</p></div></a></li>
+    <li><a href="blog-como-sentarte.html"><img src="../img/postura-silla.webp" srcset="../img/postura-silla-m.webp 420w, ../img/postura-silla.webp 800w" sizes="(max-width: 720px) 90vw, 560px" width="800" height="800" loading="lazy" decoding="async" alt=""><div><p class="blog-min">Lecture de 2 minutes</p><h2>Comment s’asseoir pour méditer</h2><p>Inutile de croiser les jambes. Il suffit d’être à l’aise et éveillé.</p></div></a></li>
+    <li><a href="blog-la-voz-se-calla.html"><img src="../img/foto-mar.webp" srcset="../img/foto-mar-m.webp 420w, ../img/foto-mar.webp 800w" sizes="(max-width: 720px) 90vw, 560px" width="800" height="800" loading="lazy" decoding="async" alt=""><div><p class="blog-min">Lecture de 2 minutes</p><h2>Pourquoi la voix se tait peu à peu</h2><p>Dans Omlab, le silence grandit semaine après semaine. C’est voulu.</p></div></a></li>
+  </ul>
+</section>
 </main>
 <footer class="pie">
   <nav class="pie-grupos" aria-label="Pied de page">
