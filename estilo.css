@@ -632,7 +632,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .emp-fuentes { max-width: 44rem; margin: 20px auto 0; padding-left: 1.25rem; text-align: left; font-size: .875rem; line-height: 1.5; color: #6e6e73; }
 .emp-fuentes li + li { margin-top: .5rem; }
 .bloque .boton { margin-top: clamp(20px, 3vw, 32px); }
-@media (max-width: 900px) { .emp-rejilla.tres, .emp-rejilla.cuatro { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .emp-rejilla.tres, .emp-rejilla.cuatro { grid-template-columns: repeat(2, minmax(0, 1fr)); } .emp-rejilla.tres > :last-child:nth-child(odd) { grid-column: 1 / -1; } } /* a dos columnas, la que queda suelta ocupa la fila */
 @media (max-width: 620px) {
   .emp-rejilla.dos, .emp-rejilla.tres, .emp-rejilla.cuatro { grid-template-columns: minmax(0, 1fr); }
   .emp-foto { aspect-ratio: 4 / 5; border-radius: 22px; }
@@ -795,7 +795,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .mk-logos img { display: block; height: auto; }
 .mk-logos .a, .mk-logos .b { background: #fff; } .mk-logos .a { grid-column: span 4; } .mk-logos .b { grid-column: span 2; } .mk-logos .c, .mk-logos .d { grid-column: span 3; }
 /* La línea de puntos marca el espacio libre: media O (el 10,65 % del ancho en el horizontal y el 16,8 % en el vertical). */
-.mk-logos .a { --w: min(440px, 56vw); --o: .1065; } .mk-logos .b { --w: min(136px, 34vw); --o: .168; }
+.mk-logos .a { --w: min(440px, 40vw); --o: .1065; } .mk-logos .b { --w: min(136px, 14.5vw); --o: .168; }
 .mk-logos span { padding: calc(var(--w) * var(--o)); border: 1.5px dashed var(--marca); } .mk-logos span img { width: var(--w); }
 .mk-logos .c { background: #000; } .mk-logos .c img { width: 56%; filter: invert(1); } .mk-logos .d { background: var(--marca); } .mk-logos .d img { width: 56%; }
 .mk-mal { margin-top: 24px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
@@ -842,13 +842,14 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .mk-juntas { margin: clamp(28px, 4vw, 56px) auto 0; max-width: 1160px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .mk-juntas div { display: grid; grid-template-columns: 1fr 1px 1fr; align-items: center; justify-items: center; padding: clamp(48px, 7vw, 96px) clamp(16px, 2.5vw, 36px); border-radius: 28px; background: #f5f5f7; } .mk-juntas img { width: min(76%, 170px); height: auto; } .mk-juntas i { width: 1px; height: 64px; background: #86868b; }
 .mk-juntas p { margin: 0; padding: 12px 18px; border-radius: 12px; background: #d9d9de; color: #1d1d1f; font-size: .9375rem; font-weight: 600; } .mk-juntas .negro { background: #000; } .mk-juntas .negro img { filter: invert(1); } .mk-juntas .negro p { background: #2c2c2e; color: #fff; }
+@media (max-width: 1000px) { .mk-juntas div { column-gap: 18px; } .mk-juntas img { width: min(100%, 120px); } .mk-juntas p { padding: 8px 10px; font-size: .8125rem; text-align: center; } }
 @media (max-width: 720px) { .mk-juntas { grid-template-columns: minmax(0, 1fr); gap: 14px; } .mk-juntas div { border-radius: 22px; column-gap: 18px; padding-inline: 22px; } .mk-juntas img { width: min(100%, 120px); } .mk-juntas p { padding: 8px 10px; font-size: .8125rem; text-align: center; } }
 .mk-textos .mk-copia { margin-top: auto; } .mk-textos .boton { margin-top: 8px; }
 #prensa .emp-lista dt { flex: none; }
 @media (max-width: 900px) { .mk-indice { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 720px) {
   .mk-indice { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
-  .mk-logos { gap: 14px; } .mk-logos .c img, .mk-logos .d img { width: 100%; } .mk-logos figure { border-radius: 22px; min-height: 170px; } .mk-logos .a, .mk-logos .b { grid-column: 1 / -1; }
+  .mk-logos { gap: 14px; } .mk-logos .c img, .mk-logos .d img { width: 100%; } .mk-logos figure { border-radius: 22px; min-height: 170px; } .mk-logos .a, .mk-logos .b { grid-column: 1 / -1; } .mk-logos .a { --w: min(440px, 56vw); } .mk-logos .b { --w: min(136px, 34vw); }
   .mk-mal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
   .mk-color { grid-column: span 3; min-height: 120px; padding: 16px; } .mk-color.gran { min-height: 200px; }
   .mk-fotos { grid-template-columns: minmax(0, 1fr); gap: 14px; } .mk-fotos img { border-radius: 22px; }
