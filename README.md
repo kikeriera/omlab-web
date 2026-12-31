@@ -148,12 +148,12 @@ Al añadir un aparato o cambiar un requisito, revisar a la vez `app.html`, `desc
 
 ## Página Marca y prensa
 
-`marca.html` (31-12-2026, Kike) lleva a la web el manual de marca de Figma. Desde el 31-12-2026 incluye el eslogan, «Meditar es de valientes», y «La marca en uso» (calle, ropa, bolsa y acreditación). Prensa es un apartado suyo (`#prensa`), no una página aparte; los dos enlaces están en el pie. Estilos `.mk-*` en `estilo.css`; `marca.js` lleva la portada animada (el cian se cierra y descubre tres fotografías a pantalla completa, con paralaje; Kike, 31-12-2026), copiar colores y textos y las muestras de voz. Sin GSAP o con «Reducir movimiento», la portada queda quieta, con las fotos una debajo de otra. Cada foto va en dos cortes: `foto-<nombre>-xl.webp` (apaisado) y `foto-<nombre>-v.webp` (vertical, para el móvil).
+`marca.html` (31-12-2026, Kike) lleva a la web el manual de marca de Figma. Desde el 31-12-2026 incluye el eslogan, «Meditar es de valientes», y «Usar la marca» (el nombre, junto a otras marcas y las pantallas). Prensa es un apartado suyo (`#prensa`), no una página aparte; los dos enlaces están en el pie. Estilos `.mk-*` en `estilo.css`; `marca.js` lleva la portada animada (el cian se cierra y descubre tres fotografías a pantalla completa, con paralaje; Kike, 31-12-2026), copiar colores y textos y las muestras de voz. Sin GSAP o con «Reducir movimiento», la portada queda quieta, con las fotos una debajo de otra. Cada foto va en dos cortes: `foto-<nombre>-xl.webp` (apaisado) y `foto-<nombre>-v.webp` (vertical, para el móvil).
 
 - Si cambia el manual o un color, una medida o un estilo de la app, cambiarlo también aquí.
 - `descargas/`: `omlab-logotipos.zip`, `omlab-icono.zip` y `omlab-pantallas-<idioma>.zip` (`generar.py` pone el del idioma). Las pantallas son las de la web, dibujadas en vector a partir de la app: no llamarlas «capturas reales». Si cambian las pantallas, rehacer los seis. Las fotografías no se incluyen.
 - `img/medalla-N-oro.svg` y `medalla-N-plata.svg` son las etapas de El camino, con el mismo dibujo que `IconoEtapa` en la app (`Camino.swift`). La novena es siempre de oro. Si cambia allí, cambiarlo aquí.
-- `img/uso-*.webp` son montajes con fotos de mockups-design.com: su licencia permite publicarlos, pero no repartir los archivos abiertos. La acreditación va en vector, dentro de la página. El cartel de la marquesina está en español en todos los idiomas.
+- La calle, la ropa, la bolsa y la acreditación están solo en el manual, no en la web (Kike, 31-12-2026).
 - Las traducciones del eslogan que hay en `idiomas/` son las oficiales (Kike, 31-12-2026): no cambiarlas.
 - «Los tres miedos» (`#miedos`) son textos de Kike y van sin enlace hasta nueva orden (31-12-2026). La cita que los acompaña en el manual no va en la web hasta confirmarla.
 - `img/icono-tele.svg` es el icono real del Apple TV, con el logotipo entero (1280×768). También va en `omlab-icono.zip`.
