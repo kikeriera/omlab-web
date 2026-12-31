@@ -511,6 +511,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .tele > * { border-radius: clamp(10px, 1.6vw, 20px); box-shadow: 0 12px 40px rgba(0, 0, 0, .18); }
 .tele .centro { transform: translateX(-11%); }
 .tele .der { transform: translate(11%, 0) scale(.8); transform-origin: 100% 0; }
+.tele.sola .centro { transform: none; }
 /* El idioma se elige en el pie; la web se abre sola en el del navegador (Kike, 30-12-2026). El menú se abre hacia arriba. */
 .pie .elige { margin-left: auto; }
 .pie .elige summary { display: flex; align-items: center; gap: 8px; width: auto; min-height: 44px; padding: 0 12px; margin-right: -12px; border-radius: 22px; font-size: .75rem; color: #424245; opacity: 1; }
