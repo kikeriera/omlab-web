@@ -94,3 +94,10 @@ Como si las dos apps, iPhone y Android, ya estuvieran publicadas y completas: si
 ## Fotos de la página App
 
 `img/foto-*` e `img/postura-*` están creadas con GPT Image 2.6 en Higgsfield (31-12-2026): fotografía editorial, luz natural y personas de 25 a 54 años. `foto-tren`, `foto-parque`, `foto-cama` y la base de `tele-salon` las hizo Kike en Midjourney (31-12-2026) y marcan el estilo de las demás. No son personas reales: no presentarlas como usuarios de Omlab. Llevan auriculares (son meditadores nuevos, con voz guiada); en el salón, sin auriculares y con Omlab en la tele. `img/tele-salon*` es la misma foto con la captura real de Apple TV montada en la pantalla, una por idioma. `foto-mar` se rehízo con GPT Image 2.6 y `foto-tren` como guía de estilo. `img/foto-movil*` es un móvil sin marca (Apple no permite simular sus aparatos) con la captura real del reproductor montada, una por idioma y sin la isla de la cámara. No hay postura tumbada porque el método la desaconseja.
+
+## Página App: contenido por aparato (31-12-2026)
+
+- Cada sección de `app.html` lleva `data-de` con los aparatos que la enseñan (`iphone ipad mac watch tv android`); `app.js` oculta las demás al elegir en el menú. Sin `data-de`, sale en todos.
+- El iPhone enseña la página completa. Los demás, su portada, dos fichas propias y la descarga; «Un solo pago», solo los de Apple.
+- **Traducción pendiente a propósito (Kike, 31-12-2026):** la página App se traduce una sola vez, cuando esté cerrada en español. Hasta entonces, `en/ fr/ de/ it/ pt/` se quedan con la versión anterior: no ejecutar `generar.py` o devolver después esas carpetas a como estaban. Una primera traducción de estos textos ya está guardada en `idiomas/*.json`.
+- Las capturas de Android (`img/android-*`) son reales, en los seis idiomas, con un borde sencillo: los marcos de Apple no se pueden usar para Android.

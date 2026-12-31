@@ -522,3 +522,25 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 /* Cada postura, con su consejo. */
 .posturas h3 { margin-top: 14px; text-align: center; font-size: 1.0625rem; line-height: 1.3; font-weight: 600; letter-spacing: 0; }
 .posturas p { margin-top: 4px; padding-inline: 8px; font-size: .9375rem; line-height: 1.4; font-weight: 400; color: #6e6e73; text-wrap: balance; }
+
+/* Contenido propio de cada aparato (Kike, 31-12-2026): antes, debajo de cada portada se repetía lo mismo. */
+[data-de][hidden] { display: none; }
+.gris .ficha-app.propia { background: #fff; }
+.propia { min-height: 0; padding-bottom: 0; }
+.propia > .cuerpo + .enlace { padding-top: 0; margin-top: -20px; }
+.propia .enlace a { display: inline-flex; align-items: center; min-height: 44px; color: #1d1d1f; font-size: 1.0625rem; text-underline-offset: 4px; }
+.propia > img { display: block; height: auto; margin: 0 auto clamp(32px, 4vw, 56px); }
+.propia > .foto { width: 100%; margin-bottom: 0; aspect-ratio: 1; object-fit: cover; }
+.propia > .alto { width: min(360px, 62%); }
+.propia > .ancha { width: min(480px, 86%); margin-block: auto; padding-bottom: clamp(32px, 4vw, 56px); }
+.propia > .tv { padding-bottom: 0; margin-block: auto; translate: 0 calc(-.5 * clamp(32px, 4vw, 56px)); border: 5px solid #111; border-radius: 6px; box-sizing: border-box; }
+.dato { flex: 1; min-height: clamp(260px, 30vw, 400px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: clamp(32px, 4vw, 56px); color: #1d1d1f; }
+.dato b { font-size: clamp(7rem, 15vw, 12rem); line-height: .95; font-weight: 600; letter-spacing: -.04em; }
+.dato span { font-size: 2rem; font-weight: 600; }
+.teclas { flex: 1; min-height: clamp(220px, 30vw, 400px); display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 28px clamp(32px, 4vw, 56px); }
+.teclas span { display: grid; place-items: center; height: 76px; min-width: 76px; border-radius: 16px; background: #f5f5f7; border: 1px solid #d2d2d7; border-bottom-width: 4px; color: #1d1d1f; font-size: 1.25rem; font-weight: 500; box-sizing: border-box; }
+.teclas .espaciadora { flex: 0 1 300px; }
+/* Android: capturas reales con un borde sencillo; los marcos de Apple no se pueden usar aquí. */
+.simple img, img.simple { border: 6px solid #1d1d1f; border-radius: clamp(18px, 3vw, 34px); box-sizing: border-box; }
+.propia > .simple { width: min(280px, 60%); border-radius: 34px; }
+@media (max-width: 720px) { .propia > .tv { translate: none; margin-bottom: 32px; } }

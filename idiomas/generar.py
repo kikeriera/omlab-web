@@ -109,6 +109,8 @@ def genera(idioma, pagina, trad):
             h = h.replace(f"img/titulo-{cap}.webp", f"img/titulo-{cap}-{idioma}.webp").replace(f"img/barras-{cap}.webp", f"img/barras-{cap}-{idioma}.webp")
         else:
             h = re.sub(rf'class="riel con-tira" (data-riel="{cap}">.*?)<!-- tira -->.*?<!-- /tira -->', r'class="riel" \1', h, flags=re.S)
+    h = h.replace("<span>LPM</span>", "<span>BPM</span>")
+    h = re.sub(r"img/android-(hoy|programa|camino|voces)(-m)?\.webp", rf"img/android-\1-{idioma}\2.webp", h)
     h = re.sub(r"img/foto-movil(-m)?\.webp", rf"img/foto-movil-{idioma}\1.webp", h)
     h = re.sub(r"img/tele-(hoy|sesion|salon)(-m)?\.webp", rf"img/tele-\1-{idioma}\2.webp", h)
     # Imagen de compartir con el texto en su idioma, y los demás idiomas como alternativos.
