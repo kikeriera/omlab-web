@@ -60,7 +60,7 @@
   // La sesión que avanza sola: mientras la escena está fija, amanece en el teléfono y corre el tiempo.
   var larga = document.querySelector(".larga"), viva = document.querySelector(".viva");
   var ida = document.querySelector(".v-ida"), vuelta = document.querySelector(".v-vuelta");
-  var tomas = document.querySelectorAll(".v-fotos img");
+  var tomas = document.querySelectorAll(".v-fotos .toma");
   function reloj(s) { return Math.floor(s / 60) + ":" + ("0" + Math.floor(s % 60)).slice(-2); }
   function sesion() {
     if (!larga || !viva) return;

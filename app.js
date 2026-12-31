@@ -95,7 +95,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".carrusel"), function (l
     }
     var cielo = caja.querySelector(".amanece");
     if (cielo) { // cada cielo aparece encima del anterior; al volver a la noche se quitan todos
-      var cielos = cielo.querySelectorAll(".v-pant img"), z = 0;
+      var cielos = cielo.querySelectorAll(".v-pant .toma"), z = 0;
       Array.prototype.forEach.call(cielos, function (im) { im.loading = "eager"; });
       setInterval(function () {
         if (caja.classList.contains("parado") || caja.classList.contains("fuera")) return;

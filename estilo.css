@@ -142,8 +142,8 @@ ul { list-style: none; padding: 0; }
 /* El hueco de pantalla del marco: dentro se funden capturas reales de la sesión, de la noche al cielo azul.
    La barra y los tiempos se dibujan encima para que avancen sin saltos. */
 .v-pant { position: absolute; left: 5.31%; top: 2.47%; width: 89.38%; height: 95.06%; container-type: inline-size; overflow: hidden; border-radius: 12.46% / 5.73%; }
-.v-fotos img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; }
-.v-fotos img:first-child { opacity: 1; }
+.v-fotos > * { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; }
+.v-fotos > :first-child, .v-fotos > .v-encima { opacity: 1; }
 .v-avance { position: absolute; inset: 80.6% 0 13.6% 0; color: #fff; font-family: -apple-system, "SF Pro Text", system-ui, Inter, sans-serif; }
 .v-barra { position: absolute; left: 6cqw; right: 6cqw; top: 2cqw; height: 1cqw; border-radius: 9px; background: rgba(255, 255, 255, .22); overflow: hidden; }
 .v-barra i { position: absolute; left: 0; top: 0; height: 100%; width: calc(var(--v) * 100%); border-radius: 9px; background: #fff; }
@@ -168,7 +168,7 @@ ul { list-style: none; padding: 0; }
 .tira { display: block; width: 100%; height: auto; transform: translateY(calc(var(--s) * -100cqw)); }
 .s-arriba { position: absolute; left: 0; right: 0; top: 0; height: 28.8cqw; border-radius: 12.4cqw 12.4cqw 0 0; opacity: 0; background: rgba(252, 252, 254, .82); border-bottom: .5px solid rgba(0, 0, 0, .14);
   -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); }
-.s-arriba img { display: block; width: 100%; height: auto; }
+.s-arriba > * { display: block; width: 100%; height: auto; }
 .s-menu { position: absolute; left: 5.1cqw; top: 196.8cqw; width: 89.8cqw; height: 15.5cqw; border-radius: 99px; background: rgba(250, 250, 251, .78);
   -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .22), 0 1cqw 4cqw rgba(0, 0, 0, .08); }
 .s-barras { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -464,9 +464,9 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 /* El cielo de la sesión, de la noche al azul, dentro del teléfono. */
 .amanece { position: relative; }
 .amanece > .pantalla { display: block; }
-.amanece .v-pant img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.8s linear; }
-.amanece .v-pant img:first-child { opacity: 1; }
-.amanece .v-pant img.ve { opacity: 1; }
+.amanece .v-pant > * { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.8s linear; }
+.amanece .v-pant > :first-child, .amanece .v-pant > .v-encima { opacity: 1; }
+.amanece .v-pant > .ve { opacity: 1; }
 /* ---------- Menú: Inicio, App, Omlab, Contactar y Descargar (Kike, 30-12-2026) ----------
    En el móvil, las secciones van en un menú que se despliega; Descargar sigue a la vista mientras cabe. */
 .cabecera > nav a[aria-current] { font-weight: 600; opacity: 1; }
@@ -702,6 +702,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .marco.h-iphone .vec { left: 5.333%; top: 2.5%; width: 89.333%; height: 95%; border-radius: 15.4% / 7.1%; }
 .marco.h-ipad .vec { left: 5.638%; top: 4.167%; width: 88.723%; height: 91.667%; border-radius: 2.4% / 1.65%; }
 .moldes { position: absolute; }
+.v-encima { position: absolute; inset: 0; width: 100%; height: 100%; }
 .vsolo { display: block; height: auto; aspect-ratio: 16 / 9; }
 .vmovil { display: block; height: auto; aspect-ratio: 720 / 1515; }
 .propia > .marco.ancha { padding-bottom: 0; translate: 0 calc(-.5 * clamp(32px, 4vw, 56px)); }
