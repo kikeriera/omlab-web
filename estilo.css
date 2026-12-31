@@ -691,4 +691,5 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 #compra-universal.lejos { position: relative; }
 .lejos .lejos-texto { display: block; position: absolute; z-index: 3; top: 0; left: 50%; translate: -50% 0; width: min(88vw, 17em); height: 100vh; height: 100svh; align-content: center; margin: 0;
   font-size: clamp(1.875rem, 5vw, 4rem); font-weight: 700; line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; pointer-events: none; }
-.lejos .lejos-texto span { color: #e6d6a3; }
+.lejos .lejos-texto > span { display: inline-block; }
+.lejos .lejos-texto span span { color: #e6d6a3; }

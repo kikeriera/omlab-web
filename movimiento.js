@@ -97,7 +97,9 @@
   var pago = document.getElementById("compra-universal"), tele = pago && pago.querySelector(".familia .tv");
   if (tele) {
     var SOL = { x: .4995, y: .3565, r: .046 }, lejos = 1, paso = { t: 0 };
+    var frase = pago.querySelector(".lejos-texto"), radio = 0, fin = 0;
     pago.classList.add("lejos");
+    if (frase) frase.innerHTML = "<span>" + frase.textContent.trim().split(/\s+/).map(function (p) { return "<span>" + p + "</span>"; }).join(" ") + "</span>";
     var mide = function () {
       gsap.set(tele, { scale: 1 });
       var r = tele.getBoundingClientRect(), p = pago.getBoundingClientRect();
@@ -105,17 +107,22 @@
       var sx = r.left + r.width * SOL.x, sy = r.top - p.top + r.height * SOL.y;
       var d = Math.hypot(Math.max(sx, window.innerWidth - sx), Math.max(sy, window.innerHeight - sy));
       lejos = Math.max(1, d / (r.width * SOL.r));
+      radio = r.width * SOL.r;
+      // La frase aguanta entera hasta que el sol, al encogerse, mide el 85 % del ancho (o poco más que ella); luego se funde.
+      if (frase) fin = Math.max(window.innerWidth * .85, Math.hypot(frase.firstChild.offsetWidth, frase.firstChild.offsetHeight) * 1.05);
       pon();
     };
-    var pon = function () { gsap.set(tele, { scale: Math.pow(lejos, 1 - paso.t), transformOrigin: SOL.x * 100 + "% " + SOL.y * 100 + "%" }); };
+    var pon = function () {
+      var s = Math.pow(lejos, 1 - paso.t);
+      gsap.set(tele, { scale: s, transformOrigin: SOL.x * 100 + "% " + SOL.y * 100 + "%" });
+      if (frase) frase.style.opacity = Math.max(0, Math.min(1, (2 * radio * s - fin * .8) / (fin * .2)));
+    };
     mide();
     ScrollTrigger.addEventListener("refresh", mide);
     // Antes de alejarse, sobre el sol a pantalla completa, una frase se va encendiendo palabra a palabra.
-    var frase = pago.querySelector(".lejos-texto"), linea = gsap.timeline({ scrollTrigger: { trigger: pago, start: "top top", end: frase ? "+=420%" : "+=260%", pin: true, scrub: .6 } });
+    var linea = gsap.timeline({ scrollTrigger: { trigger: pago, start: "top top", end: frase ? "+=420%" : "+=260%", pin: true, scrub: .6 } });
     if (frase) {
-      frase.innerHTML = frase.textContent.trim().split(/\s+/).map(function (p) { return "<span>" + p + "</span>"; }).join(" ");
-      linea.to(frase.children, { color: "#3b2a06", duration: .3, stagger: .1, ease: "none" })
-        .to(frase, { opacity: 0, y: -24, duration: .5, ease: "power1.in" }, "+=.4");
+      linea.to(frase.querySelectorAll("span span"), { color: "#3b2a06", duration: .3, stagger: .1, ease: "none" }).to({}, { duration: .3 });
     }
     linea.to(paso, { t: 1, duration: frase ? 4 : 1, ease: "power1.inOut", onUpdate: pon });
   }
