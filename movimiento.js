@@ -132,12 +132,12 @@
   // (no se ve hasta que empieza a crecer) y crece al bajar hasta llenar la pantalla (Kike, 31-12-2026).
   var sol = document.querySelector(".sol");
   if (sol) {
-    var despues = sol.querySelector(".despues"), radio = { r: 0 };
+    var despues = sol.querySelector(".despues"), circulo = { r: 0 }; // nombre propio: «radio» es el del sol de la tele
     sol.classList.add("fijo");
     Array.prototype.forEach.call(sol.querySelectorAll("img"), function (f) { f.loading = "eager"; });
     gsap.timeline({ scrollTrigger: { trigger: sol, start: "top top", end: "+=150%", pin: true, scrub: .5, invalidateOnRefresh: true } })
-      .to(radio, { r: 1, ease: "power2.in", duration: 1, onUpdate: function () {
-        despues.style.clipPath = "circle(" + (radio.r * Math.hypot(sol.offsetWidth, sol.offsetHeight) / 2 * 1.02).toFixed(1) + "px at 50% 50%)"; } }, 0)
+      .to(circulo, { r: 1, ease: "power2.in", duration: 1, onUpdate: function () {
+        despues.style.clipPath = "circle(" + (circulo.r * Math.hypot(sol.offsetWidth, sol.offsetHeight) / 2 * 1.02).toFixed(1) + "px at 50% 50%)"; } }, 0)
       .fromTo(despues, { scale: 1.12 }, { scale: 1, ease: "none", duration: 1 }, 0)
       .to(sol.querySelector(".frase"), { y: -40, opacity: 0, ease: "none", duration: .5 }, .1);
   }
