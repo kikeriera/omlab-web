@@ -39,8 +39,8 @@ window.OmlabCielo = function (lienzo) {
   var haz = nodo("i", "capa haz");
   var vidrio = nodo("canvas", "delante"), delante = window.OmlabLuz(vidrio, true), ultimaLuz = -1e9;
   var faro = document.createElementNS(NS, "svg"); faro.setAttribute("viewBox", "-50 -50 100 100"); faro.setAttribute("class", "capa"); caja.appendChild(faro);
-  for (i = 0; i < 12; i++) { var ra = document.createElementNS(NS, "path"), w = i / 12 * 6.28319; ra.setAttribute("d", "M" + Math.cos(w) * 17 + " " + Math.sin(w) * 17 + "L" + Math.cos(w) * (i % 2 ? 30 : 42) + " " + Math.sin(w) * (i % 2 ? 30 : 42)); ra.setAttribute("stroke", "#FFF2C0"); ra.setAttribute("stroke-width", "3"); ra.setAttribute("stroke-linecap", "round"); faro.appendChild(ra); }
-  var luz = document.createElementNS(NS, "circle"); luz.setAttribute("r", 9); luz.setAttribute("fill", "#ffd36a"); faro.appendChild(luz);
+  // La linterna: un punto de luz con un resplandor suave alrededor, con rayos cortos y difusos (con rayos largos parecía un sol pequeño; Kike).
+  faro.innerHTML = '<defs><filter id="difuso" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter><radialGradient id="linterna"><stop offset="0" stop-color="#FFF2C0" stop-opacity=".95"/><stop offset=".18" stop-color="#FFF2C0" stop-opacity=".55"/><stop offset=".5" stop-color="#FFF2C0" stop-opacity=".14"/><stop offset="1" stop-color="#FFF2C0" stop-opacity="0"/></radialGradient></defs><circle r="48" fill="url(#linterna)"/><g stroke="#FFF2C0" stroke-width="2.4" stroke-linecap="round" opacity=".55" filter="url(#difuso)"><path d="M8.8 1.8L23.5 4.8"/><path d="M5.0 7.5L9.4 14.2"/><path d="M-1.8 8.8L-4.8 23.5"/><path d="M-7.5 5.0L-14.2 9.4"/><path d="M-8.8 -1.8L-23.5 -4.8"/><path d="M-5.0 -7.5L-9.4 -14.2"/><path d="M1.8 -8.8L4.8 -23.5"/><path d="M7.5 -5.0L14.2 -9.4"/></g><circle r="6" fill="#FFFBEA"/>';   // con unos rayos cortos y difuminados
 
   // Perfil de la cresta de la segunda ola (65 puntos, en píxeles de una imagen de 2600): el velero flota sobre ella.
   var PERFIL = [80, 79, 75, 71, 68, 66, 65, 65, 63, 61, 58, 53, 47, 41, 38, 35, 37, 38, 42, 49, 55, 61, 67, 71, 72, 72, 71, 70, 72, 72, 74, 77, 78, 79, 76, 70, 65, 59, 51, 46, 40, 37, 37, 40, 44, 48, 50, 52, 55, 56, 56, 58, 59, 64, 69, 72, 78, 83, 86, 86, 82, 77, 70, 63, 57];
@@ -81,10 +81,13 @@ window.OmlabCielo = function (lienzo) {
     var w0 = W * (movil ? .5 : .2), w1 = W * (movil ? 1.1 : .46), iw = w0 * Math.pow(w1 / w0, e), ih = iw * 618 / 1800;
     var ix = W * (movil ? .44 : .76) * (1 - e) + W * (movil ? -.02 : .45) * e, iy = hor - ih + H * .012 + iw * .012 - sube * (.55 + .6 * suave(.15, .8, D)); // un poco hundida de noche; sale del agua al amanecer
     isla.style.width = W * (movil ? 1.1 : .46) + "px"; pon(isla, ix, iy, "scale(" + (iw / w1).toFixed(4) + ")");
-    var giro = quieto ? -.8 : Math.cos(t * .7), lx = ix + iw * .1475, ly = iy + ih * .175;
-    // El haz gira: visto de lado se alarga hacia un lado, se encoge, destella al pasar de frente y se alarga hacia el otro.
-    faro.style.opacity = (negro * (quieto ? .9 : .35 + .65 * Math.pow(1 - Math.abs(giro), 2))).toFixed(3); pon(faro, lx - fl / 2, ly - fl / 2);
-    haz.style.opacity = (negro * Math.pow(Math.abs(giro), .7)).toFixed(3); pon(haz, lx, ly - hazAlto / 2, "rotate(" + (giro < 0 ? -2.5 : 2.5) + "deg) scaleX(" + giro.toFixed(3) + ")");
+    // El haz da la vuelta entera. Visto de lado: se alarga hacia un lado, viene hacia la cámara (se encoge, baja y la
+    // linterna destella), se alarga hacia el otro lado y se va por detrás, donde se ve más corto y tenue y, al apuntar
+    // justo en dirección contraria, la linterna queda apagada un momento.
+    var vuelta = quieto ? 2.5 : t * .75, giro = Math.cos(vuelta), frente = Math.sin(vuelta), espalda = Math.max(0, -frente), lx = ix + iw * .1475, ly = iy + ih * .175;
+    faro.style.opacity = (negro * (.32 * Math.pow(1 - espalda, 2) + .68 * Math.pow(Math.max(0, frente), 4))).toFixed(3); pon(faro, lx - fl / 2, ly - fl / 2);
+    haz.style.opacity = (negro * Math.pow(Math.abs(giro), .7) * (1 - .6 * espalda)).toFixed(3);
+    pon(haz, lx, ly - hazAlto / 2, "rotate(" + ((giro < 0 ? -1 : 1) * (2 + 4 * frente)).toFixed(2) + "deg) scaleX(" + (giro * (1 - .3 * espalda)).toFixed(3) + ")");
     // Olas: cada capa se mece a su ritmo.
     olas.forEach(function (o, n) { var ox = (W - ow) / 2 + Math.sin(t * (.16 + n * .03) + n * 1.9) * ow * .025 + (D - .5) * ow * .05 * (n % 2 ? 1 : -1), oy = hor - ow * 92 / 2600 - 4 + SEPARA[n] * H + Math.sin(t * (.5 + n * .07) + n) * (1.5 + n * .8); if (n === 1) { ola2x = ox; ola2y = oy; } pon(o, ox, oy); if (repite) { pon(copias[n][0], ox - ow + 1, oy, 'scaleX(-1)'); pon(copias[n][1], ox + ow - 1, oy, 'scaleX(-1)'); } });
     // Velero: cruza de derecha a izquierda con el amanecer.
