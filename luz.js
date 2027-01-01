@@ -16,7 +16,7 @@ window.OmlabLuz = function (lienzo, FRENTE) {
   var NEGRO = [0, 0, 0], BLANCO = [255, 255, 255], AZUL_NOCHE = [8, 13, 36];
   var SALIDAS = [-0.585, -0.45, -0.31];
 
-  var ctx = lienzo.getContext("2d", { alpha: !!FRENTE }), aparte = document.createElement("canvas"), otro = aparte.getContext("2d", { willReadFrequently: true });
+  var ctx = lienzo.getContext("2d", { alpha: !!FRENTE }), aparte = document.createElement("canvas"), otro = aparte.getContext("2d");
   var W = 0, H = 0, dpr = 1, paso = 0, quieto = false, inicio = performance.now() / 1000;
   var lanzadas = 0, salida = null, solAntes = -1;
   var isla = 0, G = null;   // de 0 (no se ve) a 1 (la isla de Tabarca, cerca)
@@ -30,7 +30,7 @@ window.OmlabLuz = function (lienzo, FRENTE) {
 
   // Una capa difuminada. Se dibuja en pequeño, se desenfoca ahí (en horizontal y en vertical) y se amplía:
   // se ve igual en todos los navegadores y cuesta muy poco, porque el lienzo pequeño tiene pocos puntos.
-  var tercero = document.createElement("canvas"), tres = tercero.getContext("2d", { willReadFrequently: true });
+  var tercero = document.createElement("canvas"), tres = tercero.getContext("2d");
   var PESOS = [-3, -2, -1, 0, 1, 2, 3].map(function (x) { return [x, Math.exp(-x * x / 5.6)]; });
   var suma7 = PESOS.reduce(function (a, p) { return a + p[1]; }, 0);
   function pasada(de, a, c, w, h, enX) {
@@ -40,7 +40,7 @@ window.OmlabLuz = function (lienzo, FRENTE) {
     c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
   }
   function capa(radio, suma, opacidad, dibuja) {
-    var e = Math.max(1, radio * 0.6), m = radio > 3 ? 4 : 0;   // m: margen, para que los bordes de la pantalla no se aclaren
+    var e = Math.max(1, radio * (radio < 12 ? 0.85 : 0.6)), m = radio > 3 ? 4 : 0;   // m: margen, para que los bordes de la pantalla no se aclaren
     var w = Math.max(2, Math.ceil(W / e)) + 2 * m, h = Math.max(2, Math.ceil(H / e)) + 2 * m;
     if (aparte.width !== w || aparte.height !== h) { aparte.width = w; aparte.height = h; }
     otro.setTransform(1, 0, 0, 1, 0, 0);

@@ -5,7 +5,11 @@ window.OmlabCielo = function (lienzo) {
   var caja = lienzo.parentNode, NS = "http://www.w3.org/2000/svg", R = BASE + "img/papel/", PEQUE = window.innerWidth < 720 && /^(ola|sol|isla|barco)/;
   caja.classList.add("papel");
   function nodo(t, clase, padre) { var e = document.createElement(t); if (clase) e.className = clase; (padre || caja).appendChild(e); return e; }
-  function foto(n, padre, clase) { var e = nodo("img", clase, padre); e.src = R + n + (PEQUE && PEQUE.test(n) ? "-m" : "") + ".webp"; e.alt = ""; e.decoding = "sync"; return e; }
+  function foto(n, padre, clase) { var e = nodo("img", clase, padre); var u = R + n + (PEQUE && PEQUE.test(n) ? "-m" : "") + ".webp?v=2"; e.alt = "";   // al cambiar las imágenes, subir este número aquí y en las precargas de index.html
+    // Primero lo que se ve al abrir, de noche: la isla, el velero y las dos primeras olas. Lo demás se pide cuando esas han llegado.
+    if (/^(isla|barco|ola1|ola2)$/.test(n)) { e.decoding = "sync"; e.src = u; primeras.push(e); } else { e.decoding = "async"; despues.push([e, u]); }
+    return e; }
+  var primeras = [], despues = [];
   function lim(v) { return Math.max(0, Math.min(1, v)); }
   function suave(a, b, v) { v = lim((v - a) / (b - a)); return v * v * (3 - 2 * v); }
   function entre(pts, v) { for (var i = 1; i < pts.length; i++) if (v <= pts[i][0]) { var t = (v - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0]); t = t * t * (3 - 2 * t); return pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t; } return pts[pts.length - 1][1]; }
@@ -17,7 +21,6 @@ window.OmlabCielo = function (lienzo) {
   function color(v) { var x = Math.pow(entre(LUCES, v), 1.35) * 8, i = Math.min(7, Math.floor(x)), t = x - i; return MEDIO[i].map(function (c, k) { return c + (MEDIO[i + 1][k] - c) * t; }); }
   lienzo.className = "detras";
   var detras = window.OmlabLuz(lienzo, false);
-  var fondo = nodo("i", "fondo");
   // Sol: los anillos respiran (4 segundos al inhalar y 6 al exhalar).
   var sol = nodo("i", "capa"), anillos = document.createElementNS(NS, "svg"); sol.appendChild(anillos);
   anillos.setAttribute("viewBox", "-580 -580 1160 1160"); anillos.setAttribute("class", "respira");
@@ -33,7 +36,7 @@ window.OmlabCielo = function (lienzo) {
   var isla = foto("isla", caja, "capa"), olas = [], barco, brillo;
   for (i = 1; i <= 5; i++) { olas.push(foto("ola" + i, caja, "capa")); if (i === 1) barco = foto("barco", caja, "capa"); }
   // En pantallas anchas las olas no crecen: se repiten a los lados, en espejo para que el borde case.
-  var copias = olas.map(function (o) { return [-1, 1].map(function (s) { var c = o.cloneNode(false); caja.insertBefore(c, o.nextSibling); return c; }); });
+  var copias = olas.map(function (o) { return [-1, 1].map(function (s) { var c = o.cloneNode(false); caja.insertBefore(c, o.nextSibling); if (!o.src) o.addEventListener("load", function () { c.src = o.src; }); return c; }); });
   brillo = foto("brillo", caja, "capa");
   // De noche el faro barre el mar con su haz.
   var haz = nodo("i", "capa haz"), deslumbre = nodo("i", "capa deslumbre");
@@ -46,7 +49,13 @@ window.OmlabCielo = function (lienzo) {
   var PERFIL = [80, 79, 75, 71, 68, 66, 65, 65, 63, 61, 58, 53, 47, 41, 38, 35, 37, 38, 42, 49, 55, 61, 67, 71, 72, 72, 71, 70, 72, 72, 74, 77, 78, 79, 76, 70, 65, 59, 51, 46, 40, 37, 37, 40, 44, 48, 50, 52, 55, 56, 56, 58, 59, 64, 69, 72, 78, 83, 86, 86, 82, 77, 70, 63, 57];
   function cresta(u) { u = Math.abs(u); if (u > 1) u = 2 - u; u = lim(u) * 64; var i = Math.min(63, Math.floor(u)); return (PERFIL[i] + (PERFIL[i + 1] - PERFIL[i]) * (u - i)) * ow / 2600; }
   var ola2x = 0, ola2y = 0, intervalo = 38;
-  var frenteVisto = true, repite = false, sombraDe = "", W, H, movil, paso = 0, z = 0, quieto = false, ini = performance.now(), SEPARA = [0, .05, .105, .165, .23];
+  (function () {
+    var faltan = primeras.length, hecho = false;
+    function sigue() { if (hecho) return; hecho = true; despues.forEach(function (d) { d[0].src = d[1]; }); }
+    primeras.forEach(function (e) { if (e.complete) faltan--; else e.addEventListener("load", function () { if (--faltan <= 0) sigue(); }); e.addEventListener("error", sigue); });
+    if (faltan <= 0) sigue(); setTimeout(sigue, 2500);
+  })();
+  var pasoVisto = -1, frenteVisto = true, repite = false, sombraDe = "", W, H, movil, paso = 0, z = 0, quieto = false, ini = performance.now(), SEPARA = [0, .05, .105, .165, .23];
   function pon(e, x, y, s) { e.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)" + (s != null ? " " + s : ""); }
   function dibuja(ms) {
     var t = quieto ? 0 : (ms - ini) / 1000, D = paso, e = z * z * (3 - 2 * z);
@@ -62,7 +71,8 @@ window.OmlabCielo = function (lienzo) {
     var sy = hor + d * .75 - (hor + d * .75 - H * (movil ? .11 : .27)) * suave(movil ? .2 : .3, .68, D);
     if (movil) sy += H * .02 * e; else sy += H * .02 * e;
     sol.style.opacity = suave(.1, .2, D); pon(sol, sx, sy);
-    if (quieto || ms - ultimaLuz > intervalo) {
+    if (quieto || ms - ultimaLuz > (D !== pasoVisto ? (movil ? 48 : 38) : intervalo)) {   // mientras se baja, el cielo sigue al sol sin retraso
+      pasoVisto = D;
       ultimaLuz = ms; var antes = performance.now(), geo = { h: hor, x: sx, y: sy, d: d, e: e }, pl = entre(LUCES, D), hayFrente = pl > .04;
       detras.dibuja(ms, pl, geo);
       // De noche delante no hay nada que pintar: se quita el lienzo para que el móvil no cargue con él.
