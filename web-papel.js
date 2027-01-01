@@ -93,6 +93,8 @@
       cielo.style.opacity = "0";
       setTimeout(function () { pinta(n); cielo.style.opacity = "1"; }, 350);
     } else {
+      // Si no hay nada que mover (al abrir la página), no se anima: repintaba la escena entera en cada fotograma.
+      if (Math.abs(estado.p - p) < 1e-4 && Math.abs(estado.z - z) < 1e-4) return;
       gsap.to(estado, { p: p, duration: 0.7, ease: "power2.out", overwrite: "auto", onUpdate: function () { pinta(estado.p); } });
       // La cámara sigue al dedo con más calma que el amanecer: arranca y frena despacio.
       gsap.to(estado, { z: z, duration: 1.4, ease: "power3.out", overwrite: "auto", onUpdate: function () { acerca(estado.z); } });
@@ -128,7 +130,13 @@
       if (i === 0) return;
       var disparo = { trigger: esc, start: "top 68%", once: true };
       var palabras = esc.querySelectorAll(".palabra");
-      if (palabras.length) gsap.from(palabras, { opacity: 0, y: "0.5em", filter: "blur(8px)", duration: 1.1, ease: "power3.out", stagger: 0.09, scrollTrigger: disparo });
+      // El desenfoque solo se pone cuando el titular entra: puesto desde la carga en todos a la vez, frenaba la página.
+      if (palabras.length) {
+        gsap.set(palabras, { opacity: 0, y: "0.5em" });
+        ScrollTrigger.create({ trigger: esc, start: "top 68%", once: true, onEnter: function () {
+          gsap.fromTo(palabras, { opacity: 0, y: "0.5em", filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.1, ease: "power3.out", stagger: 0.09, clearProps: "filter" });
+        } });
+      }
       var piezas = esc.querySelectorAll(".etiqueta, .entrada, .contenido > .boton, .contenido > .nota, .contenido > .ir, .texto > .nota, .tarjeta, .cifras > div, .funciones h3, .funciones p"); // los marcos de iPhone no se animan (normas de Apple)
       gsap.from(piezas, { opacity: 0, y: 36, duration: 0.9, ease: "power3.out", stagger: 0.07, delay: 0.35, scrollTrigger: disparo });
     });

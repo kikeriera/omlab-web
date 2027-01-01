@@ -146,8 +146,8 @@ window.OmlabCielo = function (lienzo) {
   window.addEventListener("resize", function () { mide(); dibuja(performance.now()); });
   mide(); dibuja(performance.now());
   return {
-    pon: function (p) { paso = lim(p); if (quieto || !enMarcha) dibuja(quieto ? 0 : performance.now()); },
-    isla: function (v) { z = lim(v); if (quieto || !enMarcha) dibuja(quieto ? 0 : performance.now()); },
+    pon: function (p) { p = lim(p); if (p === paso) return; paso = p; if (quieto || !enMarcha) dibuja(quieto ? 0 : performance.now()); },
+    isla: function (v) { v = lim(v); if (v === z) return; z = v; if (quieto || !enMarcha) dibuja(quieto ? 0 : performance.now()); },
     quieto: function (q) { quieto = !!q; detras.quieto(quieto); delante.quieto(quieto); dibuja(performance.now()); },
     // true si sobre este cielo hay que escribir en oscuro.
     claro: function (p) { var c = color(lim(p)).map(function (v) { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2] > .3; }
