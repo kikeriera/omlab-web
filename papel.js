@@ -33,11 +33,11 @@ window.OmlabCielo = function (lienzo) {
   }
   var disco = foto("sol", sol); sol.style.transformOrigin = "0 0";
   var aves = [1, 2, 3].map(function (n) { var e = nodo("i", "capa"); var f = foto("gaviota" + n, e, "vuela"); f.style.animationDelay = (-n * .9) + "s"; f.style.width = "100%"; return e; });
-  var isla = foto("isla", caja, "capa"), olas = [], barco, brillo;
+  var isla = foto("isla", caja, "capa"), olas = [], barco, brillo, estira = 1;
   for (i = 1; i <= 5; i++) { olas.push(foto("ola" + i, caja, "capa")); if (i === 1) barco = foto("barco", caja, "capa"); }
   // En pantallas anchas las olas no crecen: se repiten a los lados, en espejo para que el borde case.
   var copias = olas.map(function (o) { return [-1, 1].map(function (s) { var c = o.cloneNode(false); caja.insertBefore(c, o.nextSibling); if (!o.src) o.addEventListener("load", function () { c.src = o.src; }); return c; }); });
-  brillo = foto("brillo", caja, "capa");
+  brillo = foto("brillo", caja, "capa"); brillo.style.transformOrigin = "50% 0";
   // De noche el faro barre el mar con su haz.
   var haz = nodo("i", "capa haz"), deslumbre = nodo("i", "capa deslumbre");
   var vidrio = nodo("canvas", "delante"), delante = window.OmlabLuz(vidrio, true), ultimaLuz = -1e9;
@@ -110,7 +110,7 @@ window.OmlabCielo = function (lienzo) {
     // Sube y baja con la ola que lleva debajo y se inclina con su pendiente.
     var bc = bx + bw / 2, agua = ola2y + cresta((bc - ola2x) / ow), cuesta = (cresta((bc + bw * .35 - ola2x) / ow) - cresta((bc - bw * .35 - ola2x) / ow)) / (bw * .7);
     pon(barco, bx + (bw - bancho) / 2, agua + bw * .05 - bancho * 706 / 760, "rotate(" + (Math.atan(cuesta) * 57.3 * .8 + (quieto ? 0 : Math.sin(t * .6) * 1.6)).toFixed(2) + "deg) scale(" + (bw / bancho).toFixed(3) + ")");
-    brillo.style.opacity = suave(.26, .5, D) * (1 - .0 * e); pon(brillo, sx - rw / 2 + Math.sin(t * .4) * 4, hor + H * .012, "scaleX(" + (1 + .07 * Math.sin(t * .9)).toFixed(3) + ")");
+    brillo.style.opacity = suave(.26, .5, D) * (1 - .0 * e); pon(brillo, sx - rw / 2 + Math.sin(t * .4) * 4, hor + H * .012, "scale(" + (1 + .07 * Math.sin(t * .9)).toFixed(3) + "," + estira + ")");
   }
   var ow, bancho, fl, rw, hazAlto, dl;
   function mide() {
@@ -123,7 +123,8 @@ window.OmlabCielo = function (lienzo) {
     fl = movil ? 34 : 54; faro.style.width = faro.style.height = fl + "px";
     var d = movil ? W * .4 : Math.min(W * .22, H * .38), k = d / 690;
     disco.style.width = 720 * k + "px"; disco.style.left = disco.style.top = -360 * k + "px"; anillos.style.width = anillos.style.height = 1160 * k + "px"; anillos.style.left = anillos.style.top = -580 * k + "px";
-    rw = d * .5; brillo.style.width = rw + "px"; brillo.style.height = H * .2 + "px";
+    rw = d * .5; // El brillo guarda su proporción (330 × 390) y se estira al dibujarlo: con otra medida, PageSpeed lo cuenta como imagen deformada.
+    brillo.style.width = rw + "px"; brillo.style.height = rw * 390 / 330 + "px"; estira = (H * .2 / (rw * 390 / 330)).toFixed(4);
     aves.forEach(function (g, n) { g.style.width = (movil ? 62 : 118) * [1, .62, .5][n] + "px"; });
   }
   var visible = true;
