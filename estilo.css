@@ -658,7 +658,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 }
 @media (prefers-reduced-motion: reduce) { .blog-lista img { transition: none; } .blog-lista a:hover img { scale: 1; } }
 .pagina .texto .blog-portada { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 20%; border-radius: 22px; margin-top: 1.5rem; }
-.pagina .texto .blog-portada[src$=".svg"] { aspect-ratio: 3 / 2; } /* los dibujos se ven enteros */
+.pagina .texto .blog-portada[src*="dibujo-"] { aspect-ratio: 3 / 2; } /* los dibujos se ven enteros */
 .pagina .texto .blog-min { margin-top: .5rem; font-size: .875rem; color: #6e6e73; }
 .pagina .texto .blog-fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 1.25rem; }
 .pagina .texto .blog-fotos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
