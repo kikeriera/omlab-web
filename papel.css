@@ -22,3 +22,4 @@ body .escena { color: var(--tinta); transition: color .35s linear; }
 
 /* En móvil la nota de las voces cae sobre las olas: va en una pastilla de papel para que se lea. */
 @media (max-width: 719px) { #voces .nota { display: table; margin-left: auto; margin-right: auto; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, .88); color: #1d1d1f; } }
+#cielo .haz { transform-origin: 0 50%; clip-path: polygon(0 44%, 100% 0, 100% 100%, 0 56%); background: linear-gradient(90deg, rgba(255, 242, 192, .6), rgba(255, 242, 192, .16) 50%, rgba(255, 242, 192, 0)); pointer-events: none; }

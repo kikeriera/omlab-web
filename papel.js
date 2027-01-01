@@ -35,11 +35,17 @@ window.OmlabCielo = function (lienzo) {
   // En pantallas anchas las olas no crecen: se repiten a los lados, en espejo para que el borde case.
   var copias = olas.map(function (o) { return [-1, 1].map(function (s) { var c = o.cloneNode(false); caja.insertBefore(c, o.nextSibling); return c; }); });
   brillo = foto("brillo", caja, "capa");
+  // De noche el faro barre el mar con su haz.
+  var haz = nodo("i", "capa haz");
   var vidrio = nodo("canvas", "delante"), delante = window.OmlabLuz(vidrio, true), ultimaLuz = -1e9;
   var faro = document.createElementNS(NS, "svg"); faro.setAttribute("viewBox", "-50 -50 100 100"); faro.setAttribute("class", "capa"); caja.appendChild(faro);
   for (i = 0; i < 12; i++) { var ra = document.createElementNS(NS, "path"), w = i / 12 * 6.28319; ra.setAttribute("d", "M" + Math.cos(w) * 17 + " " + Math.sin(w) * 17 + "L" + Math.cos(w) * (i % 2 ? 30 : 42) + " " + Math.sin(w) * (i % 2 ? 30 : 42)); ra.setAttribute("stroke", "#FFF2C0"); ra.setAttribute("stroke-width", "3"); ra.setAttribute("stroke-linecap", "round"); faro.appendChild(ra); }
   var luz = document.createElementNS(NS, "circle"); luz.setAttribute("r", 9); luz.setAttribute("fill", "#ffd36a"); faro.appendChild(luz);
 
+  // Perfil de la cresta de la segunda ola (65 puntos, en píxeles de una imagen de 2600): el velero flota sobre ella.
+  var PERFIL = [80, 79, 75, 71, 68, 66, 65, 65, 63, 61, 58, 53, 47, 41, 38, 35, 37, 38, 42, 49, 55, 61, 67, 71, 72, 72, 71, 70, 72, 72, 74, 77, 78, 79, 76, 70, 65, 59, 51, 46, 40, 37, 37, 40, 44, 48, 50, 52, 55, 56, 56, 58, 59, 64, 69, 72, 78, 83, 86, 86, 82, 77, 70, 63, 57];
+  function cresta(u) { u = Math.abs(u); if (u > 1) u = 2 - u; u = lim(u) * 64; var i = Math.min(63, Math.floor(u)); return (PERFIL[i] + (PERFIL[i + 1] - PERFIL[i]) * (u - i)) * ow / 2600; }
+  var ola2x = 0, ola2y = 0, intervalo = 38;
   var frenteVisto = true, repite = false, sombraDe = "", W, H, movil, paso = 0, z = 0, quieto = false, ini = performance.now(), SEPARA = [0, .05, .105, .165, .23];
   function pon(e, x, y, s) { e.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)" + (s != null ? " " + s : ""); }
   function dibuja(ms) {
@@ -52,40 +58,49 @@ window.OmlabCielo = function (lienzo) {
     // La primera ola va algo más alta que el horizonte para taparlo; la isla y el velero suben con ella.
     var sube = ow * 14 / 2600 + 4;
     // Sol.
-    var d = movil ? W * .4 : Math.min(W * .22, H * .38), sx = W * entre(movil ? [[0, .5], [.5, .5], [.72, .88], [1, .88]] : [[0, .245], [.68, .245], [.78, .12], [.86, .12], [1, .9]], D);
+    var d = movil ? W * .4 : Math.min(W * .22, H * .38), sx = W * entre(movil ? [[0, .5], [.5, .5], [.72, .88], [1, .88]] : [[0, .245], [.42, .245], [.58, .905], [1, .905]], D);
     var sy = hor + d * .75 - (hor + d * .75 - H * (movil ? .11 : .27)) * suave(movil ? .2 : .3, .68, D);
     if (movil) sy += H * .02 * e; else sy += H * .02 * e;
     sol.style.opacity = suave(.1, .2, D); pon(sol, sx, sy);
-    if (quieto || ms - ultimaLuz > (movil ? 48 : 38)) {
-      ultimaLuz = ms; var geo = { h: hor, x: sx, y: sy, d: d }, pl = entre(LUCES, D), hayFrente = pl > .04;
+    if (quieto || ms - ultimaLuz > intervalo) {
+      ultimaLuz = ms; var antes = performance.now(), geo = { h: hor, x: sx, y: sy, d: d, e: e }, pl = entre(LUCES, D), hayFrente = pl > .04;
       detras.dibuja(ms, pl, geo);
       // De noche delante no hay nada que pintar: se quita el lienzo para que el móvil no cargue con él.
       if (hayFrente !== frenteVisto) { frenteVisto = hayFrente; vidrio.style.display = hayFrente ? "" : "none"; }
       if (hayFrente) delante.dibuja(ms, pl, geo);
+      // El cielo cambia despacio: si el dispositivo tarda en pintarlo, se repinta menos veces y el papel sigue fluido.
+      intervalo += (Math.max(movil ? 48 : 38, Math.min(140, (performance.now() - antes) * 3.5)) - intervalo) * .2;
     }
     // Gaviotas: pasan despacio, de día.
     aves.forEach(function (g, n) {
       var x = ((t * (9 + n * 2) / 1000 * Math.max(1, 1400 / W) + [.62, .74, .86][n]) % 1.25 - .12) * W, y = H * [.2, .12, .27][n] + Math.sin(t * .5 + n * 2) * 7;
-      g.style.opacity = suave(.52, .64, D); pon(g, x, y);
+      var llega = suave(.5 + n * .035, .62 + n * .035, D);   // entran desde la izquierda al salir el sol, una detrás de otra
+      g.style.opacity = llega > .01 ? 1 : 0; pon(g, x - (1 - llega) * (x + W * .2), y - (1 - llega) * H * .06);
     });
     // Isla.
     var w0 = W * (movil ? .5 : .2), w1 = W * (movil ? 1.1 : .46), iw = w0 * Math.pow(w1 / w0, e), ih = iw * 618 / 1800;
     var ix = W * (movil ? .44 : .76) * (1 - e) + W * (movil ? -.02 : .45) * e, iy = hor - ih + H * .012 + iw * .012 - sube * (.55 + .6 * suave(.15, .8, D)); // un poco hundida de noche; sale del agua al amanecer
     isla.style.width = W * (movil ? 1.1 : .46) + "px"; pon(isla, ix, iy, "scale(" + (iw / w1).toFixed(4) + ")");
-    faro.style.opacity = (negro * (quieto ? .9 : .55 + .45 * Math.sin(t * 1.3))).toFixed(3); pon(faro, ix + iw * .1475 - fl / 2, iy + ih * .175 - fl / 2);
+    var giro = quieto ? -.8 : Math.cos(t * .7), lx = ix + iw * .1475, ly = iy + ih * .175;
+    // El haz gira: visto de lado se alarga hacia un lado, se encoge, destella al pasar de frente y se alarga hacia el otro.
+    faro.style.opacity = (negro * (quieto ? .9 : .35 + .65 * Math.pow(1 - Math.abs(giro), 2))).toFixed(3); pon(faro, lx - fl / 2, ly - fl / 2);
+    haz.style.opacity = (negro * Math.pow(Math.abs(giro), .7)).toFixed(3); pon(haz, lx, ly - hazAlto / 2, "rotate(" + (giro < 0 ? -2.5 : 2.5) + "deg) scaleX(" + giro.toFixed(3) + ")");
     // Olas: cada capa se mece a su ritmo.
-    olas.forEach(function (o, n) { var ox = (W - ow) / 2 + Math.sin(t * (.16 + n * .03) + n * 1.9) * ow * .025 + (D - .5) * ow * .05 * (n % 2 ? 1 : -1), oy = hor - ow * 92 / 2600 - 4 + SEPARA[n] * H + Math.sin(t * (.5 + n * .07) + n) * (1.5 + n * .8); pon(o, ox, oy); if (repite) { pon(copias[n][0], ox - ow + 1, oy, 'scaleX(-1)'); pon(copias[n][1], ox + ow - 1, oy, 'scaleX(-1)'); } });
+    olas.forEach(function (o, n) { var ox = (W - ow) / 2 + Math.sin(t * (.16 + n * .03) + n * 1.9) * ow * .025 + (D - .5) * ow * .05 * (n % 2 ? 1 : -1), oy = hor - ow * 92 / 2600 - 4 + SEPARA[n] * H + Math.sin(t * (.5 + n * .07) + n) * (1.5 + n * .8); if (n === 1) { ola2x = ox; ola2y = oy; } pon(o, ox, oy); if (repite) { pon(copias[n][0], ox - ow + 1, oy, 'scaleX(-1)'); pon(copias[n][1], ox + ow - 1, oy, 'scaleX(-1)'); } });
     // Velero: cruza de derecha a izquierda con el amanecer.
     var bw = bancho * (1 + .25 * e), bx = W * entre(movil ? [[0, .78], [1, .1]] : [[0, .84], [.3, .6], [.48, .32], [.74, .22], [1, .1]], D) - bw / 2;
-    pon(barco, bx, hor + H * .03 - sube - bw * 706 / 760 + Math.sin(t * .8) * 2.5, "rotate(" + (quieto ? 0 : Math.sin(t * .6) * 1.6).toFixed(2) + "deg) scale(" + (bw / bancho).toFixed(3) + ")");
+    // Sube y baja con la ola que lleva debajo y se inclina con su pendiente.
+    var bc = bx + bw / 2, agua = ola2y + cresta((bc - ola2x) / ow), cuesta = (cresta((bc + bw * .35 - ola2x) / ow) - cresta((bc - bw * .35 - ola2x) / ow)) / (bw * .7);
+    pon(barco, bx + (bw - bancho) / 2, agua + bw * .05 - bancho * 706 / 760, "rotate(" + (Math.atan(cuesta) * 57.3 * .8 + (quieto ? 0 : Math.sin(t * .6) * 1.6)).toFixed(2) + "deg) scale(" + (bw / bancho).toFixed(3) + ")");
     brillo.style.opacity = suave(.26, .5, D) * (1 - .0 * e); pon(brillo, sx - rw / 2 + Math.sin(t * .4) * 4, hor + H * .012, "scaleX(" + (1 + .07 * Math.sin(t * .9)).toFixed(3) + ")");
   }
-  var ow, bancho, fl, rw;
+  var ow, bancho, fl, rw, hazAlto;
   function mide() {
     W = caja.clientWidth; H = caja.clientHeight; movil = W < 720;
     ow = Math.min(Math.max(W * 1.14, 1500), Math.max(1500, H * 1.9)); repite = ow < W * 1.14;
     olas.forEach(function (o, n) { o.style.width = ow + "px"; copias[n].forEach(function (c) { c.style.width = ow + "px"; c.style.display = repite ? "" : "none"; }); });
     bancho = movil ? W * .13 : Math.min(W * .055, 92); barco.style.width = bancho + "px"; barco.style.transformOrigin = "50% 100%"; isla.style.transformOrigin = "0 0";
+    var hazLargo = movil ? W * .8 : Math.min(W * .36, 620); hazAlto = hazLargo * .17; haz.style.width = hazLargo + "px"; haz.style.height = hazAlto + "px";
     fl = movil ? 34 : 54; faro.style.width = faro.style.height = fl + "px";
     var d = movil ? W * .4 : Math.min(W * .22, H * .38), k = d / 690;
     disco.style.width = 720 * k + "px"; disco.style.left = disco.style.top = -360 * k + "px"; anillos.style.width = anillos.style.height = 1160 * k + "px"; anillos.style.left = anillos.style.top = -580 * k + "px";

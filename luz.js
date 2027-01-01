@@ -335,16 +335,17 @@ window.OmlabLuz = function (lienzo, FRENTE) {
       var anchoReflejo = Math.min(W, d * 5.2);
       for (k = 0; k < Math.round(110 * Math.min(2, amplio)); k++) {
         var pp = Math.pow(az(k, 1), 1.8), yy = my + mh * (0.004 + pp * 0.55), ab = anchoReflejo * (0.03 + pp * 0.26), lado = az(k, 2) + az(k, 3) - 1;
-        var ww = (2 + pp * 46) * (0.4 + az(k, 4)), hh = 0.8 + pp * 3.4;
+        var ww = (2 + pp * 46) * (0.4 + az(k, 4)) * (FRENTE ? 1.25 : 1), hh = (0.8 + pp * 3.4) * (FRENTE ? 1.3 : 1);
         var chispa = quieto ? 0.8 : 0.5 + 0.5 * Math.sin(s * (1.2 + az(k, 5) * 2.4) + az(k, 6) * 6.283);
         var fz = Math.pow(chispa, 3) * (1 - pp * 0.8) * brillo * (pp < 0.06 ? 1 : tenue);
-        ctx.fillStyle = tinta(luz, fz);
+        // Sobre las olas de papel, claras y rayadas, los destellos necesitan más fuerza para verse (Kike los echaba de menos).
+        ctx.fillStyle = FRENTE ? tinta(BLANCO, Math.min(1, fz * 4.5)) : tinta(luz, fz);
         ctx.beginPath(); elipse(ctx, cx + lado * ab + Math.sin(s * 0.4 + az(k, 7) * 6.283) * pp * 6 - ww / 2, yy, ww, hh); ctx.fill();
       }
       ctx.restore();
     }
 
-    var e = 0;
+    var e = G && G.e || 0;   // el plano final, cuando la cámara se acerca a la isla
     // Brillo de lente cuando el sol ya está alto: halo, raya de luz, rayos anchos y círculos en diagonal.
     if (sol > 0.45) {
       // En el plano final el resplandor se hace más transparente, para no tapar la isla ni el texto (Kike).
@@ -356,7 +357,7 @@ window.OmlabLuz = function (lienzo, FRENTE) {
       g.addColorStop(0, tinta(luz, 0.35)); g.addColorStop(0.5, tinta(luz, 0.08)); g.addColorStop(1, tinta(luz, 0));
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, halo, 0, 6.2832); ctx.fill();
       ctx.restore();
-      capa(9 * gordo, true, fl, function (c) { c.fillStyle = tinta(luz, 0.3); c.beginPath(); elipse(c, cx - W * 0.6, cy - 5, W * 1.2, 10); c.fill(); });
+      capa(9 * gordo, true, fl, function (c) { c.fillStyle = tinta(luz, FRENTE ? 0.5 : 0.3); c.beginPath(); elipse(c, cx - W * 0.6, cy - 5, W * 1.2, 10); c.fill(); });
       // Más real al final (Kike): una bruma de luz ancha alrededor del sol y rayos más finos, desiguales y difusos.
       if (e > 0.02) {
         ctx.save(); ctx.globalCompositeOperation = "lighter";
@@ -366,8 +367,8 @@ window.OmlabLuz = function (lienzo, FRENTE) {
         ctx.restore();
       }
       var fino = 0.11 - 0.065 * e;
-      capa((22 + 16 * e) * gordo, true, fl, function (c) {
-        c.fillStyle = tinta(luz, 0.2);
+      capa((FRENTE ? 17 : 22 + 16 * e) * gordo, true, fl, function (c) {
+        c.fillStyle = tinta(luz, FRENTE ? 0.52 : 0.2);   // el rayo de sol en la lente, más marcado sobre el cielo claro
         for (var n = 0; n < 7; n++) {
           var an = n / 7 * 6.2832 + 0.5 + vivo * (0.16 * Math.sin(s * 0.23 + n * 1.3) + 0.1 * Math.sin(s * 0.11)), lg = D * (n % 2 === 0 ? 1.5 : 1.15) * (1 + e * ([0.9, 0.2, 0.55, 0.05, 0.75, 0.35, 0.6][n] - 0.35) * 0.9) * (1 + vivo * 0.09 * Math.sin(s * 0.37 + n * 2.1));
           c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(an - fino) * lg, cy + Math.sin(an - fino) * lg); c.lineTo(cx + Math.cos(an + fino) * lg, cy + Math.sin(an + fino) * lg); c.closePath(); c.fill();
@@ -379,7 +380,7 @@ window.OmlabLuz = function (lienzo, FRENTE) {
          [1.0, 0.05, [153, 204, 255], 0.09, 0], [1.2, 0.16, [255, 217, 153], 0.07, 0]].forEach(function (F) {
           var qx = cx + base * (0.36 + vivo * 0.012 * Math.sin(s * 0.19)) * F[0], qy = cy + H * 0.42 * F[0], r = base * F[1] * (1 + vivo * 0.06 * Math.sin(s * 0.29 + F[0] * 4));
           c.beginPath(); c.arc(qx, qy, r, 0, 6.2832);
-          if (F[4]) { c.strokeStyle = tinta(F[2], F[3] * 1.6); c.lineWidth = 2; c.stroke(); } else { c.fillStyle = tinta(F[2], F[3]); c.fill(); }
+          var fq = FRENTE ? 2.6 : 1; if (F[4]) { c.strokeStyle = tinta(F[2], F[3] * 1.6 * fq); c.lineWidth = 2; c.stroke(); } else { c.fillStyle = tinta(F[2], F[3] * fq); c.fill(); }
         });
       });
     }
