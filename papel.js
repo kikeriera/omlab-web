@@ -32,19 +32,21 @@ window.OmlabCielo = function (lienzo) {
   var aves = [1, 2, 3].map(function (n) { var e = nodo("i", "capa"); var f = foto("gaviota" + n, e, "vuela"); f.style.animationDelay = (-n * .9) + "s"; f.style.width = "100%"; return e; });
   var isla = foto("isla", caja, "capa"), olas = [], barco, brillo;
   for (i = 1; i <= 5; i++) { olas.push(foto("ola" + i, caja, "capa")); if (i === 1) barco = foto("barco", caja, "capa"); }
+  // En pantallas anchas las olas no crecen: se repiten a los lados, en espejo para que el borde case.
+  var copias = olas.map(function (o) { return [-1, 1].map(function (s) { var c = o.cloneNode(false); caja.insertBefore(c, o.nextSibling); return c; }); });
   brillo = foto("brillo", caja, "capa");
   var vidrio = nodo("canvas", "delante"), delante = window.OmlabLuz(vidrio, true), ultimaLuz = -1e9;
   var faro = document.createElementNS(NS, "svg"); faro.setAttribute("viewBox", "-50 -50 100 100"); faro.setAttribute("class", "capa"); caja.appendChild(faro);
   for (i = 0; i < 12; i++) { var ra = document.createElementNS(NS, "path"), w = i / 12 * 6.28319; ra.setAttribute("d", "M" + Math.cos(w) * 17 + " " + Math.sin(w) * 17 + "L" + Math.cos(w) * (i % 2 ? 30 : 42) + " " + Math.sin(w) * (i % 2 ? 30 : 42)); ra.setAttribute("stroke", "#FFF2C0"); ra.setAttribute("stroke-width", "3"); ra.setAttribute("stroke-linecap", "round"); faro.appendChild(ra); }
   var luz = document.createElementNS(NS, "circle"); luz.setAttribute("r", 9); luz.setAttribute("fill", "#ffd36a"); faro.appendChild(luz);
 
-  var sombraDe = "", W, H, movil, paso = 0, z = 0, quieto = false, ini = performance.now(), SEPARA = [0, .05, .105, .165, .23];
+  var repite = false, sombraDe = "", W, H, movil, paso = 0, z = 0, quieto = false, ini = performance.now(), SEPARA = [0, .05, .105, .165, .23];
   function pon(e, x, y, s) { e.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)" + (s != null ? " " + s : ""); }
   function dibuja(ms) {
     var t = quieto ? 0 : (ms - ini) / 1000, D = paso, e = z * z * (3 - 2 * z);
     var negro = 1 - suave(.1, .48, D);
     var luzPapel = (.07 + .93 * suave(.1, .52, D)).toFixed(2);
-    if (luzPapel !== sombraDe) { sombraDe = luzPapel; var f = luzPapel === '1.00' ? '' : 'brightness(' + luzPapel + ') saturate(' + (.4 + .6 * luzPapel).toFixed(2) + ')'; olas.concat([isla, barco]).forEach(function (o) { o.style.filter = f; }); }
+    if (luzPapel !== sombraDe) { sombraDe = luzPapel; var f = luzPapel === '1.00' ? '' : 'brightness(' + luzPapel + ') saturate(' + (.4 + .6 * luzPapel).toFixed(2) + ')'; olas.concat([isla, barco], copias[0], copias[1], copias[2], copias[3], copias[4]).forEach(function (o) { o.style.filter = f; }); }
     // El horizonte baja mientras se lee y vuelve a subir al final, para que la isla se vea entera sobre el pie.
     var hor = H * (entre(movil ? [[0, .8], [.2, .84], [.86, .84], [1, .78]] : [[0, .82], [.2, .82], [.5, .82], [.86, .8], [1, .77]], D));
     // Sol.
@@ -64,7 +66,7 @@ window.OmlabCielo = function (lienzo) {
     isla.style.width = W * (movil ? 1.1 : .46) + "px"; pon(isla, ix, iy, "scale(" + (iw / w1).toFixed(4) + ")");
     faro.style.opacity = (negro * (quieto ? .9 : .55 + .45 * Math.sin(t * 1.3))).toFixed(3); pon(faro, ix + iw * .1475 - fl / 2, iy + ih * .175 - fl / 2);
     // Olas: cada capa se mece a su ritmo.
-    olas.forEach(function (o, n) { pon(o, (W - ow) / 2 + Math.sin(t * (.16 + n * .03) + n * 1.9) * ow * .025 + (D - .5) * ow * .05 * (n % 2 ? 1 : -1), hor - ow * 78 / 2600 + SEPARA[n] * H + Math.sin(t * (.5 + n * .07) + n) * (1.5 + n * .8)); });
+    olas.forEach(function (o, n) { var ox = (W - ow) / 2 + Math.sin(t * (.16 + n * .03) + n * 1.9) * ow * .025 + (D - .5) * ow * .05 * (n % 2 ? 1 : -1), oy = hor - ow * 92 / 2600 - 4 + SEPARA[n] * H + Math.sin(t * (.5 + n * .07) + n) * (1.5 + n * .8); pon(o, ox, oy); if (repite) { pon(copias[n][0], ox - ow + 1, oy, 'scaleX(-1)'); pon(copias[n][1], ox + ow - 1, oy, 'scaleX(-1)'); } });
     // Velero: cruza de derecha a izquierda con el amanecer.
     var bw = bancho * (1 + .25 * e), bx = W * entre(movil ? [[0, .78], [1, .1]] : [[0, .84], [.3, .6], [.48, .32], [.74, .22], [1, .1]], D) - bw / 2;
     pon(barco, bx, hor + H * .03 - bw * 706 / 760 + Math.sin(t * .8) * 2.5, "rotate(" + (quieto ? 0 : Math.sin(t * .6) * 1.6).toFixed(2) + "deg) scale(" + (bw / bancho).toFixed(3) + ")");
@@ -73,7 +75,8 @@ window.OmlabCielo = function (lienzo) {
   var ow, bancho, fl, rw;
   function mide() {
     W = caja.clientWidth; H = caja.clientHeight; movil = W < 720;
-    ow = Math.max(W * 1.14, 1500); olas.forEach(function (o) { o.style.width = ow + "px"; });
+    ow = Math.min(Math.max(W * 1.14, 1500), Math.max(1500, H * 1.9)); repite = ow < W * 1.14;
+    olas.forEach(function (o, n) { o.style.width = ow + "px"; copias[n].forEach(function (c) { c.style.width = ow + "px"; c.style.display = repite ? "" : "none"; }); });
     bancho = movil ? W * .13 : Math.min(W * .055, 92); barco.style.width = bancho + "px"; barco.style.transformOrigin = "50% 100%"; isla.style.transformOrigin = "0 0";
     fl = movil ? 34 : 54; faro.style.width = faro.style.height = fl + "px";
     var d = movil ? W * .4 : Math.min(W * .22, H * .38), k = d / 690;
