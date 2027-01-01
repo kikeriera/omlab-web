@@ -101,7 +101,7 @@
   var pago = document.getElementById("compra-universal"), tele = pago && pago.querySelector(".familia .tv .vec");
   if (tele) {
     var SOL = { x: .4995, y: .3565, r: .0467 }, lejos = 1, paso = { t: 0 };
-    var frase = pago.querySelector(".lejos-texto"), radio = 0, fin = 0;
+    var frase = pago.querySelector(".lejos-texto"), radio = 0, fin = 0, dia = tele.querySelector('[data-tv="dia"]');
     pago.classList.add("lejos");
     if (frase) frase.innerHTML = "<span>" + frase.textContent.trim().split(/\s+/).map(function (p) { return "<span>" + p + "</span>"; }).join(" ") + "</span>";
     var mide = function () {
@@ -120,6 +120,8 @@
       var s = Math.pow(lejos, 1 - paso.t);
       gsap.set(tele, { scale: s, transformOrigin: SOL.x * 100 + "% " + SOL.y * 100 + "%" });
       tele.parentNode.classList.toggle("quieta", paso.t >= 1);
+      // Se sale del sol del amanecer y, al llegar la tele a su sitio, aparece la ilustración de la sesión del día, como en la app.
+      if (dia) dia.style.opacity = Math.max(0, Math.min(1, (paso.t - .72) / .24)).toFixed(3);
       if (frase) frase.style.opacity = Math.max(0, Math.min(1, (2 * radio * s - fin * .8) / (fin * .2)));
     };
     mide();
