@@ -151,6 +151,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".carrusel"), function (l
     return lienzo.measureText(t.textContent).width;
   };
   var coloca = function () {
+    if (!ipad || !ipad.querySelector('[data-ip="barra"]')) return;   // desde el 1-1-2027 la pantalla del iPad es una captura: no hay nada que centrar
     var barra = ipad.querySelector('[data-ip="barra"]'), tabs = ipad.querySelectorAll('[data-ip^="tab"]'), anchos = [], total = 0;
     Array.prototype.forEach.call(tabs, function (t) { anchos.push(largo(t) + 32); total += anchos[anchos.length - 1]; });
     var x = 417 - total / 2;
