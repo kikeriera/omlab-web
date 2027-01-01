@@ -79,7 +79,7 @@ window.OmlabCielo = function (lienzo) {
       if (hayFrente !== frenteVisto) { frenteVisto = hayFrente; vidrio.style.display = hayFrente ? "" : "none"; }
       if (hayFrente) delante.dibuja(ms, pl, geo);
       // El cielo cambia despacio: si el dispositivo tarda en pintarlo, se repinta menos veces y el papel sigue fluido.
-      intervalo += (Math.max(movil ? 48 : 38, Math.min(140, (performance.now() - antes) * 3.5)) - intervalo) * .2;
+      intervalo += (Math.max(movil ? 48 : 38, Math.min(250, (performance.now() - antes) * 3.5)) - intervalo) * .2;
     }
     // Gaviotas: pasan despacio, de día.
     aves.forEach(function (g, n) {
@@ -124,13 +124,27 @@ window.OmlabCielo = function (lienzo) {
     aves.forEach(function (g, n) { g.style.width = (movil ? 62 : 118) * [1, .62, .5][n] + "px"; });
   }
   var visible = true;
-  function tic(ms) { requestAnimationFrame(tic); if (!quieto && visible) dibuja(ms); }
+  // Si mover el papel le cuesta al dispositivo, se mueve un fotograma sí y otro no.
+  var coste = 0, salta = false;
+  function tic(ms) {
+    requestAnimationFrame(tic);
+    if (quieto || !visible) return;
+    if (coste > 7 && (salta = !salta)) return;
+    var a = performance.now(); dibuja(ms); coste += (performance.now() - a - coste) * .15;
+  }
+  // Al abrir se pinta la escena una vez, quieta, y el movimiento empieza cuando la página ya ha cargado
+  // o en cuanto alguien baja o toca: así no compite con la carga (igual que hacía cielo.js).
+  var enMarcha = false;
+  function arranca() { if (enMarcha) return; enMarcha = true; ini = performance.now(); requestAnimationFrame(tic); }
+  function luego() { setTimeout(arranca, 2500); }
+  ["scroll", "pointerdown", "touchstart", "keydown", "wheel"].forEach(function (ev) { window.addEventListener(ev, arranca, { passive: true, once: true }); });
+  if (document.readyState === "complete") luego(); else window.addEventListener("load", luego);
   document.addEventListener("visibilitychange", function () { visible = !document.hidden; });
   window.addEventListener("resize", function () { mide(); dibuja(performance.now()); });
-  mide(); dibuja(performance.now()); requestAnimationFrame(tic);
+  mide(); dibuja(performance.now());
   return {
-    pon: function (p) { paso = lim(p); if (quieto) dibuja(0); },
-    isla: function (v) { z = lim(v); if (quieto) dibuja(0); },
+    pon: function (p) { paso = lim(p); if (quieto || !enMarcha) dibuja(quieto ? 0 : performance.now()); },
+    isla: function (v) { z = lim(v); if (quieto || !enMarcha) dibuja(quieto ? 0 : performance.now()); },
     quieto: function (q) { quieto = !!q; detras.quieto(quieto); delante.quieto(quieto); dibuja(performance.now()); },
     // true si sobre este cielo hay que escribir en oscuro.
     claro: function (p) { var c = color(lim(p)).map(function (v) { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2] > .3; }
