@@ -31,7 +31,7 @@ window.OmlabCielo = function (lienzo) {
     d += "Q" + P[0][0].toFixed(1) + " " + P[0][1].toFixed(1) + " " + ((P[0][0] + P[1][0]) / 2).toFixed(1) + " " + ((P[0][1] + P[1][1]) / 2).toFixed(1);
     var li = document.createElementNS(NS, "path"); li.setAttribute("d", d); li.setAttribute("fill", "none"); li.setAttribute("stroke", i % 3 === 1 ? "#FFFFFF" : "#FFF2C0"); li.setAttribute("stroke-width", (3.6 - i * .16).toFixed(2)); anillos.appendChild(li);
   }
-  var disco = foto("sol", sol);
+  var disco = foto("sol", sol); sol.style.transformOrigin = "0 0";
   var aves = [1, 2, 3].map(function (n) { var e = nodo("i", "capa"); var f = foto("gaviota" + n, e, "vuela"); f.style.animationDelay = (-n * .9) + "s"; f.style.width = "100%"; return e; });
   var isla = foto("isla", caja, "capa"), olas = [], barco, brillo;
   for (i = 1; i <= 5; i++) { olas.push(foto("ola" + i, caja, "capa")); if (i === 1) barco = foto("barco", caja, "capa"); }
@@ -70,10 +70,12 @@ window.OmlabCielo = function (lienzo) {
     var d = movil ? W * .4 : Math.min(W * .22, H * .38), sx = W * entre(movil ? [[0, .5], [.5, .5], [.72, .88], [1, .88]] : [[0, .245], [.42, .245], [.58, .905], [1, .905]], D);
     var sy = hor + d * .75 - (hor + d * .75 - H * (movil ? .11 : .27)) * suave(movil ? .2 : .3, .68, D);
     if (movil) sy += H * .02 * e; else sy += H * .02 * e;
-    sol.style.opacity = suave(.1, .2, D); pon(sol, sx, sy);
+    // El sol sale un 30 % más pequeño y crece hasta su tamaño a medida que termina de amanecer (Kike).
+    var crece = .7 + .3 * suave(.3, .92, D);
+    sol.style.opacity = suave(.1, .2, D); pon(sol, sx, sy, "scale(" + crece.toFixed(4) + ")");
     if (quieto || ms - ultimaLuz > (D !== pasoVisto ? (movil ? 48 : 38) : intervalo)) {   // mientras se baja, el cielo sigue al sol sin retraso
       pasoVisto = D;
-      ultimaLuz = ms; var antes = performance.now(), geo = { h: hor, x: sx, y: sy, d: d, e: e }, pl = entre(LUCES, D), hayFrente = pl > .04;
+      ultimaLuz = ms; var antes = performance.now(), geo = { h: hor, x: sx, y: sy, d: d * crece, e: e }, pl = entre(LUCES, D), hayFrente = pl > .04;
       detras.dibuja(ms, pl, geo);
       // De noche delante no hay nada que pintar: se quita el lienzo para que el móvil no cargue con él.
       if (hayFrente !== frenteVisto) { frenteVisto = hayFrente; vidrio.style.display = hayFrente ? "" : "none"; }
