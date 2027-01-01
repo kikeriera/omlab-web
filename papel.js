@@ -70,8 +70,8 @@ window.OmlabCielo = function (lienzo) {
     var d = movil ? W * .4 : Math.min(W * .22, H * .38), sx = W * entre(movil ? [[0, .5], [.5, .5], [.72, .88], [1, .88]] : [[0, .245], [.42, .245], [.58, .905], [1, .905]], D);
     var sy = hor + d * .75 - (hor + d * .75 - H * (movil ? .11 : .27)) * suave(movil ? .2 : .3, .68, D);
     if (movil) sy += H * .02 * e; else sy += H * .02 * e;
-    // El sol sale un 30 % más pequeño y crece hasta su tamaño a medida que termina de amanecer (Kike).
-    var crece = .7 + .3 * suave(.3, .92, D);
+    // El sol sale a la mitad de su tamaño y crece hasta el final a medida que termina de amanecer (Kike).
+    var crece = .5 + .5 * suave(.3, .92, D);
     sol.style.opacity = suave(.1, .2, D); pon(sol, sx, sy, "scale(" + crece.toFixed(4) + ")");
     if (quieto || ms - ultimaLuz > (D !== pasoVisto ? (movil ? 48 : 38) : intervalo)) {   // mientras se baja, el cielo sigue al sol sin retraso
       pasoVisto = D;
