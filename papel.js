@@ -36,7 +36,7 @@ window.OmlabCielo = function (lienzo) {
   var copias = olas.map(function (o) { return [-1, 1].map(function (s) { var c = o.cloneNode(false); caja.insertBefore(c, o.nextSibling); return c; }); });
   brillo = foto("brillo", caja, "capa");
   // De noche el faro barre el mar con su haz.
-  var haz = nodo("i", "capa haz");
+  var haz = nodo("i", "capa haz"), deslumbre = nodo("i", "capa deslumbre");
   var vidrio = nodo("canvas", "delante"), delante = window.OmlabLuz(vidrio, true), ultimaLuz = -1e9;
   var faro = document.createElementNS(NS, "svg"); faro.setAttribute("viewBox", "-50 -50 100 100"); faro.setAttribute("class", "capa"); caja.appendChild(faro);
   // La linterna: un punto de luz con un resplandor suave alrededor, con rayos cortos y difusos (con rayos largos parecía un sol pequeño; Kike).
@@ -87,6 +87,8 @@ window.OmlabCielo = function (lienzo) {
     var vuelta = quieto ? 2.5 : t * .75, giro = Math.cos(vuelta), frente = Math.sin(vuelta), espalda = Math.max(0, -frente), lx = ix + iw * .1475, ly = iy + ih * .175;
     faro.style.opacity = (negro * (.32 * Math.pow(1 - espalda, 2) + .68 * Math.pow(Math.max(0, frente), 4))).toFixed(3); pon(faro, lx - fl / 2, ly - fl / 2);
     haz.style.opacity = (negro * Math.pow(Math.abs(giro), .7) * (1 - .6 * espalda)).toFixed(3);
+    // Al pasar de frente, deslumbra un instante: un fogonazo suave alrededor de la linterna y una raya de luz.
+    var golpe = Math.pow(Math.max(0, frente), 12); deslumbre.style.opacity = (negro * golpe * .9).toFixed(3); pon(deslumbre, lx - dl / 2, ly - dl / 2, "scale(" + (.55 + .45 * golpe).toFixed(3) + ")");
     pon(haz, lx, ly - hazAlto / 2, "rotate(" + ((giro < 0 ? -1 : 1) * (2 + 4 * frente)).toFixed(2) + "deg) scaleX(" + (giro * (1 - .3 * espalda)).toFixed(3) + ")");
     // Olas: cada capa se mece a su ritmo.
     olas.forEach(function (o, n) { var ox = (W - ow) / 2 + Math.sin(t * (.16 + n * .03) + n * 1.9) * ow * .025 + (D - .5) * ow * .05 * (n % 2 ? 1 : -1), oy = hor - ow * 92 / 2600 - 4 + SEPARA[n] * H + Math.sin(t * (.5 + n * .07) + n) * (1.5 + n * .8); if (n === 1) { ola2x = ox; ola2y = oy; } pon(o, ox, oy); if (repite) { pon(copias[n][0], ox - ow + 1, oy, 'scaleX(-1)'); pon(copias[n][1], ox + ow - 1, oy, 'scaleX(-1)'); } });
@@ -97,13 +99,14 @@ window.OmlabCielo = function (lienzo) {
     pon(barco, bx + (bw - bancho) / 2, agua + bw * .05 - bancho * 706 / 760, "rotate(" + (Math.atan(cuesta) * 57.3 * .8 + (quieto ? 0 : Math.sin(t * .6) * 1.6)).toFixed(2) + "deg) scale(" + (bw / bancho).toFixed(3) + ")");
     brillo.style.opacity = suave(.26, .5, D) * (1 - .0 * e); pon(brillo, sx - rw / 2 + Math.sin(t * .4) * 4, hor + H * .012, "scaleX(" + (1 + .07 * Math.sin(t * .9)).toFixed(3) + ")");
   }
-  var ow, bancho, fl, rw, hazAlto;
+  var ow, bancho, fl, rw, hazAlto, dl;
   function mide() {
     W = caja.clientWidth; H = caja.clientHeight; movil = W < 720;
     ow = Math.min(Math.max(W * 1.14, 1500), Math.max(1500, H * 1.9)); repite = ow < W * 1.14;
     olas.forEach(function (o, n) { o.style.width = ow + "px"; copias[n].forEach(function (c) { c.style.width = ow + "px"; c.style.display = repite ? "" : "none"; }); });
     bancho = movil ? W * .13 : Math.min(W * .055, 92); barco.style.width = bancho + "px"; barco.style.transformOrigin = "50% 100%"; isla.style.transformOrigin = "0 0";
     var hazLargo = movil ? W * .8 : Math.min(W * .36, 620); hazAlto = hazLargo * .17; haz.style.width = hazLargo + "px"; haz.style.height = hazAlto + "px";
+    dl = movil ? W * 1.3 : Math.min(W * .52, 900); deslumbre.style.width = deslumbre.style.height = dl + "px";
     fl = movil ? 34 : 54; faro.style.width = faro.style.height = fl + "px";
     var d = movil ? W * .4 : Math.min(W * .22, H * .38), k = d / 690;
     disco.style.width = 720 * k + "px"; disco.style.left = disco.style.top = -360 * k + "px"; anillos.style.width = anillos.style.height = 1160 * k + "px"; anillos.style.left = anillos.style.top = -580 * k + "px";
