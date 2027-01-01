@@ -305,6 +305,8 @@ window.OmlabLuz = function (lienzo, FRENTE) {
     var verano = lim((paso - 0.775) / 0.075); verano = verano * verano * (3 - 2 * verano);
     lejos = mix(lejos, [128, 190, 220], verano); hondo = mix(hondo, [104, 172, 206], verano);
     var brillo = lim(Math.max(0.1 + sol * 1.6, (sol + 0.35) * 1.5)), tenue = 0.3 + 0.3 * Math.max(pleno, lim((amplio - 1) / 1.7) * 0.6);
+    // Sin reflejo en el mar hasta que asoma el primer anillo del sol por el horizonte (Kike).
+    if (G) brillo *= lim((h - (cy - d * 0.5)) / (d * 0.2));
     g = ctx.createLinearGradient(0, my, 0, my + mh);
     g.addColorStop(0, tinta(lejos)); g.addColorStop(0.3, tinta(mix(lejos, hondo, 0.6))); g.addColorStop(0.8, tinta(hondo)); g.addColorStop(1, tinta(hondo));
     g = ctx.createLinearGradient(0, my, 0, my + mh * 0.1);
