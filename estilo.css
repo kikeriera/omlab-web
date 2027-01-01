@@ -505,17 +505,16 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .equipos.ipad > :last-child { width: min(420px, 35.6vw); }
 .equipos.mac > * { width: min(540px, 48%); }
 .equipos.reloj { gap: clamp(10px, 4vw, 56px); }
-.equipos.reloj > * { width: min(230px, 29%); }
-@media (max-width: 720px) { .equipos.ipad > :first-child { width: 100%; } .equipos.ipad > :last-child { display: none; } .equipos.mac > * { width: 100%; } .equipos.mac > :first-child { display: none; } }
+.equipos.reloj > * { width: min(230px, 29%); min-width: 128px; }
+@media (max-width: 720px) { .equipos.ipad > :first-child { width: 100%; } .equipos.ipad > :last-child { display: none; } .equipos.mac > * { width: 100%; } .equipos.mac > :first-child { display: none; } .equipos.reloj > * { width: 42%; } .equipos.reloj > :last-child { display: none; } }
 /* «Un solo pago»: los aparatos, enteros y a escala entre sí (Mac 304 mm de ancho, iPad 177, iPhone 72, reloj de 46 mm). La tele va aparte, encima. */
 .familia { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: clamp(28px, 4vw, 48px) 3%; width: min(1060px, 100%); margin: clamp(32px, 4vw, 56px) auto clamp(28px, 4vw, 48px); }
 .familia img { display: block; height: auto; }
 .familia .tv { width: 58%; margin-inline: 20%; }
-.familia .mac { width: 47%; margin-bottom: -.8%; }
-.familia .ipad { width: 26.3%; }
-.familia .iphone { width: 10.7%; }
-.familia .watch { width: 6.4%; }
-@media (max-width: 720px) { .familia { column-gap: 4%; } .familia .tv { width: 100%; margin-inline: 0; } .familia .mac { width: 98%; } .familia .ipad { width: 54.8%; } .familia .iphone { width: 22.3%; } .familia .watch { width: 13.3%; } }
+.familia .mac { width: 49%; margin-bottom: -.8%; }
+.familia .ipad { width: 29%; }
+.familia .iphone { width: 12%; min-width: 98px; } /* Apple pide 200 px de alto como mínimo; por eso aquí no va el reloj (Kike, 2-1-2027) */
+@media (max-width: 720px) { .familia { column-gap: 4%; } .familia .tv { width: 100%; margin-inline: 0; } .familia .mac { width: 98%; } .familia .ipad { width: 60%; } .familia .iphone { width: 28.6%; } }
 .abanico.tele { --an: min(720px, 72vw); padding-top: clamp(28px, 5vw, 64px); }
 .tele > * { border-radius: clamp(10px, 1.6vw, 20px); box-shadow: 0 12px 40px rgba(0, 0, 0, .18); }
 .tele .centro { transform: translateX(-11%); }
@@ -577,7 +576,6 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 @media (max-width: 560px) { .recorrido ul { grid-template-columns: 1fr; } }
 
 /* Movimiento con GSAP en la página App (Kike, 31-12-2026). Estas clases las pone movimiento.js: sin él, todo queda quieto. */
-.apila .recorrido { position: sticky; box-shadow: 0 -18px 40px -24px rgba(0, 0, 0, .28); will-change: transform; }
 /* El sol que crece: de noche, con una frase; al bajar, el sol llena la pantalla y se vuelve el fondo de la descarga. */
 
 /* Encaja en tu vida: apartados que se abren solos, con su línea de avance y una imagen para cada uno. */
@@ -589,7 +587,7 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .visor > * { position: absolute; inset: 0; margin: auto; width: var(--v); height: auto; opacity: 0; transition: opacity .6s ease; }
 .visor > .ve { opacity: 1; }
 .visor > .marco { position: absolute; height: fit-content; }
-.visor .reloj { width: calc(var(--v) * .6); }
+.visor .reloj { width: max(128px, calc(var(--v) * .6)); }
 .visor .foto { width: 100%; border-radius: 24px; }
 @media (max-width: 820px) { .panel.gira { padding-bottom: 84px; } .visor { width: min(400px, 100%); } }
 @media (prefers-reduced-motion: reduce) { .visor > * { transition: none; } }
@@ -605,9 +603,6 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .final.cierre-alto { grid-template-rows: minmax(min-content, 53vh) 1fr; grid-template-rows: minmax(min-content, 53svh) 1fr; }
 .final.cierre-alto .contenido { grid-row: 1; align-self: end; position: static; padding: 24px 0 0; }
 
-/* Cada función, en móvil: la tarjeta baja entera y se queda fija al verse su final; la siguiente la cubre (movimiento.js pone --alto). */
-.apila.ventana .recorrido { top: min(12px, calc(100vh - var(--alto, 0px) - 16px)); top: min(12px, calc(100svh - var(--alto, 0px) - 16px)); will-change: auto; }
-.apila.ventana .recorrido ~ .recorrido { margin-top: 0; }
 /* Dos fotografías: del metro al mar. La segunda aparece por un círculo que nace en el centro y crece al bajar (movimiento.js). */
 .sol { position: relative; overflow: hidden; display: grid; place-items: end center; min-height: 70vh; padding: 72px var(--margen) clamp(72px, 16vh, 140px); background: #111; color: #fff; text-align: center; }
 /* El alto grande del móvil (con las barras del navegador escondidas): con el pequeño quedaba una franja blanca debajo. */

@@ -49,41 +49,8 @@
   ScrollTrigger.config({ ignoreMobileResize: true });
   var todas = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
-  // 1. Cada función, de cerca: cada tarjeta se queda fija y la siguiente sube y la cubre.
-  var pila = todas("#funciones .recorrido");
-  // Si alguna tarjeta no cabe en la pantalla (móvil), cada una baja entera y se queda fija al verse su final;
-  // la siguiente la cubre y, al acabar la última, suben todas juntas (Kike, 31-12-2026).
-  var zona = document.getElementById("funciones");
-  function coloca() {
-    zona.classList.remove("ventana");
-    pila.forEach(function (c) { c._hueco.style.height = "0px"; gsap.set(c.children, { y: 0 }); });
-    var justa = pila.some(function (c) { return window.innerHeight - c.offsetHeight <= 96; });
-    zona.classList.toggle("ventana", justa);
-    pila.forEach(function (c, n) {
-      c.style.setProperty("--n", n);
-      if (justa) {
-        // En móvil la tarjeta baja entera con el dedo, sin moverla por código (temblaba), y se queda fija cuando
-        // se ve su final; la siguiente sube y la cubre (Kike, 31-12-2026).
-        c.style.top = "";
-        c._resto = 0;
-        c.style.setProperty("--alto", c.offsetHeight + "px");
-      } else {
-        c._resto = 0;
-        c.style.top = Math.max(24, (window.innerHeight - c.offsetHeight) / 2 - 24) + n * 12 + "px"; // centrada, cada una un poco más abajo
-      }
-    });
-  }
-  if (pila.length) {
-    zona.classList.add("apila");
-    pila.forEach(function (c) { c._hueco = document.createElement("div"); c._hueco.setAttribute("aria-hidden", "true"); c.after(c._hueco); });
-    coloca();
-    ScrollTrigger.addEventListener("refreshInit", coloca);
-    pila.forEach(function (c, n) {
-      gsap.to(c.children, { y: function () { return -c._resto; }, ease: "none",
-        scrollTrigger: { trigger: c, start: function () { return "top " + (12 + n * 10); }, end: function () { return "+=" + Math.max(1, c._resto); }, scrub: true, invalidateOnRefresh: true } });
-    });
-    // Los marcos de iPhone no se encogen ni se apagan (normas de Apple): la tarjeta de debajo se queda como está.
-  }
+  // 1. Cada función, de cerca: las tarjetas pasan una detrás de otra, sin cubrirse. Las normas de marketing de Apple no dejan
+  // tapar sus marcos; por eso se quitó la pila que había aquí (Kike, 2-1-2027).
 
   // 2. Titulares y fichas entran con suavidad al asomar, una sola vez.
   var entran = todas(".bloque:not(.portada-app):not(#compra-universal) > h2, .bloque > .fila-titulo, .bloque:not(.portada-app):not(#compra-universal) > .entrada, .bloque > .sobre, .pareja > .ficha-app, .bloque > .lugares, .valores li")
