@@ -1200,7 +1200,6 @@
  "Sobre oscuro": "Auf Dunkel",
  "Con el amanecer": "Mit dem Sonnenaufgang",
  "Letra.": "Schrift.",
- "Fuera de la app, Omlab se escribe con Inter. En los dispositivos de Apple, la app usa San Francisco, la letra del sistema.": "Außerhalb der App verwendet Omlab die Schrift Inter. Auf Apple-Geräten nutzt die App San Francisco, die Systemschrift.",
  "Titular": "Schlagzeile",
  "Bold · 40–88 px": "Bold · 40–88 px",
  "Título de sección": "Abschnittstitel",
@@ -1254,7 +1253,6 @@
  "Oscuro, más contraste": "Dunkel, mehr Kontrast",
  "Colores sobre el cielo": "Farben über dem Himmel",
  "Letra de la app": "Schrift der App",
- "Los estilos de texto de Apple. Los tamaños son los de partida: crecen y menguan con el ajuste de cada persona.": "Die Textstile von Apple. Die Größen sind Ausgangswerte: Sie wachsen und schrumpfen mit der Einstellung jeder Person.",
  "Large Title": "Large Title",
  "Bold · 34 pt": "Bold · 34 pt",
  "Title 1": "Title 1",
@@ -1432,5 +1430,7 @@
  "Manda el blanco. El azul, como mucho, una vigésima parte.": "Weiß führt. Blau nimmt höchstens ein Zwanzigstel ein.",
  "Manda el negro. El azul, igual de escaso y en un tono más claro: #7298E2.": "Schwarz führt. Blau bleibt genauso selten, in einem helleren Ton: #7298E2.",
  "El cielo ya es el color: el azul desaparece y el botón pasa a blanco.": "Der Himmel ist schon die Farbe: Blau verschwindet und die Taste wird weiß.",
- "En portadas, carteles y otras piezas de marca, el azul puede ser el fondo entero, con letra blanca. Los tonos del amanecer solo aparecen dentro de un cielo.": "Auf Titelseiten, Plakaten und anderen Markenstücken darf Blau die ganze Fläche füllen, mit weißer Schrift. Die Töne des Sonnenaufgangs erscheinen nur in einem Himmel."
+ "En portadas, carteles y otras piezas de marca, el azul puede ser el fondo entero, con letra blanca. Los tonos del amanecer solo aparecen dentro de un cielo.": "Auf Titelseiten, Plakaten und anderen Markenstücken darf Blau die ganze Fläche füllen, mit weißer Schrift. Die Töne des Sonnenaufgangs erscheinen nur in einem Himmel.",
+ "Omlab se escribe con Inter en todas partes: la app, la web, los anuncios y las redes.": "Omlab verwendet überall die Schrift Inter: in der App, auf der Website, in Anzeigen und in sozialen Netzwerken.",
+ "Inter, con los nombres y tamaños de los estilos de texto de Apple. Son los de partida: crecen y menguan con el ajuste de cada persona.": "Inter, mit den Namen und Größen der Textstile von Apple. Es sind Ausgangswerte: Sie wachsen und schrumpfen mit der Einstellung jeder Person."
 }

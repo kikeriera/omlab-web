@@ -1200,7 +1200,6 @@
  "Sobre oscuro": "Su scuro",
  "Con el amanecer": "Con l’alba",
  "Letra.": "Carattere.",
- "Fuera de la app, Omlab se escribe con Inter. En los dispositivos de Apple, la app usa San Francisco, la letra del sistema.": "Fuori dall’app, Omlab usa Inter. Sui dispositivi Apple, l’app usa San Francisco, il carattere di sistema.",
  "Titular": "Titolo principale",
  "Bold · 40–88 px": "Bold · 40–88 px",
  "Título de sección": "Titolo di sezione",
@@ -1254,7 +1253,6 @@
  "Oscuro, más contraste": "Scuro, più contrasto",
  "Colores sobre el cielo": "Colori sul cielo",
  "Letra de la app": "Carattere dell’app",
- "Los estilos de texto de Apple. Los tamaños son los de partida: crecen y menguan con el ajuste de cada persona.": "Gli stili di testo di Apple. Le dimensioni sono quelle di partenza: crescono e diminuiscono con l’impostazione di ogni persona.",
  "Large Title": "Large Title",
  "Bold · 34 pt": "Bold · 34 pt",
  "Title 1": "Title 1",
@@ -1432,5 +1430,7 @@
  "Manda el blanco. El azul, como mucho, una vigésima parte.": "Domina il bianco. Il blu, al massimo, un ventesimo.",
  "Manda el negro. El azul, igual de escaso y en un tono más claro: #7298E2.": "Domina il nero. Il blu è altrettanto raro, in un tono più chiaro: #7298E2.",
  "El cielo ya es el color: el azul desaparece y el botón pasa a blanco.": "Il cielo è già il colore: il blu sparisce e il pulsante diventa bianco.",
- "En portadas, carteles y otras piezas de marca, el azul puede ser el fondo entero, con letra blanca. Los tonos del amanecer solo aparecen dentro de un cielo.": "Su copertine, manifesti e altri materiali di marca, il blu può essere tutto lo sfondo, con testo bianco. I toni dell’alba compaiono solo dentro un cielo."
+ "En portadas, carteles y otras piezas de marca, el azul puede ser el fondo entero, con letra blanca. Los tonos del amanecer solo aparecen dentro de un cielo.": "Su copertine, manifesti e altri materiali di marca, il blu può essere tutto lo sfondo, con testo bianco. I toni dell’alba compaiono solo dentro un cielo.",
+ "Omlab se escribe con Inter en todas partes: la app, la web, los anuncios y las redes.": "Omlab usa Inter ovunque: nell’app, sul sito, negli annunci e sui social.",
+ "Inter, con los nombres y tamaños de los estilos de texto de Apple. Son los de partida: crecen y menguan con el ajuste de cada persona.": "Inter, con i nomi e le dimensioni degli stili di testo di Apple. Sono quelle di partenza: crescono e diminuiscono con l’impostazione di ogni persona."
 }
