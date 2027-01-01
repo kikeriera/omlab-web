@@ -96,45 +96,37 @@
     if (seven.length) gsap.to(seven, { opacity: 1, y: 0, duration: .9, ease: "power3.out", stagger: .12, overwrite: true, clearProps: "transform" });
   } });
 
-  // 2b. Un solo pago: se empieza dentro del sol de la tele, a pantalla completa, y al bajar la cámara se aleja
-  // hasta dejar la tele en su sitio, con el título y los demás aparatos alrededor. Solo se mueve la pantalla, que es un dibujo propio: el marco oficial de Apple está quieto en su sitio.
+  // 2b. Un solo pago: del gris de la web, con una frase que se enciende palabra a palabra, a la ilustración de la sesión
+  // a pantalla completa; al bajar, la cámara se aleja hasta dejarla en la tele (Kike, 1-1-2027: «no hace falta poner el sol obligado»).
+  // Solo se mueve la pantalla, que es un dibujo propio: el marco oficial de Apple está quieto en su sitio.
   var pago = document.getElementById("compra-universal"), tele = pago && pago.querySelector(".familia .tv .vec");
   if (tele) {
-    var SOL = { x: .4995, y: .3565, r: .0467 }, lejos = 1, paso = { t: 0 };
-    var frase = pago.querySelector(".lejos-texto"), radio = 0, fin = 0, dia = tele.querySelector('[data-tv="dia"]');
+    var frase = pago.querySelector(".lejos-texto"), gris = document.createElement("div"), lejos = 1, foco = "50% 50%", paso = { t: 0 };
+    gris.className = "lejos-gris"; pago.appendChild(gris);
     pago.classList.add("lejos");
-    if (frase) frase.innerHTML = "<span>" + frase.textContent.trim().split(/\s+/).map(function (p) { return "<span>" + p + "</span>"; }).join(" ") + "</span>";
+    frase.innerHTML = "<span>" + frase.textContent.trim().split(/\s+/).map(function (p) { return "<span>" + p + "</span>"; }).join(" ") + "</span>";
     var mide = function () {
       gsap.set(tele, { scale: 1 });
-      var r = tele.getBoundingClientRect(), p = pago.getBoundingClientRect();
-      // Donde queda el sol en la ventana cuando la sección está fija arriba, y cuánto hay hasta la esquina más lejana.
-      var sx = r.left + r.width * SOL.x, sy = r.top - p.top + r.height * SOL.y;
-      var d = Math.hypot(Math.max(sx, window.innerWidth - sx), Math.max(sy, window.innerHeight - sy));
-      lejos = Math.max(1, d / (r.width * SOL.r));
-      radio = r.width * SOL.r;
-      // La frase aguanta entera hasta que el sol, al encogerse, mide el 85 % del ancho (o poco más que ella); luego se funde.
-      if (frase) fin = Math.max(window.innerWidth * .85, Math.hypot(frase.firstChild.offsetWidth, frase.firstChild.offsetHeight) * 1.05);
+      var r = tele.getBoundingClientRect(), p = pago.getBoundingClientRect(), an = document.documentElement.clientWidth, al = window.innerHeight;
+      lejos = Math.max(1.05, an / r.width, al / r.height) * 1.02;
+      // Punto que no se mueve al alejarse: con él, la ilustración empieza centrada y cubriendo la pantalla.
+      var fijo = function (medio, centro) { return (medio - lejos * centro) / (1 - lejos); };
+      foco = (fijo(an / 2, r.left + r.width / 2) - r.left) + "px " + (fijo(al / 2, r.top - p.top + r.height / 2) - (r.top - p.top)) + "px";
       pon();
     };
     var pon = function () {
-      var s = Math.pow(lejos, 1 - paso.t);
-      gsap.set(tele, { scale: s, transformOrigin: SOL.x * 100 + "% " + SOL.y * 100 + "%" });
+      gsap.set(tele, { scale: Math.pow(lejos, 1 - paso.t), transformOrigin: foco });
       tele.parentNode.classList.toggle("quieta", paso.t >= 1);
-      // Se sale del sol del amanecer y, al llegar la tele a su sitio, aparece la ilustración de la sesión del día, como en la app.
-      if (dia) dia.style.opacity = Math.max(0, Math.min(1, (paso.t - .72) / .24)).toFixed(3);
-      if (frase) frase.style.opacity = Math.max(0, Math.min(1, (2 * radio * s - fin * .8) / (fin * .2)));
+      // Los botones y los textos de la tele aparecen cuando ya está llegando a su sitio.
+      tele.style.setProperty("--mandos", Math.max(0, Math.min(1, (paso.t - .6) / .35)).toFixed(3));
     };
     mide();
     ScrollTrigger.addEventListener("refresh", mide);
-    // Antes de alejarse, sobre el sol a pantalla completa, una frase se va encendiendo palabra a palabra.
-    var linea = gsap.timeline({ scrollTrigger: { trigger: pago, start: "top top", end: frase ? "+=420%" : "+=260%", pin: true, scrub: .6 } });
-    if (frase) {
-      // El sol llega en el gris de la web y se va volviendo amarillo mientras se enciende la frase (Kike, 31-12-2026).
-      // Solo cambia en esta sección: en los demás dibujos de la tele el sol es siempre amarillo.
-      linea.to(frase.querySelectorAll("span span"), { color: "rgba(29, 29, 31, 1)", duration: .3, stagger: .1, ease: "none" });
-      linea.fromTo(pago, { "--sol": "#f5f5f7" }, { "--sol": "#fff8dc", duration: linea.duration(), ease: "power1.in" }, 0).to({}, { duration: .3 });
-    }
-    linea.to(paso, { t: 1, duration: frase ? 4 : 1, ease: "power1.inOut", onUpdate: pon });
+    gsap.timeline({ scrollTrigger: { trigger: pago, start: "top top", end: "+=400%", pin: true, scrub: .6 } })
+      .to(frase.querySelectorAll("span span"), { color: "rgba(29, 29, 31, 1)", duration: .3, stagger: .1, ease: "none" })
+      .to(frase, { opacity: 0, duration: .5, ease: "none" }, "+=.4")
+      .to(gris, { opacity: 0, duration: 1, ease: "power1.inOut" }, "<.15")
+      .to(paso, { t: 1, duration: 3, ease: "power1.inOut", onUpdate: pon }, "-=.15");
   }
 
   // 3. Del metro al mar: la primera fotografía se queda fija y la segunda aparece por un círculo que nace en el centro

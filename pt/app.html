@@ -37,7 +37,7 @@
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../img/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
-<link rel="stylesheet" href="../estilo.css?v=113">
+<link rel="stylesheet" href="../estilo.css?v=114">
 <!-- Antes de pintar: con JavaScript, la página App nace ya con el menú y solo el iPhone, para que no salte al cargar. -->
 <script>document.documentElement.className+=" con-js"</script>
 <!-- La letra Inter va en la propia web y se pide con prioridad, para que el titular no salte al llegar. -->
@@ -479,9 +479,8 @@
         <linearGradient id="tv-velo" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-opacity="0"/><stop offset="1" stop-opacity=".72"/></linearGradient>
         <radialGradient id="tv-sombra"><stop offset="0" stop-color="#1d3f66" stop-opacity=".28"/><stop offset="1" stop-color="#1d3f66" stop-opacity="0"/></radialGradient>
       </defs>
-      <image href="../img/pant/tele-cielo.webp" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/>
-      <circle cx="959" cy="385" r="104" fill="#fff8dc" style="fill:var(--sol,#fff8dc)"/>
-      <g data-tv="dia"><image href="../img/pant/portada-23.webp" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/><rect width="1920" height="1080" fill="url(#tv-velo)"/></g>
+      <image href="../img/pant/portada-23.webp" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/>
+      <g style="opacity:var(--mandos,1)"><rect width="1920" height="1080" fill="url(#tv-velo)"/>
       <rect data-tv="barra" x="540" y="47" width="840" height="66" rx="33" fill="#2c2a2a" fill-opacity=".62"/>
       <ellipse data-tv="sombra" cx="630" cy="118" rx="110" ry="26" fill="url(#tv-sombra)"/>
       <rect data-tv="activa" x="545" y="51" width="171" height="58" rx="29" fill="#fff"/>
@@ -503,7 +502,7 @@
         <g data-boton="295"><rect x="295" y="955" width="241" height="64" rx="32" fill="#000" fill-opacity=".34"/><text x="376" y="996">Um respiro</text>
         <g fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round"><path d="M328 981h17a4.500 4.500 0 1 0-4.500-4.500"/><path d="M333 987h21a4.500 4.500 0 1 1-4.500 4.500"/><path d="M328 993h12a4 4 0 1 1-4 4"/></g></g>
       </g>
-    </g></svg><img src="../img/marco-apple-tv.webp" alt="" width="2150" height="1390" loading="lazy" decoding="async"></div>
+    </g></g></svg><img src="../img/marco-apple-tv.webp" alt="" width="2150" height="1390" loading="lazy" decoding="async"></div>
     <span class="mac marco h-mac"><img src="../img/mac-sesion.webp" srcset="../img/mac-sesion-m.webp 800w, ../img/mac-sesion.webp 1700w" sizes="(max-width: 720px) 88vw, 500px" width="1700" height="1120" loading="lazy" decoding="async" alt="Uma sessão em andamento em um MacBook, em tela cheia."><svg class="vec" viewBox="0 0 1280 832" aria-hidden="true"><use href="#pant-mac-sesion"/></svg></span>
     <span class="ipad marco h-ipad"><img src="../img/ipad-progreso.webp" srcset="../img/ipad-progreso-m.webp 540w, ../img/ipad-progreso.webp 996w" sizes="(max-width: 720px) 50vw, 280px" width="996" height="1399" loading="lazy" decoding="async" alt="O progresso em um iPad na vertical, com as etapas do caminho."><svg class="vec" viewBox="0 0 834 1210" aria-hidden="true"><use href="#pant-ipad-progreso"/></svg></span>
     <span class="iphone marco h-iphone"><img src="../img/hoy-pt.webp?v=2" srcset="../img/hoy-pt-m.webp?v=2 420w, ../img/hoy-pt.webp?v=2 772w" sizes="(max-width: 720px) 20vw, 115px" width="772" height="1579" loading="lazy" decoding="async" alt="A tela Hoje, com a sessão do dia e o botão Um respiro."><svg class="vec" viewBox="0 0 402 874" aria-hidden="true"><use href="#pant-hoy"/></svg></span>
@@ -543,7 +542,7 @@
 <script defer src="../app.js?v=15"></script>
 <script defer src="../lib/gsap.min.js?v=3.15.1"></script>
 <script defer src="../lib/ScrollTrigger.min.js?v=3.15.1"></script>
-<script defer src="../movimiento.js?v=18"></script>
+<script defer src="../movimiento.js?v=19"></script>
 <script defer src="../idioma.js?v=3"></script>
 <script defer src="../cookies.js?v=9"></script>
 </body>
