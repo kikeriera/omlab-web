@@ -9,14 +9,14 @@ Este repositorio es público: todo lo que hay aquí se puede ver en internet. No
 - La portada conserva el cielo que amanece al bajar; el resto de la web es blanca y clara, sin modo oscuro (Kike, 30-12-2026). Los colores claros van bajo `.pagina`, en `estilo.css`.
 - `app.html` y `app.js`: la página «App», con lo que antes llenaba la portada: menú por dispositivo, pantallas, beneficios, reloj, amigos, familia y privacidad. El menú dice qué hay en cada aparato: al cambiar los requisitos de la app, revisar también `compatibilidad.html`.
 - `riel.js`: los teléfonos cuyo contenido sube con el scroll (Programa en la portada, Progreso en «App»).
-- `index.html`, `estilo.css`, `web.js`: una sola página. El cielo es una pieza fija que amanece al bajar.
+- `index.html`, `estilo.css`, `web-papel.js`: una sola página. El cielo es una pieza fija que amanece al bajar.
 - **Portada de papel (1-1-2027, a petición de Kike; en los seis idiomas desde esa misma tarde).** El sol, el velero, la isla, las gaviotas y las olas son recortes con las texturas de la colección de ilustraciones (`img/papel/`, con versión `-m` para móvil), movidos por `papel.js`. El cielo y las luces siguen siendo los del amanecer de siempre, en `luz.js` (copia de `cielo.js` en dos lienzos: uno detrás y otro delante del papel). `papel.css` y `web-papel.js` sustituyen en la portada a lo que cambia de `estilo.css` y `web.js`. Colores: solo los del manual (azul Omlab, Noche, Brasa, Alba, Luz, Cielo y Mar). Sin naranja tipo Headspace y con el sol entero, no a franjas (Kike). De noche el mar, la isla y el velero van casi a oscuras y se descubren con la luz. En pantallas anchas las olas no crecen: tienen un tope según la altura y se repiten a los lados en espejo. Al cambiar uno de estos archivos, subir su `?v=` y no pedir la dirección nueva hasta que GitHub la haya publicado (comprobarlo con otro parámetro, `?x=…`): si no, Cloudflare guarda cuatro horas la copia vieja con el número nuevo.
-- `cielo.js`: el amanecer de la app, dibujado en la web. Al abrir se ve una imagen fija del mismo cielo (`img/cielo-ancho.webp` y `img/cielo-alto.webp`) y la animación empieza al cargar la página o al bajar. Si cambia el cielo de noche, hay que rehacer esas dos imágenes.
-- Desde la última parte, con el cielo ya de día, los textos pasan poco a poco de blanco a casi negro y el mar se aclara a la vez (`tono()` en `web.js`, `verano` en `cielo.js`: van en el mismo tramo).
+- `papel.js`, `luz.js`, `papel.css` y `web-papel.js`: el amanecer de papel de la portada (ver «Portada de papel»). El cielo dibujado anterior (`cielo.js`, `web.js` y sus dos imágenes fijas) se retiró el 1-1-2027, cuando Kike pidió reemplazar toda referencia visual al amanecer antiguo.
+- Desde la última parte, con el cielo ya de día, los textos pasan poco a poco de blanco a casi negro y el mar se aclara a la vez (`tono()` en `web-papel.js`, `verano` en `cielo.js`: van en el mismo tramo).
 - `img/`: capturas reales de la app dentro del marco oficial de Apple (en dos tamaños: las que acaban en `-m` son para pantallas pequeñas), logotipo, iconos, insignia oficial del App Store y `compartir.jpg`, la imagen que sale al compartir el enlace.
 - `robots.txt` y `sitemap.xml`: para los buscadores.
 - La versión segura la fuerza Cloudflare: «Usar siempre HTTPS» está activado en omlab.es (SSL/TLS → Certificados de perímetro) desde el 31-12-2026. En GitHub Pages no se puede activar mientras Cloudflare esté delante, y no hay que activarlo allí: los dos a la vez pueden dejar la web dando vueltas.
-- Al cambiar `estilo.css`, `cielo.js` o `web.js`, subir el número `?v=` en todas las páginas y volver a generar los idiomas: Cloudflare guarda la versión anterior cuatro horas.
+- Al cambiar `estilo.css`, `papel.js`, `luz.js` o `web-papel.js`, subir el número `?v=` en todas las páginas y volver a generar los idiomas: Cloudflare guarda la versión anterior cuatro horas.
 - `audio/`: muestras de las dos voces. Las de otro idioma acaban en su código (`muestra-emma-en.mp3`) y las hay para todos los idiomas de la web. Si a un idioma le faltan, usa las españolas; basta con añadir los archivos y volver a generar las páginas.
 - Con «Reducir movimiento» no hay desplazamientos: el cielo cambia con un fundido.
 
@@ -61,7 +61,8 @@ Lo que se sube a la rama `main` se publica solo en uno o dos minutos.
 ## Pendiente
 
 - Poner el enlace real de la app en el App Store (dos sitios en `index.html` y dos en `app.html`; ahora apunta a la portada).
-- Quitar la línea `noindex` de las páginas (y volver a generar los idiomas) cuando la app esté publicada.
+- Abierta a los buscadores desde el 1-1-2027 (Kike: «abrimos ya la web para buscadores»): las páginas ya no llevan `noindex`, salvo `404.html` y las dos de invitación, que se quedan fuera también del mapa del sitio.
+- Hasta que las apps estén en las tiendas, todo punto de descarga dice «Próximamente» (Kike, 1-1-2027): un rótulo `.pronto` sobre las insignias, que no llevan enlace, y «Próximamente» en lugar de cada «Descargar para…» de `descargar.html`. Los datos para buscadores de la portada dicen `PreOrder`. Al publicar las apps: quitar los rótulos, volver a poner los enlaces reales de cada tienda y quitar `availability`.
 - La portada lleva ya el botón de Google Play, que apunta a la portada de la tienda, y la web presenta las dos apps como ya publicadas (Kike, 29-12-2026). Cuando salga la de Android: poner el enlace real (dos sitios en `index.html` y dos en `app.html`).
 
 ## Normas

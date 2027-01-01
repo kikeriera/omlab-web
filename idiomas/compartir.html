@@ -5,14 +5,14 @@
 <style>
 @font-face{font-family:Inter;font-weight:400 700;font-display:block;src:url(../letra/inter.woff2) format("woff2")}
 html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#000;font-family:Inter;color:#fff;-webkit-font-smoothing:antialiased}
-canvas{position:absolute;inset:0;width:1200px;height:630px}
+#cielo{position:absolute;inset:0;width:1200px;height:630px;overflow:hidden}
 .v{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.18),rgba(0,0,0,.05) 45%,rgba(0,0,0,0) 62%,rgba(0,0,0,.55) 100%)}
 .l{position:absolute;top:66px;left:0;right:0;margin:auto;width:196px;height:60px;background:#fff;-webkit-mask:url("../img/omlab.svg") center/contain no-repeat}
 h1{position:absolute;top:168px;left:90px;right:90px;margin:0;text-align:center;font-size:58px;line-height:1.14;font-weight:700;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.45)}
-p{position:absolute;top:508px;left:0;right:0;margin:0;text-align:center;font-size:25px;font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.6)}
-</style><canvas></canvas><div class="v"></div><div class="l"></div><h1></h1><p></p>
-<script src="../cielo.js"></script><script>
+p{position:absolute;top:326px;left:0;right:0;margin:0;text-align:center;font-size:25px;font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+</style><link rel="stylesheet" href="../papel.css"><div id="cielo"><canvas></canvas></div><div class="v"></div><div class="l"></div><h1></h1><p></p>
+<script src="../luz.js"></script><script src="../papel.js"></script><script>
 var T={"es": ["La app de meditación diseñada para que no la necesites.", "Aprende a meditar en ocho semanas · Diez minutos al día"], "en": ["The meditation app designed so you won’t need it.", "Learn to meditate in eight weeks · Ten minutes a day"], "fr": ["L’app de méditation conçue pour que vous n’en ayez plus besoin.", "Apprenez à méditer en huit semaines · Dix minutes par jour"], "de": ["Die App zum Meditieren, die du irgendwann nicht mehr brauchst.", "Lerne in acht Wochen zu meditieren · Zehn Minuten am Tag"], "it": ["L’app di meditazione pensata perché tu non ne abbia più bisogno.", "Impara a meditare in otto settimane · Dieci minuti al giorno"], "pt": ["O app de meditação criado para que você não precise dele.", "Aprenda a meditar em oito semanas · Dez minutos por dia"]},l=location.hash.slice(1)||"es";document.documentElement.lang=l;
 document.querySelector("h1").textContent=T[l][0];document.querySelector("p").textContent=T[l][1];
-var c=OmlabCielo(document.querySelector("canvas"));c.quieto(true);c.pon(0.30);
+var c=OmlabCielo(document.querySelector("#cielo canvas"));c.quieto(true);c.pon(+(new URLSearchParams(location.search).get("p")||0.45));
 </script>

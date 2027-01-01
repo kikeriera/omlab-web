@@ -20,8 +20,6 @@ body {
 
 /* ---------- El cielo ---------- */
 #cielo { position: fixed; inset: 0; overflow: hidden; z-index: 0; transition: opacity .35s ease; background: #0c0b10; }
-#cielo { background: #0c0b10 url(img/cielo-ancho.webp) center / 100% 100% no-repeat; }
-@media (max-aspect-ratio: 1/1) { #cielo { background-image: url(img/cielo-alto.webp); } }
 #cielo canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; }
 #cielo canvas.listo { opacity: 1; }
 
@@ -194,6 +192,10 @@ ul { list-style: none; padding: 0; }
 /* Las dos tiendas, en cajas idénticas. La insignia de Apple va tal cual y marca la medida (--caja).
    La de Google es algo más apaisada: su dibujo se encoge entero, sin deformarse, y la caja negra completa el alto. */
 .tiendas { --caja: 179.5px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+/* Hasta que las apps estén en las tiendas: «Próximamente» sobre las insignias, que no llevan enlace (Kike, 1-1-2027). */
+.pronto { width: fit-content; margin: 22px auto 0; padding: 5px 14px; border: 1px solid currentColor; border-radius: 999px; font-size: .8125rem; font-weight: 600; letter-spacing: .02em; line-height: 1.4; }
+.pronto + .tiendas { margin-top: 0; }
+.emp-rejilla .a-tienda, .descargas .a-tienda { font-weight: 600; color: #6e6e73; }
 .contenido .oferta { margin: -18px auto 0; font-size: 15px; line-height: 1.45; opacity: .85; text-align: center; }
 .oferta span { display: block; text-wrap: balance; }
 @media (max-width: 560px) { .contenido .oferta { margin-top: -6px; } }
