@@ -293,6 +293,9 @@ body.pagina { --sombra: 0; color: #1d1d1f; }
 .pie > p, .pie-linea p { font-size: .6875rem; line-height: 1.45; color: #6e6e73; }
 .pie-legal { display: flex; flex-wrap: wrap; align-items: center; column-gap: 20px; }
 .pie .pie-legal a:not(.boton) { font-size: .75rem; }
+/* Arriba, el año y el idioma en la misma línea; debajo, los enlaces legales en otra (Kike, 1-1-2027). */
+.pie-linea .elige { order: 2; }
+.pie-linea .pie-legal { order: 3; flex-basis: 100%; }
 @media (max-width: 560px) {
   .pie { padding-top: 60px; }
   .pie-grupos { padding-bottom: 8px; margin-bottom: 12px; }

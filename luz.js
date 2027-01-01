@@ -368,9 +368,13 @@ window.OmlabLuz = function (lienzo, FRENTE) {
       }
       var fino = 0.11 - 0.065 * e;
       capa((FRENTE ? 17 : 22 + 16 * e) * gordo, true, fl, function (c) {
-        c.fillStyle = tinta(luz, FRENTE ? 0.52 : 0.2);   // el rayo de sol en la lente, más marcado sobre el cielo claro
+        // Los rayos cruzan toda la pantalla y se van apagando con la distancia, sin un final cortado; translúcidos (Kike).
+        var largo = Math.hypot(W, H) * 1.15, tramo = c.createRadialGradient(cx, cy, 0, cx, cy, largo);
+        tramo.addColorStop(0, tinta(luz, 0.36)); tramo.addColorStop(0.3, tinta(luz, 0.24)); tramo.addColorStop(0.7, tinta(luz, 0.13)); tramo.addColorStop(1, tinta(luz, 0.05));
+        c.fillStyle = FRENTE ? tramo : tinta(luz, 0.2);
         for (var n = 0; n < 7; n++) {
           var an = n / 7 * 6.2832 + 0.5 + vivo * (0.16 * Math.sin(s * 0.23 + n * 1.3) + 0.1 * Math.sin(s * 0.11)), lg = D * (n % 2 === 0 ? 1.5 : 1.15) * (1 + e * ([0.9, 0.2, 0.55, 0.05, 0.75, 0.35, 0.6][n] - 0.35) * 0.9) * (1 + vivo * 0.09 * Math.sin(s * 0.37 + n * 2.1));
+          if (FRENTE) lg = largo * (n % 2 === 0 ? 1 : 0.9);
           c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(an - fino) * lg, cy + Math.sin(an - fino) * lg); c.lineTo(cx + Math.cos(an + fino) * lg, cy + Math.sin(an + fino) * lg); c.closePath(); c.fill();
         }
       });
