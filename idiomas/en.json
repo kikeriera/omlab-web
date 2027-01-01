@@ -98,7 +98,7 @@
  "La voz que has elegido.": "The voice you’ve chosen.",
  "Por dónde ibas en una sesión sin terminar.": "Where you were in an unfinished session.",
  "Las notas que escribes al acabar una sesión.": "The notes you write after a session.",
- "Tus respuestas a las cinco preguntas del principio y del final del programa.": "Your answers to the five questions at the start and end of the program.",
+ "Tus respuestas a las preguntas del principio y del final del programa.": "Your answers to the questions at the start and end of the program.",
  "Si quieres un recordatorio diario y a qué hora.": "Whether you want a daily reminder, and at what time.",
  "Nosotros no podemos ver nada de eso.": "We can’t see any of this.",
  "<strong>En Android,</strong> si borras la app, se borra todo con ella.": "<strong>On Android,</strong> if you delete the app, everything is deleted with it.",
@@ -558,7 +558,7 @@
  "Diario": "Journal",
  "Todas tus notas, juntas. Solo las ves tú.": "All your notes, together. Only you can see them.",
  "Tu cambio": "Your change",
- "Cinco preguntas antes de empezar y al terminar, para ver qué ha cambiado. Son voluntarias.": "Five questions before you start and when you finish, to see what has changed. They’re optional.",
+ "Veinte preguntas antes de empezar y al terminar, para ver qué ha cambiado. Son voluntarias.": "Twenty questions before you start and when you finish, to see what has changed. They’re optional.",
  "Pulso": "Heart rate",
  "El que mide tu reloj o tu anillo mientras meditas, a través de la app Salud.": "The one your watch or ring measures while you meditate, through the Health app.",
  "El que mide tu reloj o tu anillo mientras meditas, a través de Health Connect.": "The one your watch or ring measures while you meditate, through Health Connect.",
@@ -1083,7 +1083,7 @@
  "La app Omlab no recoge tus datos. Lo que haces en ella se queda en tu dispositivo y, si es de Apple, también en tu iCloud, salvo el pequeño resumen que tú decidas compartir con tus amigos.": "The Omlab app doesn’t collect your data. What you do in it stays on your device and, if it’s an Apple one, in your iCloud too, except for the small summary you choose to share with your friends.",
  "Esta política vale para la app en todos los dispositivos: los de Apple, los de Android y Windows. Donde hay diferencias, lo decimos.": "This policy covers the app on every device: Apple, Android and Windows. We’ll tell you where they differ.",
  "Esto es lo que guarda en tu dispositivo:": "This is what it stores on your device:",
- "<strong>En los dispositivos de Apple,</strong> si tienes iCloud iniciado, la app copia en tu iCloud las sesiones que has hecho, tus notas, tus medallas y la voz elegida, para que no las pierdas al borrar la app o cambiar de iPhone. Es tu espacio privado de iCloud y lo guarda Apple, según su política de privacidad. Tus respuestas a las cinco preguntas no se copian ahí. Si borras la app, esa copia se queda en tu iCloud. Para borrar tus sesiones, tus notas, tus medallas y tus respuestas, también de la copia, usa «Borrar mi progreso» en Ajustes, dentro de la app, antes de quitarla. En la copia solo queda la voz elegida.": "<strong>On Apple devices,</strong> if you’re signed in to iCloud, the app copies the sessions you’ve done, your notes, your medals and your chosen voice to your iCloud, so you don’t lose them if you delete the app or change iPhone. It’s your private iCloud space, kept by Apple under its privacy policy. Your answers to the five questions are not copied there. If you delete the app, that copy stays in your iCloud. To delete your sessions, notes, medals and answers, from the copy too, use “Delete my progress” in Settings, inside the app, before removing it. Only your chosen voice remains in the copy.",
+ "<strong>En los dispositivos de Apple,</strong> si tienes iCloud iniciado, la app copia en tu iCloud las sesiones que has hecho, tus notas, tus medallas y la voz elegida, para que no las pierdas al borrar la app o cambiar de iPhone. Es tu espacio privado de iCloud y lo guarda Apple, según su política de privacidad. Tus respuestas a esas preguntas no se copian ahí. Si borras la app, esa copia se queda en tu iCloud. Para borrar tus sesiones, tus notas, tus medallas y tus respuestas, también de la copia, usa «Borrar mi progreso» en Ajustes, dentro de la app, antes de quitarla. En la copia solo queda la voz elegida.": "<strong>On Apple devices,</strong> if you’re signed in to iCloud, the app copies the sessions you’ve done, your notes, your medals and your chosen voice to your iCloud, so you don’t lose them if you delete the app or change iPhone. It’s your private iCloud space, kept by Apple under its privacy policy. Your answers to those questions are not copied there. If you delete the app, that copy stays in your iCloud. To delete your sessions, notes, medals and answers, from the copy too, use “Delete my progress” in Settings, inside the app, before removing it. Only your chosen voice remains in the copy.",
  "<strong>En Windows,</strong> todo se queda en ese ordenador y no se copia a ningún sitio. Para borrarlo, usa «Borrar mi progreso» en Ajustes antes de quitar la app.": "<strong>On Windows,</strong> everything stays on that computer and isn’t copied anywhere. To delete it, use “Delete my progress” in Settings before removing the app.",
  "<strong>En la televisión</strong> no salen tus notas ni tus respuestas, porque es una pantalla que ve toda la casa. En Android TV y Google TV, el progreso de la televisión se queda en ella.": "<strong>On TV,</strong> your notes and answers don’t appear, because it’s a screen the whole household sees. On Android TV and Google TV, the progress made on the TV stays there.",
  "Si usas Omlab en el reloj y das permiso, mide tu pulso mientras meditas y te enseña la media al terminar. Omlab tampoco la guarda ni la envía. En el Apple Watch, el propio reloj puede guardar esas medidas en Salud.": "If you use Omlab on your watch and give permission, it measures your heart rate while you meditate and shows you the average at the end. Omlab doesn’t store or send that either. On Apple Watch, the watch itself may save those readings to Health.",
@@ -1433,5 +1433,6 @@
  "Omlab se escribe con Inter en todas partes: la app, la web, los anuncios y las redes.": "Omlab uses Inter everywhere: in the app, on the website, in ads and on social media.",
  "Inter, con los nombres y tamaños de los estilos de texto de Apple. Son los de partida: crecen y menguan con el ajuste de cada persona.": "Inter, with the names and sizes of Apple’s text styles. These are starting points: they grow and shrink with each person’s setting.",
  "Ilustración: una cabeza llena de manchas de colores.": "Illustration: a head full of patches of colour.",
- "Próximamente": "Coming soon"
+ "Próximamente": "Coming soon",
+ "Última actualización: 1 de enero de 2027": "Last updated: January 1, 2027"
 }
