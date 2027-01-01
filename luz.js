@@ -387,7 +387,8 @@ window.OmlabLuz = function (lienzo, FRENTE) {
 
   function mide() {
     W = lienzo.clientWidth || window.innerWidth; H = lienzo.clientHeight || window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, W < 700 ? 1.5 : 2, Math.max(1, 2600 / W));   // el cielo es suave: más puntos no se notan y cuestan
+    dpr = Math.min(window.devicePixelRatio || 1, W < 700 ? 1.5 : 2, Math.max(1, 2600 / W));
+    if (FRENTE) dpr = Math.min(dpr, W < 700 ? 1 : 1.25);   // delante solo van brillos suaves: con menos puntos basta   // el cielo es suave: más puntos no se notan y cuestan
     lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
   }
   mide(); window.addEventListener("resize", mide);

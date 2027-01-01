@@ -40,7 +40,7 @@ window.OmlabCielo = function (lienzo) {
   for (i = 0; i < 12; i++) { var ra = document.createElementNS(NS, "path"), w = i / 12 * 6.28319; ra.setAttribute("d", "M" + Math.cos(w) * 17 + " " + Math.sin(w) * 17 + "L" + Math.cos(w) * (i % 2 ? 30 : 42) + " " + Math.sin(w) * (i % 2 ? 30 : 42)); ra.setAttribute("stroke", "#FFF2C0"); ra.setAttribute("stroke-width", "3"); ra.setAttribute("stroke-linecap", "round"); faro.appendChild(ra); }
   var luz = document.createElementNS(NS, "circle"); luz.setAttribute("r", 9); luz.setAttribute("fill", "#ffd36a"); faro.appendChild(luz);
 
-  var repite = false, sombraDe = "", W, H, movil, paso = 0, z = 0, quieto = false, ini = performance.now(), SEPARA = [0, .05, .105, .165, .23];
+  var frenteVisto = true, repite = false, sombraDe = "", W, H, movil, paso = 0, z = 0, quieto = false, ini = performance.now(), SEPARA = [0, .05, .105, .165, .23];
   function pon(e, x, y, s) { e.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)" + (s != null ? " " + s : ""); }
   function dibuja(ms) {
     var t = quieto ? 0 : (ms - ini) / 1000, D = paso, e = z * z * (3 - 2 * z);
@@ -56,7 +56,13 @@ window.OmlabCielo = function (lienzo) {
     var sy = hor + d * .75 - (hor + d * .75 - H * (movil ? .11 : .27)) * suave(movil ? .2 : .3, .68, D);
     if (movil) sy += H * .02 * e; else sy += H * .02 * e;
     sol.style.opacity = suave(.1, .2, D); pon(sol, sx, sy);
-    if (quieto || ms - ultimaLuz > 38) { ultimaLuz = ms; var geo = { h: hor, x: sx, y: sy, d: d }, pl = entre(LUCES, D); detras.dibuja(ms, pl, geo); delante.dibuja(ms, pl, geo); }
+    if (quieto || ms - ultimaLuz > (movil ? 48 : 38)) {
+      ultimaLuz = ms; var geo = { h: hor, x: sx, y: sy, d: d }, pl = entre(LUCES, D), hayFrente = pl > .04;
+      detras.dibuja(ms, pl, geo);
+      // De noche delante no hay nada que pintar: se quita el lienzo para que el móvil no cargue con él.
+      if (hayFrente !== frenteVisto) { frenteVisto = hayFrente; vidrio.style.display = hayFrente ? "" : "none"; }
+      if (hayFrente) delante.dibuja(ms, pl, geo);
+    }
     // Gaviotas: pasan despacio, de día.
     aves.forEach(function (g, n) {
       var x = ((t * (9 + n * 2) / 1000 * Math.max(1, 1400 / W) + [.62, .74, .86][n]) % 1.25 - .12) * W, y = H * [.2, .12, .27][n] + Math.sin(t * .5 + n * 2) * 7;

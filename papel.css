@@ -5,7 +5,7 @@
 #cielo canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 1; transition: none; }
 #cielo i, #cielo img, #cielo svg { position: absolute; display: block; left: 0; top: 0; max-width: none; }
 #cielo .capa { will-change: transform; }
-#cielo .fondo { inset: 0; width: 100%; height: 100%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5 .8' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 1.1 -.42'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23g)'/%3E%3C/svg%3E"); }
+#cielo .fondo { inset: 0; width: 100%; height: 100%; background: url(img/papel/grano.webp) 0 0 / 256px 256px; will-change: transform; }
 #cielo .respira { animation: respira 10s ease-in-out infinite; transform-origin: 50% 50%; }
 @keyframes respira { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.07); } }
 #cielo .vuela { animation: vuela 2.6s ease-in-out infinite alternate; transform-origin: 50% 80%; }
@@ -19,3 +19,6 @@ body .escena { color: var(--tinta); transition: color .35s linear; }
 .escena .boton.tinta { background: #fff; color: #1d1d1f; }
 .cifras dt { color: inherit; }
 @media (prefers-reduced-motion: reduce) { #cielo * { animation: none !important; } }
+
+/* En móvil la nota de las voces cae sobre las olas: va en una pastilla de papel para que se lea. */
+@media (max-width: 719px) { #voces .nota { display: table; margin-left: auto; margin-right: auto; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, .88); color: #1d1d1f; } }
