@@ -1,0 +1,21 @@
+/* Portada de papel: la historia de la portada con el estilo de la colección de ilustraciones. */
+:root { --tinta: #fff; }
+#cielo, #cielo.papel { background: #0c0b10; }
+#cielo .vineta { display: none; }
+#cielo canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 1; transition: none; }
+#cielo i, #cielo img, #cielo svg { position: absolute; display: block; left: 0; top: 0; max-width: none; }
+#cielo .capa { will-change: transform; }
+#cielo .fondo { inset: 0; width: 100%; height: 100%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5 .8' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 1.1 -.42'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23g)'/%3E%3C/svg%3E"); }
+#cielo .respira { animation: respira 10s ease-in-out infinite; transform-origin: 50% 50%; }
+@keyframes respira { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.07); } }
+#cielo .vuela { animation: vuela 2.6s ease-in-out infinite alternate; transform-origin: 50% 80%; }
+@keyframes vuela { from { transform: scaleY(1.05); } to { transform: scaleY(.62); } }
+
+body .escena { color: var(--tinta); transition: color .35s linear; }
+.escena .entrada, .escena .nota, .escena .etiqueta, .contenido .oferta, .cifras dd, .tarjeta p { opacity: 1; }
+/* Las tarjetas son hojas de papel. */
+.escena .tarjeta { background: #fff; color: #181c26; border: 0; border-radius: 28px; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 1px 2px rgba(60, 40, 20, .12), 0 14px 34px rgba(60, 40, 20, .1); }
+.escena .tarjeta .boton.lleno { background: var(--marca, #234084); color: #fff; }
+.escena .boton.tinta { background: #fff; color: #1d1d1f; }
+.cifras dt { color: inherit; }
+@media (prefers-reduced-motion: reduce) { #cielo * { animation: none !important; } }
