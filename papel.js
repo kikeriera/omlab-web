@@ -64,7 +64,7 @@ window.OmlabCielo = function (lienzo) {
     isla.style.width = W * (movil ? 1.1 : .46) + "px"; pon(isla, ix, iy, "scale(" + (iw / w1).toFixed(4) + ")");
     faro.style.opacity = (negro * (quieto ? .9 : .55 + .45 * Math.sin(t * 1.3))).toFixed(3); pon(faro, ix + iw * .1475 - fl / 2, iy + ih * .175 - fl / 2);
     // Olas: cada capa se mece a su ritmo.
-    olas.forEach(function (o, n) { pon(o, (W - ow) / 2 + Math.sin(t * (.16 + n * .03) + n * 1.9) * ow * .025 + (D - .5) * ow * .05 * (n % 2 ? 1 : -1), hor - ow * 60 / 2600 + SEPARA[n] * H + Math.sin(t * (.5 + n * .07) + n) * (1.5 + n * .8)); });
+    olas.forEach(function (o, n) { pon(o, (W - ow) / 2 + Math.sin(t * (.16 + n * .03) + n * 1.9) * ow * .025 + (D - .5) * ow * .05 * (n % 2 ? 1 : -1), hor - ow * 78 / 2600 + SEPARA[n] * H + Math.sin(t * (.5 + n * .07) + n) * (1.5 + n * .8)); });
     // Velero: cruza de derecha a izquierda con el amanecer.
     var bw = bancho * (1 + .25 * e), bx = W * entre(movil ? [[0, .78], [1, .1]] : [[0, .84], [.3, .6], [.48, .32], [.74, .22], [1, .1]], D) - bw / 2;
     pon(barco, bx, hor + H * .03 - bw * 706 / 760 + Math.sin(t * .8) * 2.5, "rotate(" + (quieto ? 0 : Math.sin(t * .6) * 1.6).toFixed(2) + "deg) scale(" + (bw / bancho).toFixed(3) + ")");

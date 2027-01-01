@@ -106,6 +106,8 @@ window.OmlabLuz = function (lienzo, FRENTE) {
     g = ctx.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, tinta(a)); g.addColorStop(0.5, tinta(m)); g.addColorStop(1, tinta(o));
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, h + 2);
+    // Por debajo del horizonte sigue el mismo color: las olas de papel suben y bajan, y no debe asomar un borde recto.
+    ctx.fillStyle = tinta(o); ctx.fillRect(0, h, W, H - h);
     if (noche > 0) {
       g = ctx.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, tinta(AZUL_NOCHE, 0.75 * noche)); g.addColorStop(0.6, tinta(AZUL_NOCHE, 0.35 * noche)); g.addColorStop(1, tinta(AZUL_NOCHE, 0));
