@@ -32,7 +32,7 @@
     });
   });
 
-  // Portada: el cian se cierra y descubre la primera foto; las siguientes suben por delante y la de atrás se va más despacio.
+  // Portada: el azul se cierra y descubre la primera foto; las siguientes suben por delante y la de atrás se va más despacio.
   // Sin GSAP o con «Reducir movimiento», la tapa y las tres fotos quedan quietas, una debajo de otra.
   var viaje = document.querySelector(".mk-viaje");
   if (!viaje || !window.gsap || !window.ScrollTrigger || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
