@@ -196,6 +196,11 @@ img.toma { object-fit: cover; }   /* fotogramas del amanecer de papel, a pantall
 /* Hasta que las apps estén en las tiendas: «Próximamente» sobre las insignias, que no llevan enlace (Kike, 1-1-2027). */
 .pronto { width: fit-content; margin: 22px auto 0; padding: 5px 14px; border: 1px solid currentColor; border-radius: 999px; font-size: .8125rem; font-weight: 600; letter-spacing: .02em; line-height: 1.4; }
 .pronto + .tiendas { margin-top: 0; }
+/* App Store ya enlazado: «Próximamente» solo sobre la insignia de Google Play. */
+.tiendas.a-medias { margin-top: 8px; padding-top: 36px; }
+.con-pronto { position: relative; }
+.con-pronto .pronto { position: absolute; left: 50%; bottom: calc(100% - 7px); transform: translateX(-50%); margin: 0; white-space: nowrap; }
+.pronto:not([hidden]) + .tiendas[hidden] + .oferta { margin-top: 18px; }
 .emp-rejilla .a-tienda, .descargas .a-tienda { font-weight: 600; color: #6e6e73; }
 .contenido .oferta { margin: -18px auto 0; font-size: 15px; line-height: 1.45; opacity: .85; text-align: center; }
 .oferta span { display: block; text-wrap: balance; }
