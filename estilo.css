@@ -196,6 +196,7 @@ img.toma { object-fit: cover; }   /* fotogramas del amanecer de papel, a pantall
 /* Hasta que las apps estén en las tiendas: «Próximamente» sobre las insignias, que no llevan enlace (Kike, 1-1-2027). */
 .pronto { width: fit-content; margin: 22px auto 0; padding: 5px 14px; border: 1px solid currentColor; border-radius: 999px; font-size: .8125rem; font-weight: 600; letter-spacing: .02em; line-height: 1.4; }
 .pronto + .tiendas { margin-top: 0; }
+.texto .pronto { margin: 10px 0 14px; }
 /* App Store ya enlazado: «Próximamente» solo sobre la insignia de Google Play. */
 .tiendas.a-medias { margin-top: 8px; padding-top: 36px; }
 .con-pronto { position: relative; }
