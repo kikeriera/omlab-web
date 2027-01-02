@@ -135,6 +135,8 @@ def genera(idioma, pagina, trad):
             h = h.replace(f"img/titulo-{cap}.webp", f"img/titulo-{cap}-{idioma}.webp").replace(f"img/barras-{cap}.webp", f"img/barras-{cap}-{idioma}.webp")
         else:
             h = re.sub(rf'class="riel con-tira" (data-riel="{cap}">.*?)<!-- tira -->.*?<!-- /tira -->', r'class="riel" \1', h, flags=re.S)
+    # Pantallas de la página App: la del idioma si existe; si no, la española.
+    h = re.sub(r"img/pant/([a-z0-9-]+)\.webp", lambda m: f"img/pant/{m[1]}-{idioma}.webp" if (RAIZ / "img/pant" / f"{m[1]}-{idioma}.webp").exists() else m[0], h)
     h = h.replace("<span>LPM</span>", "<span>BPM</span>")
     h = re.sub(r"img/android-(hoy|programa|camino|voces)(-m)?\.webp", rf"img/android-\1-{idioma}\2.webp", h)
     h = re.sub(r"img/foto-movil(-m)?\.webp", rf"img/foto-movil-{idioma}\1.webp", h)
